@@ -58,7 +58,12 @@
 
     function showPhotograph(index) {
       photographyIndex = (index + photographySlides.length) % photographySlides.length;
-      photographyTrack.style.transform = "translateX(-" + (photographyIndex * 100) + "%)";
+      var activeSlide = photographySlides[photographyIndex];
+      var viewport = photographyCarousel.querySelector(".photography-carousel__viewport");
+      var centeredOffset = activeSlide.offsetLeft - (viewport.clientWidth - activeSlide.offsetWidth) / 2;
+      var maximumOffset = Math.max(0, photographyTrack.scrollWidth - viewport.clientWidth);
+      var clampedOffset = Math.min(Math.max(0, centeredOffset), maximumOffset);
+      photographyTrack.style.transform = "translateX(-" + clampedOffset + "px)";
       photographyStatus.textContent = (photographyIndex + 1) + " / " + photographySlides.length;
 
       photographySlides.forEach(function (slide, slideIndex) {
@@ -89,6 +94,10 @@
       if (Math.abs(distance) > 50) showPhotograph(photographyIndex + (distance < 0 ? 1 : -1));
       touchStartX = null;
     }, { passive: true });
+
+    window.addEventListener("resize", function () {
+      showPhotograph(photographyIndex);
+    });
 
     showPhotograph(0);
   }

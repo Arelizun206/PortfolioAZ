@@ -801,9 +801,8 @@ h3 {
 .photography-carousel {
   position: relative;
   width: 100%;
-  max-width: 760px;
+  max-width: 1080px;
   margin-inline: auto;
-  padding-inline: 56px;
 }
 
 .photography-carousel__viewport {
@@ -815,15 +814,24 @@ h3 {
 
 .photography-carousel__track {
   display: flex;
+  padding-inline: 20%;
+  width: 100%;
   transition: transform 0.35s ease;
 }
 
 .photography-slide {
-  flex: 0 0 100%;
+  flex: 0 0 60%;
   min-width: 0;
   aspect-ratio: 4 / 5;
   margin: 0;
+  padding-inline: var(--space-3);
   background: var(--color-paper);
+  opacity: 0.72;
+  transition: opacity 0.35s ease;
+}
+
+.photography-slide:not([aria-hidden="true"]) {
+  opacity: 1;
 }
 
 .photography-slide img {
@@ -834,27 +842,26 @@ h3 {
 
 .photography-carousel__button {
   position: absolute;
-  top: calc(50% - 24px);
+  top: 0;
   z-index: 2;
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: clamp(72px, 9vw, 112px);
+  height: calc(100% - 38px);
   place-items: center;
-  border: 1px solid var(--color-line);
-  border-radius: 50%;
-  background: var(--color-paper);
-  color: var(--color-prussian-blue);
-  box-shadow: var(--shadow-card);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: rgba(17, 27, 47, 0.22);
+  color: var(--color-paper);
+  text-shadow: 0 1px 6px rgba(17, 27, 47, 0.7);
   font: inherit;
-  font-size: 1.25rem;
+  font-size: 1.75rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .photography-carousel__button:hover {
-  background: var(--color-warm-mocha);
-  color: var(--color-paper);
+  background: rgba(17, 27, 47, 0.48);
   transform: scale(1.05);
 }
 
@@ -1017,15 +1024,13 @@ h3 {
     --header-height: 60px;
   }
 
-  @media (max-width: 640px) {
-    .photography-carousel {
-      padding-inline: 44px;
-    }
+  .photography-slide {
+    flex-basis: 84%;
+  }
 
-    .photography-carousel__button {
-      width: 40px;
-      height: 40px;
-    }
+  .photography-carousel__button {
+    width: 44px;
+    font-size: 1.25rem;
   }
 
   .container {
