@@ -193,7 +193,8 @@ h3 {
 #experience h3,
 #experience .timeline__meta,
 #experience .timeline__item ul,
-#experience .timeline__item .org {
+#experience .timeline__item .org,
+#experience .timeline__item .timeline__org {
   color: var(--color-paper);
 }
 
@@ -676,9 +677,25 @@ h3 {
   margin-bottom: var(--space-2);
 }
 
+.timeline__item h3 {
+  margin-bottom: var(--space-1);
+}
+
+.timeline__org {
+  margin-bottom: var(--space-1);
+  color: var(--color-prussian-blue);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
 .timeline__item .org {
   font-weight: 600;
   color: var(--color-prussian-blue);
+}
+
+.leadership__header {
+  margin-top: var(--space-16);
+  margin-bottom: var(--space-12);
 }
 
 .timeline__item ul {
@@ -717,6 +734,17 @@ h3 {
   gap: var(--space-3);
 }
 
+.skill-category {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+  color: var(--color-prussian-blue);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .skill-list li {
   padding: var(--space-3) var(--space-4);
   background: var(--color-paper);
@@ -724,6 +752,15 @@ h3 {
   border-radius: var(--radius-pill);
   font-size: 0.95rem;
   font-weight: 600;
+  cursor: default;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-list li:hover {
+  background: var(--color-warm-mocha);
+  border-color: var(--color-warm-mocha);
+  color: var(--color-paper);
+  transform: translateY(-2px);
 }
 
 /* Contact section */
@@ -1016,6 +1053,10 @@ h3 {
   *::before,
   *::after {
     transition: none !important;
+  }
+
+  .skill-list li:hover {
+    transform: none;
   }
 }
 
