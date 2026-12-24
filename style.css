@@ -181,8 +181,29 @@ h3 {
   background: var(--color-blue-tint);
 }
 
-.section--coffee {
+#work,
+#experience {
   background: var(--color-prussian-blue);
+}
+
+#work .eyebrow,
+#work h2,
+#experience .eyebrow,
+#experience h2,
+#experience h3,
+#experience .timeline__meta,
+#experience .timeline__item ul,
+#experience .timeline__item .org {
+  color: var(--color-paper);
+}
+
+#experience .timeline {
+  border-left-color: var(--color-paper);
+}
+
+#experience .timeline__item::before {
+  background: var(--color-paper);
+  box-shadow: 0 0 0 4px var(--color-prussian-blue);
 }
 
 .section--dark {
@@ -488,29 +509,6 @@ h3 {
 
 .timeline__item li + li {
   margin-top: var(--space-1);
-}
-
-#experience.section--coffee .eyebrow,
-#experience.section--coffee h2,
-#experience.section--coffee h3,
-#experience.section--coffee .timeline__meta,
-#experience.section--coffee .timeline__item ul,
-#experience.section--coffee .timeline__item .org {
-  color: var(--color-paper);
-}
-
-#work.section--coffee .eyebrow,
-#work.section--coffee h2 {
-  color: var(--color-paper);
-}
-
-#experience.section--coffee .timeline {
-  border-left-color: var(--color-paper);
-}
-
-#experience.section--coffee .timeline__item::before {
-  background: var(--color-paper);
-  box-shadow: 0 0 0 4px var(--color-prussian-blue);
 }
 
 /* Education */
