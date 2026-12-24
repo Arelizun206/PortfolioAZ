@@ -380,8 +380,11 @@ h3 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-6);
-  width: calc(100% + 32px);
-  margin-inline: -16px;
+  position: relative;
+  left: 50%;
+  width: min(calc(100vw - 32px), 1400px);
+  margin: 0;
+  transform: translateX(-50%);
 }
 
 .process__step {
@@ -785,6 +788,8 @@ h3 {
     grid-template-columns: 1fr;
     width: calc(100% + 16px);
     margin-inline: -8px;
+    left: auto;
+    transform: none;
   }
 
   .site-nav {
