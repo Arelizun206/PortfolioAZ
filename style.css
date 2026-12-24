@@ -38,6 +38,8 @@
   --color-blue: #5F6F92;
   --color-blue-tint: #E8ECF2;
   --color-blue-ink: #111B2F;
+  --coffee-bean: #1D130F;
+
 
   /* Type */
   --font-sans: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -96,7 +98,7 @@ body {
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--color-ink);
-  background: var(--color-cream);
+  background: var(--coffee-bean:);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -457,7 +459,7 @@ h3 {
   height: 14px;
   border-radius: 50%;
   background: var(--color-prussian-blue);
-  box-shadow: 0 0 0 4px var(--color-cream);
+  box-shadow: 0 0 0 4px var(--coffee-bean);
 }
 
 .timeline__meta {
