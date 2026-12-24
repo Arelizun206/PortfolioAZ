@@ -61,8 +61,8 @@
   --space-24: 6rem;
 
   /* Shape and depth */
-  --radius-sm: 8px;
-  --radius-md: 14px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
   --radius-pill: 999px;
   --shadow-card: 0 14px 34px rgba(17, 27, 47, 0.10);
 
@@ -216,6 +216,39 @@ h3 {
 #experience .education h3,
 #experience .education p {
   color: var(--color-prussian-blue);
+}
+
+.experience-details > summary {
+  padding: var(--space-6);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.experience-details > summary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.experience-details[open] > summary {
+  margin-bottom: var(--space-12);
+}
+
+.experience-details__toggle {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--color-blush);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.experience-details__toggle::before {
+  content: "Expand details";
+}
+
+.experience-details[open] .experience-details__toggle::before {
+  content: "Collapse details";
 }
 
 .section--dark {

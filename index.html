@@ -23,7 +23,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=centered-project-dialog">
+  <link rel="stylesheet" href="style.css?v=experience-disclosure">
   <script src="style.js?v=expandable-project-galleries" defer></script>
 </head>
 <body>
@@ -38,8 +38,8 @@
       <a href="#approach">Approach</a>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
       <a href="#photography">Photography</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -121,6 +121,13 @@
   <!-- ============ EXPERIENCE ============ -->
   <section class="section section--tinted" id="experience" aria-labelledby="experience-title">
     <div class="container">
+      <details class="experience-details">
+        <summary class="section__header">
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title">Professional experience</h2>
+          <span class="experience-details__toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="experience-details__content">
 
       <div class="education">
         <h3>Education</h3>
@@ -129,11 +136,6 @@
         <p>Bachelors of Science in Human &amp; Organizational Development </p>
         <p>Bachelors of Art in Medicine, Health &amp; Society</p>
       </div>
-
-      <header class="section__header">
-        <p class="eyebrow">Experience</p>
-        <h2 id="experience-title">Professional experience</h2>
-      </header>
 
       <ol class="timeline">
         <li class="timeline__item">
@@ -328,6 +330,8 @@
         </li>
       </ol>
 
+      </div>
+      </details>
     </div>
   </section>
 
@@ -546,9 +550,6 @@
     </div>
   </section>
 
-</main>
-
-
   <!-- ============ CONTACT ============ -->
   <section class="section section--dark" id="contact" aria-labelledby="contact-title">
     <div class="container contact__grid">
@@ -583,43 +584,6 @@
       </form>
     </div>
   </section>
-
-  <!-- ============ PHOTOGRAPHY ============ -->
-  <section class="section section--tinted" id="photography" aria-labelledby="photography-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">Photography</p>
-        <h2 id="photography-title">Selected photographs</h2>
-      </header>
-
-      <div class="photography-carousel" data-photography-carousel role="region" aria-roledescription="carousel" aria-label="Photography gallery">
-        <button class="photography-carousel__button photography-carousel__button--previous" type="button" aria-label="Previous photograph" data-carousel-previous>&larr;</button>
-        <div class="photography-carousel__viewport">
-          <div class="photography-carousel__track" aria-live="polite">
-            <figure class="photography-slide" aria-label="Photograph 1 of 16"><img src="PHOTOGRAPHY/WEB/IMG_1462.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 2 of 16"><img src="PHOTOGRAPHY/WEB/IMG_1709.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 3 of 16"><img src="PHOTOGRAPHY/WEB/IMG_2093.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 4 of 16"><img src="PHOTOGRAPHY/WEB/IMG_2265.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 5 of 16"><img src="PHOTOGRAPHY/WEB/IMG_2841.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 6 of 16"><img src="PHOTOGRAPHY/WEB/IMG_2901.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 7 of 16"><img src="PHOTOGRAPHY/WEB/IMG_2966.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 8 of 16"><img src="PHOTOGRAPHY/WEB/IMG_3490.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 9 of 16"><img src="PHOTOGRAPHY/WEB/IMG_3523.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 10 of 16"><img src="PHOTOGRAPHY/WEB/IMG_3536.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 11 of 16"><img src="PHOTOGRAPHY/WEB/IMG_3617.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 12 of 16"><img src="PHOTOGRAPHY/WEB/IMG_3837.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 13 of 16"><img src="PHOTOGRAPHY/WEB/IMG_4791.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 14 of 16"><img src="PHOTOGRAPHY/WEB/IMG_5348.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 15 of 16"><img src="PHOTOGRAPHY/WEB/IMG_7102.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 16 of 16"><img src="PHOTOGRAPHY/WEB/IMG_9212.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-          </div>
-        </div>
-        <button class="photography-carousel__button photography-carousel__button--next" type="button" aria-label="Next photograph" data-carousel-next>&rarr;</button>
-        <div class="photography-carousel__status" aria-live="polite" aria-atomic="true" data-carousel-status>1 / 16</div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
