@@ -38,8 +38,6 @@
   --color-blue: #5F6F92;
   --color-blue-tint: #E8ECF2;
   --color-blue-ink: #111B2F;
-  --coffee-bean: #1D130F;
-
 
   /* Type */
   --font-sans: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -98,7 +96,7 @@ body {
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--color-ink);
-  background: var(--coffee-bean:);
+  background: var(--color-cream);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -184,7 +182,7 @@ h3 {
 }
 
 .section--coffee {
-  background: #1D130F;
+  background: var(--color-prussian-blue);
 }
 
 .section--dark {
@@ -463,7 +461,7 @@ h3 {
   height: 14px;
   border-radius: 50%;
   background: var(--color-prussian-blue);
-  box-shadow: 0 0 0 4px var(--coffee-bean);
+  box-shadow: 0 0 0 4px var(--color-cream);
 }
 
 .timeline__meta {
@@ -512,7 +510,7 @@ h3 {
 
 #experience.section--coffee .timeline__item::before {
   background: var(--color-paper);
-  box-shadow: 0 0 0 4px #1D130F;
+  box-shadow: 0 0 0 4px var(--color-prussian-blue);
 }
 
 /* Education */
