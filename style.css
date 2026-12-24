@@ -183,6 +183,10 @@ h3 {
   background: var(--color-blue-tint);
 }
 
+.section--coffee {
+  background: #1D130F;
+}
+
 .section--dark {
   background: var(--color-prussian-blue);
   color: var(--color-paper);
@@ -486,6 +490,29 @@ h3 {
 
 .timeline__item li + li {
   margin-top: var(--space-1);
+}
+
+#experience.section--coffee .eyebrow,
+#experience.section--coffee h2,
+#experience.section--coffee h3,
+#experience.section--coffee .timeline__meta,
+#experience.section--coffee .timeline__item ul,
+#experience.section--coffee .timeline__item .org {
+  color: var(--color-paper);
+}
+
+#work.section--coffee .eyebrow,
+#work.section--coffee h2 {
+  color: var(--color-paper);
+}
+
+#experience.section--coffee .timeline {
+  border-left-color: var(--color-paper);
+}
+
+#experience.section--coffee .timeline__item::before {
+  background: var(--color-paper);
+  box-shadow: 0 0 0 4px #1D130F;
 }
 
 /* Education */
