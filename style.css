@@ -518,7 +518,8 @@ h3 {
 
 /* Education */
 .education {
-  margin: 0 0 var(--space-12);
+  width: calc(100% + 32px);
+  margin: 0 -16px var(--space-12);
   padding: var(--space-8);
   background: var(--color-paper);
   border: 1px solid var(--color-line);
@@ -732,6 +733,12 @@ h3 {
 
   .section {
     padding-block: var(--space-16);
+  }
+
+  .education {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .hero {
