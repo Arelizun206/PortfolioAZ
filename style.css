@@ -201,13 +201,12 @@ h3 {
   border-left-color: var(--color-paper);
 }
 
-#experience .timeline__item::before {
+#experience .timeline__marker::before {
   background: var(--color-paper);
   box-shadow: 0 0 0 4px var(--color-prussian-blue);
-  transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 
-#experience .timeline__item.is-in-view::before {
+#experience .timeline__marker[aria-pressed="true"]::before {
   background: var(--color-espresso);
   box-shadow: 0 0 0 3px var(--color-paper);
   transform: scale(1.1);
@@ -492,16 +491,33 @@ h3 {
   position: relative;
 }
 
-.timeline__item::before {
-  content: "";
+.timeline__marker {
   position: absolute;
-  left: calc(-1 * var(--space-8) - 8px);
-  top: 6px;
+  left: calc(-1 * var(--space-8) - 21px);
+  top: -14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.timeline__marker::before {
+  content: "";
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: var(--color-prussian-blue);
   box-shadow: 0 0 0 4px var(--color-cream);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+#experience .timeline__marker:focus-visible {
+  outline-color: var(--color-paper);
 }
 
 .timeline__meta {
@@ -776,8 +792,8 @@ h3 {
     padding-left: var(--space-6);
   }
 
-  .timeline__item::before {
-    left: calc(-1 * var(--space-6) - 8px);
+  .timeline__marker {
+    left: calc(-1 * var(--space-6) - 21px);
   }
 }
 

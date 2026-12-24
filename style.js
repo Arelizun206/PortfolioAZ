@@ -8,18 +8,12 @@
     el.textContent = new Date().getFullYear();
   });
 
-  var timelineItems = document.querySelectorAll("#experience .timeline__item");
-  if ("IntersectionObserver" in window) {
-    var timelineObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle("is-in-view", entry.isIntersecting);
-      });
-    }, { threshold: 0.35 });
-
-    timelineItems.forEach(function (item) {
-      timelineObserver.observe(item);
+  document.querySelectorAll("#experience .timeline__marker").forEach(function (marker) {
+    marker.addEventListener("click", function () {
+      var isPressed = marker.getAttribute("aria-pressed") === "true";
+      marker.setAttribute("aria-pressed", String(!isPressed));
     });
-  }
+  });
 
   // 2. Contact form: send with fetch and show a status message.
   //    Until a real Formspree ID is set, the form explains that instead of failing silently.
