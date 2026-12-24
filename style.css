@@ -206,6 +206,11 @@ h3 {
   box-shadow: 0 0 0 4px var(--color-prussian-blue);
 }
 
+#experience .education h3,
+#experience .education p {
+  color: var(--color-prussian-blue);
+}
+
 .section--dark {
   background: var(--color-prussian-blue);
   color: var(--color-paper);
@@ -513,11 +518,11 @@ h3 {
 
 /* Education */
 .education {
-  margin-top: var(--space-12);
+  margin: 0 0 var(--space-12);
   padding: var(--space-8);
   background: var(--color-paper);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
+  border-radius: 4px;
 }
 
 .education h3 {
@@ -526,7 +531,7 @@ h3 {
 }
 
 .education p {
-  color: var(--color-ink-soft);
+  color: var(--color-prussian-blue);
 }
 
 /* Skills */
