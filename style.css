@@ -25,9 +25,9 @@
   --color-paper: #ffffff;
   --color-line: #e8dccd;
 
-  --color-orange: #111B2F;
-  --color-orange-hover: #1B1F2F;
-  --color-orange-tint: #25232E;
+  --color-prussian-blue: #111B2F;
+  --color-shadow-gray: #1B1F2F;
+  --color-shadow-gray: #25232E;
 
   --color-blue: #1d4ed8;
   --color-blue-tint: #e4ecfc;
@@ -113,7 +113,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-orange-hover);
+  color: var(--prussian-blue);
 }
 
 :focus-visible {
@@ -151,7 +151,7 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-orange);
+  color: var(--prussian-blue);
   margin-bottom: var(--space-3);
 }
 
@@ -225,7 +225,7 @@ h3 {
   width: 42px;
   height: 42px;
   border-radius: var(--radius-sm);
-  background: var(--color-orange);
+  background: var(--prussian-blue);
   color: var(--color-paper);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -254,7 +254,7 @@ h3 {
 
 .site-nav a:hover {
   color: var(--color-ink);
-  border-bottom-color: var(--color-orange);
+  border-bottom-color: var(--prussian-blue);
 }
 
 /* Buttons */
