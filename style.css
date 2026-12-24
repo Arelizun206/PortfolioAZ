@@ -62,7 +62,7 @@
 
   /* Shape and depth */
   --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-md: 6px;
   --radius-pill: 999px;
   --shadow-card: 0 14px 34px rgba(17, 27, 47, 0.10);
 
@@ -439,14 +439,10 @@ h3 {
 }
 
 .process__num {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  display: block;
   margin-bottom: var(--space-4);
-  border-radius: 50%;
-  background: var(--color-deep-mocha);
-  color: var(--color-paper);
+  color: var(--color-deep-mocha);
+  font-size: var(--text-lg);
   font-weight: 800;
 }
 
@@ -833,6 +829,14 @@ h3 {
 }
 
 /* Photography */
+.photography-section {
+  background-image:
+    linear-gradient(rgba(247, 247, 245, 0.3), rgba(247, 247, 245, 0.3)),
+    url("PHOTOGRAPHY/IMG_7654.jpg");
+  background-position: center 68%;
+  background-size: cover;
+}
+
 .photography-carousel {
   position: relative;
   width: 100%;
