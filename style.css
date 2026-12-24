@@ -204,6 +204,13 @@ h3 {
 #experience .timeline__item::before {
   background: var(--color-paper);
   box-shadow: 0 0 0 4px var(--color-prussian-blue);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+#experience .timeline__item.is-in-view::before {
+  background: var(--color-espresso);
+  box-shadow: 0 0 0 3px var(--color-paper);
+  transform: scale(1.1);
 }
 
 #experience .education h3,
