@@ -761,29 +761,74 @@ h3 {
 }
 
 /* Photography */
-.photography-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.photography-carousel__track {
+  display: flex;
   gap: var(--space-6);
+  overflow-x: auto;
+  padding: 4px 4px var(--space-4);
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
 }
 
 .photography-item {
-  display: grid;
-  aspect-ratio: 4 / 5;
-  place-items: center;
+  flex: 0 0 calc((100% - 2 * var(--space-6)) / 3);
   overflow: hidden;
-  border: 1px dashed var(--color-taupe);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-paper);
-  color: var(--color-ink-soft);
   box-shadow: var(--shadow-card);
+  scroll-snap-align: start;
 }
 
-.photography-item span {
+.photography-item img,
+.photography-item video {
+  width: 100%;
+  height: clamp(280px, 34vw, 440px);
+  object-fit: cover;
+  background: var(--color-prussian-blue);
+}
+
+.photography-item figcaption {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-ink-soft);
   font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.photography-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.photography-carousel__button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-prussian-blue);
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-prussian-blue);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.photography-carousel__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.photography-carousel__status {
+  min-width: 6ch;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .contact-form {
@@ -922,8 +967,8 @@ h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .photography-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .photography-item {
+    flex-basis: calc((100% - var(--space-6)) / 2);
   }
 }
 
@@ -938,6 +983,15 @@ h3 {
 
   .section {
     padding-block: var(--space-16);
+  }
+
+  .photography-item {
+    flex-basis: 85%;
+  }
+
+  .photography-item img,
+  .photography-item video {
+    height: min(72vw, 400px);
   }
 
   .case-dialog__gallery {
@@ -997,8 +1051,7 @@ h3 {
 
 @media (max-width: 420px) {
   .highlights__grid,
-  .video-grid,
-  .photography-grid {
+  .video-grid {
     grid-template-columns: 1fr;
   }
 }

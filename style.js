@@ -48,6 +48,47 @@
     });
   }
 
+  var photographyTrack = document.querySelector(".photography-carousel__track");
+  if (photographyTrack) {
+    var photographySlides = Array.from(photographyTrack.children);
+    var photographyStatus = document.querySelector(".photography-carousel__status");
+    var previousPhoto = document.querySelector("[data-photography-previous]");
+    var nextPhoto = document.querySelector("[data-photography-next]");
+    var updatePending = false;
+
+    function updatePhotographyControls() {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(function () {
+        updatePending = false;
+        var firstSlide = photographySlides[0];
+        var gap = parseFloat(window.getComputedStyle(photographyTrack).columnGap) || 0;
+        var index = Math.round(photographyTrack.scrollLeft / (firstSlide.offsetWidth + gap));
+        index = Math.max(0, Math.min(index, photographySlides.length - 1));
+        photographyStatus.textContent = (index + 1) + " of " + photographySlides.length;
+        previousPhoto.disabled = photographyTrack.scrollLeft <= 1;
+        nextPhoto.disabled = photographyTrack.scrollLeft >= photographyTrack.scrollWidth - photographyTrack.clientWidth - 1;
+      });
+    }
+
+    function movePhotography(direction) {
+      var firstSlide = photographySlides[0];
+      var gap = parseFloat(window.getComputedStyle(photographyTrack).columnGap) || 0;
+      var behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      photographyTrack.scrollBy({ left: direction * (firstSlide.offsetWidth + gap), behavior: behavior });
+    }
+
+    previousPhoto.addEventListener("click", function () {
+      movePhotography(-1);
+    });
+    nextPhoto.addEventListener("click", function () {
+      movePhotography(1);
+    });
+    photographyTrack.addEventListener("scroll", updatePhotographyControls, { passive: true });
+    window.addEventListener("resize", updatePhotographyControls);
+    updatePhotographyControls();
+  }
+
   // 2. Contact form: send with fetch and show a status message.
   //    Until a real Formspree ID is set, the form explains that instead of failing silently.
   var form = document.querySelector("[data-form]");
