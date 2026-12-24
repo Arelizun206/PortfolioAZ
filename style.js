@@ -15,6 +15,39 @@
     });
   });
 
+  var caseDialog = document.querySelector(".case-dialog");
+  if (caseDialog) {
+    var dialogContext = caseDialog.querySelector(".case-dialog__context");
+    var dialogTitle = caseDialog.querySelector("#case-dialog-title");
+    var dialogDescription = caseDialog.querySelector(".case-dialog__description");
+    var dialogGallery = caseDialog.querySelector(".case-dialog__gallery");
+
+    document.querySelectorAll(".case__trigger").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        var card = trigger.closest(".case");
+        var category = trigger.querySelector(".case__context");
+        var title = trigger.querySelector("h3");
+        var description = trigger.querySelector("p:not(.case__context)");
+        var galleryTemplate = card.querySelector(".case__gallery");
+
+        dialogContext.textContent = category.textContent;
+        dialogTitle.textContent = title.textContent;
+        dialogDescription.textContent = description.textContent;
+        dialogGallery.replaceChildren(galleryTemplate.content.cloneNode(true));
+        caseDialog.showModal();
+        caseDialog.querySelector(".case-dialog__close").focus();
+      });
+    });
+
+    caseDialog.querySelector(".case-dialog__close").addEventListener("click", function () {
+      caseDialog.close();
+    });
+
+    caseDialog.addEventListener("click", function (event) {
+      if (event.target === caseDialog) caseDialog.close();
+    });
+  }
+
   // 2. Contact form: send with fetch and show a status message.
   //    Until a real Formspree ID is set, the form explains that instead of failing silently.
   var form = document.querySelector("[data-form]");

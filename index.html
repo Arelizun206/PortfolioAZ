@@ -23,8 +23,8 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=approach-heading-aligned">
-  <script src="style.js?v=timeline-tap-color" defer></script>
+  <link rel="stylesheet" href="style.css?v=expandable-project-galleries">
+  <script src="style.js?v=expandable-project-galleries" defer></script>
 </head>
 <body>
 
@@ -127,27 +127,98 @@
 
       <div class="case-grid">
         <article class="case">
-          <p class="case__context">Social media · Vanderbilt Campus Dining</p>
-          <h3>Campus dining accounts</h3>
-          <p>Managed an Instagram account with more than 7,600 followers, creating event promotion, menu highlights, and campaigns such as a chef cook-off.</p>
+          <button class="case__trigger" type="button" aria-haspopup="dialog">
+            <p class="case__context">Social media · Vanderbilt Campus Dining</p>
+            <h3>Campus dining accounts</h3>
+            <p>Managed an Instagram account with more than 7,600 followers, creating event promotion, menu highlights, and campaigns such as a chef cook-off.</p>
+            <span class="case__action">View project <span aria-hidden="true">↗</span></span>
+          </button>
+          <template class="case__gallery">
+            <figure>
+              <img src="ASSETS/IMG_0734%20(1).jpg" alt="Vanderbilt Campus Dining Instagram page and post grid">
+              <figcaption>Campus Dining social page</figcaption>
+            </figure>
+            <figure>
+              <img src="ASSETS/IMG_0731%20(1).jpg" alt="Campus Dining Student Cook-Off event promotion">
+              <figcaption>Student Cook-Off promotion</figcaption>
+            </figure>
+            <figure>
+              <img src="ASSETS/IMG_0725.png" alt="Oat milk social campaign graphic">
+              <figcaption>Oat milk campaign</figcaption>
+            </figure>
+            <figure>
+              <img src="ASSETS/IMG_0726.png" alt="Dining Digest short-form video cover">
+              <figcaption>Dining Digest video</figcaption>
+            </figure>
+          </template>
         </article>
         <article class="case">
-          <p class="case__context">Event promotion · Vanderbilt Printing</p>
-          <h3>Print services campaign</h3>
-          <p>Produced branded graphics and short videos that explained services and promoted client work for a campus print shop.</p>
+          <button class="case__trigger" type="button" aria-haspopup="dialog">
+            <p class="case__context">Event promotion · Vanderbilt Printing</p>
+            <h3>Print services campaign</h3>
+            <p>Produced branded graphics and short videos that explained services and promoted client work for a campus print shop.</p>
+            <span class="case__action">View project <span aria-hidden="true">↗</span></span>
+          </button>
+          <template class="case__gallery">
+            <figure>
+              <img src="ASSETS/IMG_0719%20(1).PNG" alt="Vanderbilt Printing Services Instagram page and post grid">
+              <figcaption>Vanderbilt Printing social page</figcaption>
+            </figure>
+            <figure>
+              <img src="ASSETS/IMG_5049%20(1).JPG" alt="Printed Vanderbilt Campus Dining food guide">
+              <figcaption>Print collateral for Campus Dining</figcaption>
+            </figure>
+          </template>
         </article>
         <article class="case">
-          <p class="case__context">Event promotion · Vuplasa</p>
-          <h3>Event and community engagement</h3>
-          <p>Designed posters and posts for a Latinx alumni and student association, including a coffee event for Hispanic Heritage Month.</p>
+          <button class="case__trigger" type="button" aria-haspopup="dialog">
+            <p class="case__context">Event promotion · VU PLASA</p>
+            <h3>Event and community engagement</h3>
+            <p>Designed posters and posts for a Latinx alumni and student association, including a coffee event for Hispanic Heritage Month.</p>
+            <span class="case__action">View project <span aria-hidden="true">↗</span></span>
+          </button>
+          <template class="case__gallery">
+            <figure>
+              <img src="ASSETS/IMG_0720%20(1).PNG" alt="VU PLASA Instagram page and post grid">
+              <figcaption>VU PLASA social page</figcaption>
+            </figure>
+            <figure>
+              <img src="ASSETS/IMG_0729%20(1).jpg" alt="PLASA and CLACX Carne Asada event poster">
+              <figcaption>Carne Asada event promotion</figcaption>
+            </figure>
+            <figure>
+              <img src="ASSETS/IMG_0730%20(1).jpg" alt="PLASA and MASA Coffee Date event poster">
+              <figcaption>Hispanic Heritage Month Coffee Date</figcaption>
+            </figure>
+          </template>
         </article>
         <article class="case">
-          <p class="case__context">Nonprofit · East London Waterworks Park</p>
-          <h3>Volunteer onboarding system</h3>
-          <p>Built a structured volunteer onboarding and management system that improved retention by 15%.</p>
+          <button class="case__trigger" type="button" aria-haspopup="dialog">
+            <p class="case__context">Nonprofit · East London Waterworks Park</p>
+            <h3>Volunteer onboarding system</h3>
+            <p>Built a structured volunteer onboarding and management system that improved retention by 15%.</p>
+            <span class="case__action">View project <span aria-hidden="true">↗</span></span>
+          </button>
+          <template class="case__gallery">
+            <figure>
+              <img src="ASSETS/IMG_0721%20(1).PNG" alt="East London Waterworks Park Instagram page and post grid">
+              <figcaption>East London Waterworks Park social page</figcaption>
+            </figure>
+          </template>
         </article>
       </div>
     </div>
+    <dialog class="case-dialog" aria-labelledby="case-dialog-title">
+      <div class="case-dialog__panel">
+        <button class="case-dialog__close" type="button" aria-label="Close project details">×</button>
+        <div class="case-dialog__content">
+          <p class="case-dialog__context"></p>
+          <h3 id="case-dialog-title"></h3>
+          <p class="case-dialog__description"></p>
+          <div class="case-dialog__gallery"></div>
+        </div>
+      </div>
+    </dialog>
   </section>
 
   <!-- ============ VIDEO ============ -->
