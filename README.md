@@ -1,1 +1,27 @@
 # PortfolioAZ
+
+## Adding links
+
+Edit `index.html` and wrap the text or image you want to link in an anchor:
+
+```html
+<a href="https://example.com">Descriptive link text</a>
+```
+
+For a clickable image, wrap its existing `<img>` element:
+
+```html
+<a href="https://example.com">
+  <img src="ASSETS/photo.jpg" alt="Description of the photo">
+</a>
+```
+
+Links can point to a full URL, a page section such as `#contact`, an email
+address such as `mailto:name@example.com`, or a phone number such as
+`tel:+15551234567`. Use descriptive link text and keep the image's `alt`
+description meaningful.
+
+The video cards are already links; replace their placeholder `href="#"` with
+the video URL. Project cards are buttons that open their image galleries, so
+don't wrap them in another link. To make a project card navigate somewhere,
+change its button to an anchor and give it the destination URL.
