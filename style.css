@@ -173,9 +173,8 @@ h3 {
   margin-inline: auto;
 }
 
-#video .container,
-#work .container,
-#experience > .container {
+#experience > .container,
+#contact .container {
   width: min(calc(100vw - 32px), 1400px);
 }
 
