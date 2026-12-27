@@ -228,7 +228,14 @@ h3 {
 }
 
 #work {
-  background: var(--color-cream);
+  background-color: var(--color-cream);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-blue-tint) 0,
+    var(--color-blue-tint) 40px,
+    var(--color-cream) 40px,
+    var(--color-cream) 80px
+  );
 }
 
 #work h2 {
