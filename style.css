@@ -245,7 +245,7 @@ h3 {
 #skills {
   background-color: var(--color-cream);
   background-image: repeating-linear-gradient(
-    180deg,
+    90deg,
     var(--color-blue-tint) 0,
     var(--color-blue-tint) 40px,
     var(--color-cream) 40px,
