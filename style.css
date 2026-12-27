@@ -229,6 +229,17 @@ h3 {
   transform: scale(1.1);
 }
 
+#approach {
+  --approach-dot-brown: #C4A996;
+  --approach-dot-blue: #A3B5CD;
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(circle, var(--approach-dot-brown) 1.5px, transparent 1.6px),
+    radial-gradient(circle, var(--approach-dot-blue) 1.5px, transparent 1.6px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
 #work {
   background-color: var(--color-cream);
   background-image: repeating-linear-gradient(
@@ -1161,6 +1172,11 @@ h3 {
 
   [data-theme="dark"] .site-header {
     background: rgba(24, 27, 36, 0.96);
+  }
+
+  [data-theme="dark"] #approach {
+    --approach-dot-brown: #846C61;
+    --approach-dot-blue: #7085A2;
   }
 
   [data-theme="dark"] .brand {
