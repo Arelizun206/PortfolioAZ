@@ -2,8 +2,9 @@
 
 ## Light and dark themes
 
-Visitors can use the Dark mode button in the header to switch themes. Their
-choice is saved in browser storage when available; the site defaults to light.
+Visitors can use the Dark mode button in the header to switch themes, then
+select Default to return to light mode. Their choice is saved in browser
+storage when available; the site defaults to light.
 
 ## Adding links
 

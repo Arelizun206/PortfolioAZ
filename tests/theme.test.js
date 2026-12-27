@@ -51,27 +51,31 @@ function loadPage(savedTheme, storageBlocked = false) {
 test("theme toggle switches between light and dark and saves the choice", () => {
   const page = loadPage(null);
   assert.equal(page.button.hidden, false);
-  assert.equal(page.attributes["aria-pressed"], "false");
+  assert.equal(page.button.textContent, "Dark mode");
+  assert.equal(page.attributes["aria-label"], "Switch to dark mode");
   page.click();
   assert.equal(page.document.documentElement.dataset.theme, "dark");
-  assert.equal(page.attributes["aria-pressed"], "true");
+  assert.equal(page.button.textContent, "Default");
+  assert.equal(page.attributes["aria-label"], "Switch to default light mode");
   assert.equal(page.saved(), "dark");
   page.click();
   assert.equal(page.document.documentElement.dataset.theme, "light");
-  assert.equal(page.attributes["aria-pressed"], "false");
+  assert.equal(page.button.textContent, "Dark mode");
+  assert.equal(page.attributes["aria-label"], "Switch to dark mode");
   assert.equal(page.saved(), "light");
 });
 
 test("saved dark theme is restored before the toggle is initialized", () => {
   const page = loadPage("dark");
   assert.equal(page.document.documentElement.dataset.theme, "dark");
-  assert.equal(page.attributes["aria-pressed"], "true");
+  assert.equal(page.button.textContent, "Default");
+  assert.equal(page.attributes["aria-label"], "Switch to default light mode");
 });
 
 test("theme still switches when browser storage is unavailable", () => {
   const page = loadPage(null, true);
   page.click();
   assert.equal(page.document.documentElement.dataset.theme, "dark");
-  assert.equal(page.attributes["aria-pressed"], "true");
+  assert.equal(page.button.textContent, "Default");
   assert.equal(page.warnings.length, 2);
 });
