@@ -193,13 +193,10 @@ h3 {
   color: var(--color-paper);
 }
 
-#work,
 #experience {
   background: var(--color-prussian-blue);
 }
 
-#work .eyebrow,
-#work h2,
 #experience .eyebrow,
 #experience h2,
 #experience h3,
@@ -223,6 +220,15 @@ h3 {
   background: var(--color-espresso);
   box-shadow: 0 0 0 3px var(--color-paper);
   transform: scale(1.1);
+}
+
+#work {
+  background: var(--color-blue-tint);
+}
+
+#work .eyebrow,
+#work h2 {
+  color: var(--color-prussian-blue);
 }
 
 #experience .education h3,
@@ -477,11 +483,20 @@ h3 {
 
 .case {
   padding: 0;
-  background: var(--color-paper);
+  background: var(--color-prussian-blue);
   border-top: 5px solid var(--color-deep-mocha);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   overflow: hidden;
+}
+
+.case h3,
+.case .case__action {
+  color: var(--color-paper);
+}
+
+.case .case__action {
+  border-top-color: var(--color-blue);
 }
 
 .case:nth-child(even) {
@@ -504,7 +519,7 @@ h3 {
 }
 
 .case__trigger:hover h3 {
-  color: var(--color-warm-mocha);
+  color: var(--color-blush);
 }
 
 .case__trigger:focus-visible {
@@ -540,7 +555,7 @@ h3 {
 }
 
 .case p:not(.case__context) {
-  color: var(--color-ink-soft);
+  color: var(--color-paper);
 }
 
 .case-dialog {
@@ -650,6 +665,10 @@ h3 {
   display: block;
   color: var(--color-ink);
   text-decoration: none;
+}
+
+.section--dark .video-card {
+  color: var(--color-paper);
 }
 
 .video-card img {
