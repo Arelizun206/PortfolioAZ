@@ -24,6 +24,7 @@
   --color-shadow-plum: #25232E;
   --color-deep-mocha: #4D332C;
   --color-warm-mocha: #603A2A;
+  --color-light-brown: #E5D6C8;
   --color-espresso: #2A1B15;
   --color-taupe: #776155;
   --color-burgundy: #660033;
@@ -232,8 +233,8 @@ h3 {
   background-color: var(--color-cream);
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-blue-tint) 0,
-    var(--color-blue-tint) 40px,
+    var(--color-light-brown) 0,
+    var(--color-light-brown) 40px,
     var(--color-cream) 40px,
     var(--color-cream) 80px
   );
