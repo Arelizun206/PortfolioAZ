@@ -182,8 +182,15 @@ h3 {
 }
 
 #photography {
-  background-color: var(--color-blue-tint, #E8ECF2);
-  border-block: 1px solid var(--color-line);
+  background-color: var(--color-prussian-blue);
+  border-block: 1px solid var(--color-prussian-blue);
+  color: var(--color-paper);
+}
+
+#photography h2,
+#photography .eyebrow,
+#photography .photography-carousel__status {
+  color: var(--color-paper);
 }
 
 #work,
@@ -852,7 +859,7 @@ h3 {
 .photography-carousel__viewport {
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: var(--color-paper);
+  background: var(--color-prussian-blue);
   box-shadow: var(--shadow-card);
 }
 
@@ -873,7 +880,7 @@ h3 {
   aspect-ratio: 4 / 5;
   margin: 0;
   padding-inline: var(--space-3);
-  background: var(--color-paper);
+  background: var(--color-prussian-blue);
   opacity: 0.72;
   transition: opacity 0.35s ease;
 }
@@ -1004,6 +1011,23 @@ h3 {
 /* Hero */
 .hero {
   padding-block: var(--space-24) var(--space-16);
+  background: var(--color-prussian-blue);
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero .lead {
+  color: var(--color-paper);
+}
+
+.hero .btn--outline {
+  color: var(--color-paper);
+  border-color: var(--color-paper);
+}
+
+.hero .btn--outline:hover {
+  background: var(--color-paper);
+  color: var(--color-prussian-blue);
 }
 
 .hero__grid {
