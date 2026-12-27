@@ -36,8 +36,9 @@
     <a class="brand" href="#top" aria-label="Areli Zuniga, back to top">AZ</a>
     <nav class="site-nav" aria-label="Primary">
       <a href="#approach">Approach</a>
-      <a href="#work">Work</a>
+      <a href="#video">Video</a>
       <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
       <a href="#photography">Photography</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -55,7 +56,7 @@
         <p class="lead">I specialize in planning campaigns and producing videos and social content that carries them, with measured results.</p>
         <div class="actions">
           <a class="btn btn--primary" href="#work">View selected work</a>
-          <a class="btn btn--outline" href="ZunigaAreli..Resume%20.pdf" download>Download resume (PDF)</a>
+          <a class="btn btn--outline" href="ZunigaAreli..Resume.pdf" download>Download resume (PDF)</a>
         </div>
       </div>
       <figure class="hero__photo">
@@ -117,6 +118,42 @@
           <p>Post or hand off final outputs with clear instructions and guidelines.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO ============ -->
+  <section class="section" id="video" aria-labelledby="video-title">
+    <div class="container">
+      <header class="section__header">
+        <p class="eyebrow">Video</p>
+        <h2 id="video-title">Short-form video</h2>
+      </header>
+      <ul class="video-grid">
+        <li>
+          <a class="video-card" href="https://www.instagram.com/reel/DU9OVazgXhu/?gwpx=MTZpYnUxcTZicjBjdw==" target="_blank" rel="noopener noreferrer" aria-label="Oat milk campaign video">
+            <img src="ASSETS/IMG_0725.png" alt="Oat milk campaign video thumbnail" width="360" height="640" loading="lazy">
+            <span class="video-card__title">Oat milk campaign</span>
+          </a>
+        </li>
+        <li>
+          <a class="video-card" href="https://www.instagram.com/reel/DXE6MEGgt70/?bqrl=aGNuZTM1amFvbmR5" target="_blank" rel="noopener noreferrer" aria-label="Upcoming events video">
+            <img src="ASSETS/IMG_0726.png" alt="Upcoming events video thumbnail" width="360" height="640" loading="lazy">
+            <span class="video-card__title">Upcoming events</span>
+          </a>
+        </li>
+        <li>
+          <a class="video-card" href="https://www.instagram.com/reel/DU1o8j8gfUE/?lqvp=eWlwYmhyNTNiYTYx" target="_blank" rel="noopener noreferrer" aria-label="Event promotion video">
+            <img src="ASSETS/IMG_0724.png" alt="Event promotion video thumbnail" width="360" height="640" loading="lazy">
+            <span class="video-card__title">Event promotion</span>
+          </a>
+        </li>
+        <li>
+          <a class="video-card" href="https://www.instagram.com/reel/DUTsfFBAcT1/?hvrq=MW5qM2d6eWsyNWV2Ng==" target="_blank" rel="noopener noreferrer" aria-label="New implementation video">
+            <img src="ASSETS/IMG_0723.png" alt="New implementation video thumbnail" width="360" height="640" loading="lazy">
+            <span class="video-card__title">New implementation</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -453,39 +490,54 @@
     </dialog>
   </section>
 
-  <!-- ============ VIDEO ============ -->
-  <section class="section" id="video" aria-labelledby="video-title">
+  <!-- ============ PHOTOGRAPHY ============ -->
+  <section class="section section--tinted" id="photography" aria-labelledby="photography-title">
     <div class="container">
       <header class="section__header">
-        <p class="eyebrow">Video</p>
-        <h2 id="video-title">Short-form video</h2>
+        <h2 id="photography-title">Photography Examples</h2>
       </header>
-      <ul class="video-grid">
-        <li>
-          <a class="video-card" href="https://www.instagram.com/reel/DU9OVazgXhu/?gwpx=MTZpYnUxcTZicjBjdw==" target="_blank" rel="noopener noreferrer" aria-label="Oat milk campaign video">
-            <img src="ASSETS/IMG_0725.png" alt="Oat milk campaign video thumbnail" width="360" height="640" loading="lazy">
-            <span class="video-card__title">Oat milk campaign</span>
-          </a>
-        </li>
-        <li>
-          <a class="video-card" href="https://www.instagram.com/reel/DXE6MEGgt70/?bqrl=aGNuZTM1amFvbmR5" target="_blank" rel="noopener noreferrer" aria-label="Upcoming events video">
-            <img src="ASSETS/IMG_0726.png" alt="Upcoming events video thumbnail" width="360" height="640" loading="lazy">
-            <span class="video-card__title">Upcoming events</span>
-          </a>
-        </li>
-        <li>
-          <a class="video-card" href="https://www.instagram.com/reel/DU1o8j8gfUE/?lqvp=eWlwYmhyNTNiYTYx" target="_blank" rel="noopener noreferrer" aria-label="Event promotion video">
-            <img src="ASSETS/IMG_0724.png" alt="Event promotion video thumbnail" width="360" height="640" loading="lazy">
-            <span class="video-card__title">Event promotion</span>
-          </a>
-        </li>
-        <li>
-          <a class="video-card" href="https://www.instagram.com/reel/DUTsfFBAcT1/?hvrq=MW5qM2d6eWsyNWV2Ng==" target="_blank" rel="noopener noreferrer" aria-label="New implementation video">
-            <img src="ASSETS/IMG_0723.png" alt="New implementation video thumbnail" width="360" height="640" loading="lazy">
-            <span class="video-card__title">New implementation</span>
-          </a>
-        </li>
-      </ul>
+
+      <div class="photography-carousel" data-photography-carousel role="region" aria-roledescription="carousel" aria-label="Photography gallery">
+        <button class="photography-carousel__button photography-carousel__button--previous" type="button" aria-label="Previous photograph" data-carousel-previous>&larr;</button>
+        <div class="photography-carousel__viewport">
+          <div class="photography-carousel__track" aria-live="polite">
+            <figure class="photography-slide" aria-label="Photograph 1 of 32"><img src="PHOTOGRAPHY/WEB/IMG_1462.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 2 of 32"><img src="PHOTOGRAPHY/WEB/IMG_1709.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 3 of 32"><img src="PHOTOGRAPHY/WEB/boat.jpg" alt="Boat" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 4 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2093.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 5 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2265.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 6 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2841.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 7 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2901.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 8 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2966.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 9 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3490.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 10 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3523.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 11 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3536.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 12 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3617.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 13 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3837.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 14 of 32"><img src="PHOTOGRAPHY/WEB/IMG_4791.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 15 of 32"><img src="PHOTOGRAPHY/WEB/IMG_5348.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 16 of 32"><img src="PHOTOGRAPHY/WEB/IMG_7102.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 17 of 32"><img src="PHOTOGRAPHY/WEB/IMG_9212.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 18 of 32"><img src="PHOTOGRAPHY/WEB/Bagel.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 19 of 32"><img src="PHOTOGRAPHY/WEB/Blankstreet.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 20 of 32"><img src="PHOTOGRAPHY/WEB/Books.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 21 of 32"><img src="PHOTOGRAPHY/WEB/Cafa.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 22 of 32"><img src="PHOTOGRAPHY/WEB/Camera.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 23 of 32"><img src="PHOTOGRAPHY/WEB/City.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 24 of 32"><img src="PHOTOGRAPHY/WEB/Diesel.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 25 of 32"><img src="PHOTOGRAPHY/WEB/IMG_9885.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 26 of 32"><img src="PHOTOGRAPHY/WEB/Ireland.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 27 of 32"><img src="PHOTOGRAPHY/WEB/Leaves.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 28 of 32"><img src="PHOTOGRAPHY/WEB/Pizza.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 29 of 32"><img src="PHOTOGRAPHY/WEB/Scenery.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 30 of 32"><img src="PHOTOGRAPHY/WEB/Sushi.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 31 of 32"><img src="PHOTOGRAPHY/WEB/Bee.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+            <figure class="photography-slide" aria-label="Photograph 32 of 32"><img src="PHOTOGRAPHY/WEB/Boba.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
+          </div>
+        </div>
+        <button class="photography-carousel__button photography-carousel__button--next" type="button" aria-label="Next photograph" data-carousel-next>&rarr;</button>
+        <div class="photography-carousel__status" aria-live="polite" aria-atomic="true" data-carousel-status>1 / 32</div>
+      </div>
     </div>
   </section>
 
@@ -543,56 +595,6 @@
     </div>
   </section>
   
-  <!-- ============ PHOTOGRAPHY ============ -->
-  <section class="section section--tinted" id="photography" aria-labelledby="photography-title">
-    <div class="container">
-      <header class="section__header">
-        <h2 id="photography-title">Photography Examples</h2>
-      </header>
-
-      <div class="photography-carousel" data-photography-carousel role="region" aria-roledescription="carousel" aria-label="Photography gallery">
-        <button class="photography-carousel__button photography-carousel__button--previous" type="button" aria-label="Previous photograph" data-carousel-previous>&larr;</button>
-        <div class="photography-carousel__viewport">
-          <div class="photography-carousel__track" aria-live="polite">
-            <figure class="photography-slide" aria-label="Photograph 1 of 32"><img src="PHOTOGRAPHY/WEB/IMG_1462.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 2 of 32"><img src="PHOTOGRAPHY/WEB/IMG_1709.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 3 of 32"><img src="PHOTOGRAPHY/WEB/boat.jpg" alt="Boat" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 4 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2093.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 5 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2265.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 6 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2841.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 7 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2901.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 8 of 32"><img src="PHOTOGRAPHY/WEB/IMG_2966.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 9 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3490.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 10 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3523.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 11 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3536.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 12 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3617.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 13 of 32"><img src="PHOTOGRAPHY/WEB/IMG_3837.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 14 of 32"><img src="PHOTOGRAPHY/WEB/IMG_4791.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 15 of 32"><img src="PHOTOGRAPHY/WEB/IMG_5348.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 16 of 32"><img src="PHOTOGRAPHY/WEB/IMG_7102.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 17 of 32"><img src="PHOTOGRAPHY/WEB/IMG_9212.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 18 of 32"><img src="PHOTOGRAPHY/WEB/Bagel.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 19 of 32"><img src="PHOTOGRAPHY/WEB/Blankstreet.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 20 of 32"><img src="PHOTOGRAPHY/WEB/Books.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 21 of 32"><img src="PHOTOGRAPHY/WEB/Cafa.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 22 of 32"><img src="PHOTOGRAPHY/WEB/Camera.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 23 of 32"><img src="PHOTOGRAPHY/WEB/City.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 24 of 32"><img src="PHOTOGRAPHY/WEB/Diesel.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 25 of 32"><img src="PHOTOGRAPHY/WEB/IMG_9885.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 26 of 32"><img src="PHOTOGRAPHY/WEB/Ireland.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 27 of 32"><img src="PHOTOGRAPHY/WEB/Leaves.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 28 of 32"><img src="PHOTOGRAPHY/WEB/Pizza.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 29 of 32"><img src="PHOTOGRAPHY/WEB/Scenery.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 30 of 32"><img src="PHOTOGRAPHY/WEB/Sushi.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 31 of 32"><img src="PHOTOGRAPHY/WEB/Bee.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-            <figure class="photography-slide" aria-label="Photograph 32 of 32"><img src="PHOTOGRAPHY/WEB/Boba.jpg" alt="Photography from Areli Zuniga's portfolio" loading="lazy"></figure>
-          </div>
-        </div>
-        <button class="photography-carousel__button photography-carousel__button--next" type="button" aria-label="Next photograph" data-carousel-next>&rarr;</button>
-        <div class="photography-carousel__status" aria-live="polite" aria-atomic="true" data-carousel-status>1 / 32</div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ CONTACT ============ -->
   <section class="section section--dark" id="contact" aria-labelledby="contact-title">
