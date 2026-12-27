@@ -37,6 +37,7 @@
   --color-pink-tint: #F3E7E8;
   --color-blue: #5F6F92;
   --color-blue-tint: #E8ECF2;
+  --color-pastel-blue: #DCEBFF;
   --color-blue-ink: #111B2F;
 
   /* Type */
@@ -245,9 +246,9 @@ h3 {
 #skills {
   background-color: var(--color-cream);
   background-image: repeating-linear-gradient(
-    90deg,
-    var(--color-blue-tint) 0,
-    var(--color-blue-tint) 40px,
+    180deg,
+    var(--color-pastel-blue) 0,
+    var(--color-pastel-blue) 40px,
     var(--color-cream) 40px,
     var(--color-cream) 80px
   );
