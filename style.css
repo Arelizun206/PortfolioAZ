@@ -24,7 +24,7 @@
   --color-shadow-plum: #25232E;
   --color-deep-mocha: #4D332C;
   --color-warm-mocha: #603A2A;
-  --color-light-brown: #DDC9B7;
+  --color-light-brown: #C6A88F;
   --color-espresso: #2A1B15;
   --color-taupe: #776155;
   --color-burgundy: #660033;
@@ -1092,6 +1092,12 @@ h3 {
   border: 6px solid var(--color-paper);
   background: var(--color-pink-tint);
   box-shadow: var(--shadow-card);
+  transition: box-shadow 220ms ease;
+}
+
+.hero__photo:hover,
+.hero__photo:focus-within {
+  box-shadow: 0 0 28px rgba(221, 201, 183, 0.85), var(--shadow-card);
 }
 
 .hero__photo img {
