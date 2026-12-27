@@ -838,10 +838,14 @@ h3 {
 }
 
 /* Photography */
+#photography .container {
+  width: min(100% - 48px, 1200px);
+}
+
 .photography-carousel {
   position: relative;
   width: 100%;
-  max-width: 1080px;
+  max-width: 1200px;
   margin-inline: auto;
 }
 
@@ -853,14 +857,18 @@ h3 {
 }
 
 .photography-carousel__track {
+  position: relative;
   display: flex;
-  padding-inline: 20%;
   width: 100%;
   transition: transform 0.35s ease;
 }
 
+.photography-carousel__track--instant {
+  transition: none;
+}
+
 .photography-slide {
-  flex: 0 0 60%;
+  flex: 0 0 36%;
   min-width: 0;
   aspect-ratio: 4 / 5;
   margin: 0;
@@ -1064,8 +1072,12 @@ h3 {
     --header-height: 60px;
   }
 
+  #photography .container {
+    width: calc(100% - 32px);
+  }
+
   .photography-slide {
-    flex-basis: 84%;
+    flex-basis: 50.4%;
   }
 
   .photography-carousel__button {
