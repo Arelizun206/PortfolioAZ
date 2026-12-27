@@ -242,6 +242,17 @@ h3 {
   color: var(--color-prussian-blue);
 }
 
+#skills {
+  background-color: var(--color-cream);
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--color-blue-tint) 0,
+    var(--color-blue-tint) 40px,
+    var(--color-cream) 40px,
+    var(--color-cream) 80px
+  );
+}
+
 #experience .education h3,
 #experience .education p {
   color: var(--color-prussian-blue);
