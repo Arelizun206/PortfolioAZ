@@ -689,7 +689,7 @@ h3 {
   border-radius: var(--radius-md);
   background: var(--color-blue-tint);
   box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .video-card:hover img {
@@ -700,6 +700,22 @@ h3 {
   display: block;
   margin-top: var(--space-3);
   font-weight: 700;
+}
+
+.experience-details > summary,
+.process__step,
+.case {
+  transition: box-shadow 0.2s ease;
+}
+
+.experience-details > summary:hover,
+.experience-details > summary:focus-visible,
+.process__step:hover,
+.case:hover,
+.case:focus-within,
+.video-card:hover img,
+.video-card:focus-visible img {
+  box-shadow: 0 0 24px rgba(181, 139, 110, 0.65), var(--shadow-card);
 }
 
 /* Timeline */
