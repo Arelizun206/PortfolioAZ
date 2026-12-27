@@ -6,7 +6,9 @@
   var themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
     function updateThemeToggle() {
-      themeToggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
+      var isDark = document.documentElement.dataset.theme === "dark";
+      themeToggle.textContent = isDark ? "Default" : "Dark mode";
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to default light mode" : "Switch to dark mode");
     }
 
     updateThemeToggle();
