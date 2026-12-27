@@ -175,7 +175,7 @@ h3 {
 
 #experience > .container,
 #contact .container {
-  width: min(calc(100vw - 32px), 1400px);
+  width: min(calc(100vw - 32px), 1200px);
 }
 
 .section {
