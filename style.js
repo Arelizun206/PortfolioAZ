@@ -3,6 +3,26 @@
 (function () {
   "use strict";
 
+  var themeToggle = document.querySelector(".theme-toggle");
+  if (themeToggle) {
+    function updateThemeToggle() {
+      themeToggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
+    }
+
+    updateThemeToggle();
+    themeToggle.hidden = false;
+    themeToggle.addEventListener("click", function () {
+      var theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      updateThemeToggle();
+      try {
+        localStorage.setItem("portfolio-theme", theme);
+      } catch (error) {
+        console.warn("Could not save the theme preference.", error);
+      }
+    });
+  }
+
   // 1. Keep the copyright year current.
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

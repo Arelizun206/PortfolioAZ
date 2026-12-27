@@ -1,5 +1,10 @@
 # PortfolioAZ
 
+## Light and dark themes
+
+Visitors can use the Dark mode button in the header to switch themes. Their
+choice is saved in browser storage when available; the site defaults to light.
+
 ## Adding links
 
 Edit `index.html` and wrap the text or image you want to link in an anchor:
