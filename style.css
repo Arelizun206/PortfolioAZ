@@ -1102,11 +1102,24 @@ h3 {
 }
 
 .hero h1 {
-  transition: text-shadow 220ms ease;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
 }
 
-.hero h1:hover {
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 28px rgba(221, 201, 183, 0.85);
+.hero h1::after {
+  content: "";
+  position: absolute;
+  inset: -8px -12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  pointer-events: none;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.hero h1:hover::after {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 18px rgba(221, 201, 183, 0.85);
 }
 
 .hero .btn--outline {
