@@ -1102,24 +1102,15 @@ h3 {
 }
 
 .hero h1 {
-  position: relative;
   width: fit-content;
   max-width: 100%;
+  -webkit-text-stroke: 0 transparent;
+  transition: -webkit-text-stroke 220ms ease, filter 220ms ease;
 }
 
-.hero h1::after {
-  content: "";
-  position: absolute;
-  inset: -8px -12px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  pointer-events: none;
-  transition: border-color 220ms ease, box-shadow 220ms ease;
-}
-
-.hero h1:hover::after {
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 0 18px rgba(221, 201, 183, 0.85);
+.hero h1:hover {
+  -webkit-text-stroke: 1.5px rgba(238, 207, 188, 0.95);
+  filter: drop-shadow(0 0 7px rgba(221, 201, 183, 0.9));
 }
 
 .hero .btn--outline {
