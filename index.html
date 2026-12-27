@@ -23,8 +23,17 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=img-7654-hero-white-lead-section-colors-contact-1200-work-stripes-brown-skills-pastel-deeper-portrait-glow-light-stripes-card-glow">
-  <script src="style.js?v=photography-loop" defer></script>
+  <script>
+    try {
+      if (localStorage.getItem("portfolio-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) {
+      console.warn("Could not load the saved theme preference.", error);
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=light-dark-theme">
+  <script src="style.js?v=light-dark-theme" defer></script>
 </head>
 <body>
 
@@ -42,6 +51,7 @@
       <a href="#photography">Photography</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
   </div>
 </header>
 
