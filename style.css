@@ -1438,6 +1438,15 @@ h3 {
   --radius-md: 18px;
 }
 
+[data-style="creative"] .hero {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-prussian-blue) 48%, transparent),
+      color-mix(in srgb, var(--color-prussian-blue) 58%, transparent)
+    ),
+    url("PHOTOGRAPHY/WEB/Bee.jpg");
+}
+
 [data-style="bold"] {
   --color-prussian-blue: #103D3A;
   --color-warm-mocha: #85520D;
