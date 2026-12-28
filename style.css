@@ -1448,14 +1448,14 @@ h3 {
 }
 
 [data-style="creative"] .brand {
-  height: 48px;
-  padding-bottom: 0;
-  font-size: 0.75rem;
-  clip-path: polygon(50% 0%, 62% 34%, 98% 35%, 69% 56%, 80% 92%, 50% 70%, 20% 92%, 31% 56%, 2% 35%, 38% 34%);
+  height: 50px;
+  padding-bottom: 7px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 0;
 }
 
 [data-style="creative"] #photography {
-  padding-block: clamp(24px, 4vh, 48px);
+  padding-block: clamp(16px, 3vh, 28px);
 }
 
 [data-style="creative"] #photography .section__header {
@@ -1468,7 +1468,7 @@ h3 {
 
 [data-style="creative"] .magazine:not([hidden]) {
   display: block;
-  width: min(100%, 760px, 105vh);
+  width: min(100%, 820px, 110vh);
   margin-inline: auto;
 }
 
@@ -1479,8 +1479,8 @@ h3 {
 .magazine__book {
   position: relative;
   perspective: 1500px;
-  height: min(52vh, 440px);
-  min-height: 180px;
+  height: min(64vh, 600px);
+  min-height: 220px;
   box-shadow: 0 16px 35px rgba(20, 10, 20, 0.3);
 }
 
@@ -1507,10 +1507,11 @@ h3 {
 }
 
 .magazine__page img {
+  flex: 1 1 auto;
   width: 100%;
   min-height: 0;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
+  object-fit: cover;
 }
 
 .magazine__page figcaption {
@@ -1520,21 +1521,31 @@ h3 {
 }
 
 .magazine__page--cover {
-  justify-content: center;
-  align-items: center;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+.magazine__page--cover img {
+  position: absolute;
+  inset: 0;
+}
+
+.magazine__page--cover strong {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  width: 100%;
+  padding: 0.5em;
+  background: rgba(48, 24, 42, 0.6);
+  color: white;
   text-align: center;
-  background: #ead9d2;
   font-family: var(--font-serif);
 }
 
 .magazine__page--cover strong {
   font-size: clamp(1.1rem, 3vw, 2.4rem);
   line-height: 1.1;
-}
-
-.magazine__page--cover span {
-  margin-top: 1em;
-  font-size: clamp(0.65rem, 1vw, 0.85rem);
 }
 
 .magazine__page--blank {

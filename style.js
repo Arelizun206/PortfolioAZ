@@ -291,7 +291,7 @@
       var magazineNext = magazine.querySelector("[data-magazine-next]");
       var magazineStatus = magazine.querySelector("[data-magazine-status]");
       var magazineIndex = 0;
-      var magazineLast = Math.ceil(photographySlides.length / 2) + 1;
+      var magazineLast = Math.floor(photographySlides.length / 2) + 1;
       var magazineTouch = null;
 
       function makeMagazinePage(kind, title, detail) {
@@ -310,47 +310,60 @@
       function makePhotoPage(index) {
         var page = document.createElement("figure");
         page.className = "magazine__page";
-        var image = photographySlides[index].querySelector("img").cloneNode(true);
+        var sourceImage = photographySlides[index].querySelector("img");
+        var image = sourceImage.cloneNode(true);
+        image.alt = sourceImage.alt;
         var caption = document.createElement("figcaption");
         caption.textContent = "Photograph " + (index + 1) + " / " + photographySlides.length;
         page.append(image, caption);
         return page;
       }
 
-      function showMagazine(index) {
-        if (index < 0 || index > magazineLast) return;
+      function showMagazineCover() {
+        var page = makeMagazinePage("cover");
+        var image = document.querySelector(".hero__photo img").cloneNode(true);
+        image.alt = "";
+        var title = document.createElement("strong");
+        title.textContent = "Areli Z";
+        page.append(image, title);
+        return page;
+      }
+
+      function showMagazine(index, direction) {
+        var pageCount = magazineLast + 1;
+        index = (index + pageCount) % pageCount;
         var turning = magazineBook.querySelector(".magazine__turning");
         if (turning) turning.remove();
         if (index !== magazineIndex && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          var forward = index > magazineIndex;
+          var forward = direction > 0;
           var oldPage = magazineSpread.children[forward ? 1 : 0].cloneNode(true);
           oldPage.classList.add("magazine__turning", forward ? "magazine__turning--next" : "magazine__turning--previous");
           oldPage.setAttribute("aria-hidden", "true");
+          oldPage.style.width = "50%";
           oldPage.addEventListener("animationend", function () { oldPage.remove(); }, { once: true });
           magazineBook.append(oldPage);
         }
         magazineIndex = index;
         if (index === 0) {
-          magazineSpread.replaceChildren(makeMagazinePage("blank"), makeMagazinePage("cover", "Photography journal", "Areli Zuniga  /  Visual stories"));
+          magazineSpread.replaceChildren(makeMagazinePage("blank"), showMagazineCover());
           magazineStatus.textContent = "Cover";
         } else if (index === magazineLast) {
-          magazineSpread.replaceChildren(makeMagazinePage("cover", "Thank you for viewing", "Areli Zuniga  /  Photography"), makeMagazinePage("blank"));
-          magazineStatus.textContent = "Back cover";
+          magazineSpread.replaceChildren(makePhotoPage(photographySlides.length - 1), makeMagazinePage("blank"));
+          magazineStatus.textContent = "Photo " + photographySlides.length + " / " + photographySlides.length;
         } else {
           var first = (index - 1) * 2;
-          magazineSpread.replaceChildren(makePhotoPage(first), first + 1 < photographySlides.length ? makePhotoPage(first + 1) : makeMagazinePage("blank"));
-          magazineStatus.textContent = "Photos " + (first + 1) + (first + 1 < photographySlides.length ? "–" + (first + 2) : "") + " / " + photographySlides.length;
+          magazineSpread.replaceChildren(makePhotoPage(first), makePhotoPage(first + 1));
+          magazineStatus.textContent = "Photos " + (first + 1) + "–" + (first + 2) + " / " + photographySlides.length;
         }
-        magazinePrevious.disabled = index === 0;
-        magazineNext.disabled = index === magazineLast;
       }
 
-      magazinePrevious.addEventListener("click", function () { showMagazine(magazineIndex - 1); });
-      magazineNext.addEventListener("click", function () { showMagazine(magazineIndex + 1); });
+      magazinePrevious.addEventListener("click", function () { showMagazine(magazineIndex - 1, -1); });
+      magazineNext.addEventListener("click", function () { showMagazine(magazineIndex + 1, 1); });
       magazine.addEventListener("keydown", function (event) {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
-          showMagazine(magazineIndex + (event.key === "ArrowLeft" ? -1 : 1));
+          var direction = event.key === "ArrowLeft" ? -1 : 1;
+          showMagazine(magazineIndex + direction, direction);
         }
       });
       magazine.addEventListener("touchstart", function (event) {
@@ -360,7 +373,10 @@
         if (!magazineTouch) return;
         var dx = event.changedTouches[0].clientX - magazineTouch.x;
         var dy = event.changedTouches[0].clientY - magazineTouch.y;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showMagazine(magazineIndex + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+          var direction = dx < 0 ? 1 : -1;
+          showMagazine(magazineIndex + direction, direction);
+        }
         magazineTouch = null;
       }, { passive: true });
       showMagazine(0);
