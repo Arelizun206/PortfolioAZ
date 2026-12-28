@@ -1162,12 +1162,15 @@ h3 {
 }
 
 [data-style="bold"] #photography .photography-slide {
+  display: grid;
   min-height: 0;
   aspect-ratio: auto;
   margin: 0;
   padding: 0;
+  place-items: center;
   overflow: hidden;
   border-radius: 8px;
+  background: var(--color-prussian-blue);
   opacity: 1;
   transition: none;
 }
@@ -1178,7 +1181,7 @@ h3 {
 
 [data-style="bold"] #photography .photography-slide img {
   display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 [data-style="bold"] #photography .photography-slide:nth-child(12n + 2) {
@@ -1240,8 +1243,12 @@ h3 {
 }
 
 [data-style="bold"] #photography .photography-lightbox img {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
+  max-width: min(84vw, 1200px);
+  max-height: 82vh;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
   object-fit: contain;
 }
 
