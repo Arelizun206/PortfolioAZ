@@ -453,6 +453,10 @@ h3 {
   gap: var(--space-3);
 }
 
+.style-quiz__choices[hidden] {
+  display: none;
+}
+
 .style-quiz__choice {
   display: flex;
   flex: 1 1 190px;
@@ -502,18 +506,6 @@ h3 {
 
 .style-quiz__swatch--minimal {
   background: linear-gradient(135deg, #34445B 50%, #A9B9CE 50%);
-}
-
-.style-quiz__reset {
-  padding: var(--space-2) var(--space-3);
-  border: 0;
-  background: transparent;
-  color: var(--color-blue);
-  font: inherit;
-  font-size: var(--text-sm);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
 }
 
 .style-quiz__status {

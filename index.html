@@ -36,8 +36,8 @@
       console.warn("Could not load saved portfolio preferences.", error);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=portfolio-style-quiz">
-  <script src="style.js?v=portfolio-style-quiz" defer></script>
+  <link rel="stylesheet" href="style.css?v=style-greeting">
+  <script src="style.js?v=style-greeting" defer></script>
 </head>
 <body>
 
@@ -62,34 +62,14 @@
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="container hero__grid">
-      <div class="hero__content">
-        <p class="eyebrow">Marketing · Content · Events · Strategy · Sales Development</p>
-        <h1 id="hero-title"><a href="https://www.linkedin.com/in/areli-zuniga/">Areli Zuniga</a></h1>
-        <p class="lead">I specialize in planning campaigns and producing videos and social content that carries them, with measured results.</p>
-        <div class="actions">
-          <a class="btn btn--primary" href="#work">View selected work</a>
-          <a class="btn btn--outline" href="ZunigaAreli..Resume.pdf" download>Download resume (PDF)</a>
-        </div>
-      </div>
-      <figure class="hero__photo">
-        <a href="https://www.linkedin.com/in/areli-zuniga/">
-        <img src="ASSETS/View recent photos 5 (1).png" alt="Areli Zuniga seated by a stone railing in dappled sunlight" width="480" height="480">
-        </a>
-      </figure>
-    </div>
-  </section>
-
-  <section class="style-quiz" aria-labelledby="style-quiz-title">
+  <section class="style-quiz" id="style-quiz" aria-labelledby="style-quiz-title">
     <div class="container style-quiz__inner">
       <div class="style-quiz__intro">
-        <p class="eyebrow">A quick style quiz</p>
-        <h2 id="style-quiz-title">Which look feels like you?</h2>
-        <p>Pick a mood to give the portfolio a matching color palette and design.</p>
+        <p class="eyebrow">Welcome</p>
+        <h2 id="style-quiz-title">Hi! Welcome to my portfolio. What kind of style would you like to explore?</h2>
+        <p>Choose a look below. You can change it anytime.</p>
       </div>
-      <div class="style-quiz__choices" role="group" aria-label="Choose a portfolio style">
+      <div class="style-quiz__choices" role="group" aria-label="Choose a portfolio style" data-style-choices hidden>
         <button class="style-quiz__choice" type="button" data-portfolio-style="creative" aria-pressed="false">
           <span class="style-quiz__swatch style-quiz__swatch--creative" aria-hidden="true"></span>
           <span><strong>Creative &amp; warm</strong><small>Expressive color and softer shapes</small></span>
@@ -102,9 +82,36 @@
           <span class="style-quiz__swatch style-quiz__swatch--minimal" aria-hidden="true"></span>
           <span><strong>Calm &amp; minimal</strong><small>Cool tones and clean lines</small></span>
         </button>
-        <button class="style-quiz__reset" type="button" data-portfolio-style="original" aria-pressed="false">Use original design</button>
+        <button class="style-quiz__choice" type="button" data-style-surprise>
+          <span><strong>Surprise me</strong><small>Choose a look for me</small></span>
+        </button>
+        <button class="style-quiz__choice" type="button" data-portfolio-style="original" aria-pressed="false">
+          <span><strong>Keep the original</strong><small>View the original portfolio design</small></span>
+        </button>
       </div>
-      <p class="style-quiz__status" data-style-status role="status" aria-live="polite">Choose a style to preview a personalized look.</p>
+      <p class="style-quiz__status" data-style-status role="status" aria-live="polite"></p>
+      <noscript><p>JavaScript is needed to change the portfolio style. You can still explore the original design below.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <p class="eyebrow">Marketing · Content · Events · Strategy · Sales Development</p>
+        <h1 id="hero-title"><a href="https://www.linkedin.com/in/areli-zuniga/">Areli Zuniga</a></h1>
+        <p class="lead">I specialize in planning campaigns and producing videos and social content that carries them, with measured results.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#work">View selected work</a>
+          <a class="btn btn--outline" href="ZunigaAreli..Resume.pdf" download>Download resume (PDF)</a>
+          <a class="btn btn--outline" href="#style-quiz">Change style</a>
+        </div>
+      </div>
+      <figure class="hero__photo">
+        <a href="https://www.linkedin.com/in/areli-zuniga/">
+        <img src="ASSETS/View recent photos 5 (1).png" alt="Areli Zuniga seated by a stone railing in dappled sunlight" width="480" height="480">
+        </a>
+      </figure>
     </div>
   </section>
 
