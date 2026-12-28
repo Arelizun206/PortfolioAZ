@@ -174,6 +174,8 @@
     var photographySlides = Array.from(photographyCarousel.querySelectorAll(".photography-slide"));
     var photographyStatus = photographyCarousel.querySelector("[data-carousel-status]");
     var photographyViewport = photographyCarousel.querySelector(".photography-carousel__viewport");
+    var photographyLightbox = document.querySelector("[data-photography-lightbox]");
+    var photographyLightboxImage = photographyLightbox && photographyLightbox.querySelector("[data-photography-lightbox-image]");
     var photographyIndex = 0;
     var photographyWrapping = false;
     var touchStartX = null;
@@ -191,6 +193,13 @@
       var collage = document.documentElement.dataset.style === "bold";
       photographySlides.forEach(function (slide, slideIndex) {
         slide.setAttribute("aria-hidden", String(!collage && slideIndex !== photographyIndex));
+        if (collage) {
+          slide.setAttribute("role", "button");
+          slide.setAttribute("tabindex", "0");
+        } else {
+          slide.removeAttribute("role");
+          slide.removeAttribute("tabindex");
+        }
       });
       if (collage) {
         photographyViewport.setAttribute("tabindex", "0");
@@ -199,6 +208,24 @@
         photographyViewport.removeAttribute("tabindex");
         photographyViewport.removeAttribute("aria-label");
       }
+      if (!collage && photographyLightbox && photographyLightbox.open) photographyLightbox.close();
+    }
+
+    function openPhotographyLightbox(slide) {
+      if (document.documentElement.dataset.style !== "bold" || !photographyLightbox || !photographyLightboxImage) return;
+      var image = slide.querySelector("img");
+      photographyLightboxImage.src = image.currentSrc || image.src;
+      photographyLightboxImage.alt = image.alt;
+      photographyLightbox.showModal();
+    }
+
+    if (photographyLightbox) {
+      photographyLightbox.querySelector(".photography-lightbox__close").addEventListener("click", function () {
+        photographyLightbox.close();
+      });
+      photographyLightbox.addEventListener("click", function (event) {
+        if (event.target === photographyLightbox) photographyLightbox.close();
+      });
     }
 
     function centerPhotograph(slide, instant) {
@@ -267,6 +294,20 @@
     photographyCarousel.addEventListener("keydown", function (event) {
       if (event.key === "ArrowLeft") showPhotograph(photographyIndex - 1);
       if (event.key === "ArrowRight") showPhotograph(photographyIndex + 1);
+    });
+
+    photographyTrack.addEventListener("click", function (event) {
+      if (document.documentElement.dataset.style !== "bold") return;
+      var slide = event.target.closest(".photography-slide");
+      if (slide && !slide.classList.contains("photography-slide--clone")) openPhotographyLightbox(slide);
+    });
+
+    photographyTrack.addEventListener("keydown", function (event) {
+      if (document.documentElement.dataset.style !== "bold" || (event.key !== "Enter" && event.key !== " ")) return;
+      var slide = event.target.closest(".photography-slide");
+      if (!slide || slide.classList.contains("photography-slide--clone")) return;
+      event.preventDefault();
+      openPhotographyLightbox(slide);
     });
 
     photographyCarousel.addEventListener("touchstart", function (event) {

@@ -36,8 +36,8 @@
       console.warn("Could not load saved portfolio preferences.", error);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=bold-photo-collage">
-  <script src="style.js?v=bold-photo-collage" defer></script>
+  <link rel="stylesheet" href="style.css?v=bold-photo-lightbox">
+  <script src="style.js?v=bold-photo-lightbox" defer></script>
 </head>
 <body>
 
@@ -619,6 +619,10 @@
         <button class="photography-carousel__button photography-carousel__button--next" type="button" aria-label="Next photograph" data-carousel-next>&rarr;</button>
         <div class="photography-carousel__status" aria-live="polite" aria-atomic="true" data-carousel-status>1 / 33</div>
       </div>
+      <dialog class="photography-lightbox" data-photography-lightbox aria-label="Expanded photograph">
+        <button class="photography-lightbox__close" type="button" aria-label="Close expanded photograph">×</button>
+        <img data-photography-lightbox-image alt="">
+      </dialog>
       <div class="magazine" data-magazine role="region" aria-label="Photography magazine" tabindex="0" hidden>
         <div class="magazine__book">
           <div class="magazine__spread" data-magazine-spread></div>

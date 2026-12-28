@@ -1205,6 +1205,70 @@ h3 {
   outline-offset: 3px;
 }
 
+[data-style="bold"] #photography .photography-slide[role="button"] {
+  cursor: zoom-in;
+}
+
+[data-style="bold"] #photography .photography-slide[role="button"]:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: -3px;
+}
+
+[data-style="bold"] #photography .photography-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 3vw, 48px);
+  border: 0;
+  background: rgba(8, 18, 20, 0.96);
+  color: #fff;
+}
+
+[data-style="bold"] #photography .photography-lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+[data-style="bold"] #photography .photography-lightbox::backdrop {
+  background: rgba(8, 18, 20, 0.82);
+}
+
+[data-style="bold"] #photography .photography-lightbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-style="bold"] #photography .photography-lightbox__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(8, 18, 20, 0.8);
+  color: #fff;
+  font: inherit;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+[data-style="bold"] .brand {
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  padding: 0 0 0 6px;
+  font-size: 0.72rem;
+}
+
 .photography-carousel__button {
   position: absolute;
   top: 0;
