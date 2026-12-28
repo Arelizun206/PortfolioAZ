@@ -180,10 +180,26 @@
 
     var firstClone = photographySlides[0].cloneNode(true);
     var lastClone = photographySlides[photographySlides.length - 1].cloneNode(true);
+    firstClone.classList.add("photography-slide--clone");
+    lastClone.classList.add("photography-slide--clone");
     firstClone.setAttribute("aria-hidden", "true");
     lastClone.setAttribute("aria-hidden", "true");
     photographyTrack.prepend(lastClone);
     photographyTrack.append(firstClone);
+
+    function updatePhotographyAccessibility() {
+      var collage = document.documentElement.dataset.style === "bold";
+      photographySlides.forEach(function (slide, slideIndex) {
+        slide.setAttribute("aria-hidden", String(!collage && slideIndex !== photographyIndex));
+      });
+      if (collage) {
+        photographyViewport.setAttribute("tabindex", "0");
+        photographyViewport.setAttribute("aria-label", "Scrollable photography collage");
+      } else {
+        photographyViewport.removeAttribute("tabindex");
+        photographyViewport.removeAttribute("aria-label");
+      }
+    }
 
     function centerPhotograph(slide, instant) {
       if (instant) photographyTrack.classList.add("photography-carousel__track--instant");
@@ -231,9 +247,7 @@
       }
       photographyStatus.textContent = (photographyIndex + 1) + " / " + photographySlides.length;
 
-      photographySlides.forEach(function (slide, slideIndex) {
-        slide.setAttribute("aria-hidden", String(slideIndex !== photographyIndex));
-      });
+      updatePhotographyAccessibility();
 
       if (reducedMotion) finishPhotographyWrap();
     }
@@ -277,6 +291,7 @@
         photographyWrapping = false;
         clearPhotographyFlip();
         centerPhotograph(photographySlides[photographyIndex], true);
+        updatePhotographyAccessibility();
       });
     });
 
