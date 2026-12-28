@@ -21,11 +21,12 @@ In Bold & energetic, the key results scroll from right to left and pause on
 hover. The other palettes and visitors who prefer reduced motion see a static
 layout instead.
 
-Creative & warm presents the photography gallery as a magazine, with an
-single-page Areli cover, two-photo spreads and a final full-page photograph. Visitors can
-flip through and wrap back to the cover using the buttons, keyboard arrows, or
-swipe gestures; reduced-motion settings disable the page-turn animation.
-Each photograph has a white line alternating between the left and right edge.
+Creative & warm presents the photography gallery as a magazine, with a
+single-page Areli cover, two-photo spreads and a final photograph. Landscape
+photos fit fully within their pages. Visitors can flip through and wrap back
+to the cover using the buttons, keyboard arrows, or swipe gestures;
+reduced-motion settings disable the page-turn animation. Each photograph has
+a white line alternating between the left and right edge.
 
 ## Adding links
 

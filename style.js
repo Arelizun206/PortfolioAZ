@@ -306,6 +306,11 @@
         var sourceImage = photographySlides[index].querySelector("img");
         var image = sourceImage.cloneNode(true);
         image.alt = sourceImage.alt;
+        function updateImageFit() {
+          image.classList.toggle("magazine__image--landscape", image.naturalWidth > image.naturalHeight && image.naturalHeight > 0);
+        }
+        image.addEventListener("load", updateImageFit);
+        if (image.complete) updateImageFit();
         var caption = document.createElement("figcaption");
         caption.textContent = String(index + 1);
         page.append(image, caption);
@@ -314,7 +319,7 @@
 
       function showMagazineCover() {
         var page = makeMagazinePage("cover");
-        var image = document.querySelector(".hero__photo img").cloneNode(true);
+        var image = photographySlides[0].querySelector("img").cloneNode(true);
         image.alt = "";
         var title = document.createElement("strong");
         title.textContent = "Areli";
