@@ -9,10 +9,27 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const bootstrap = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const script = fs.readFileSync(path.join(root, "style.js"), "utf8");
 
-function loadPage(savedTheme, storageBlocked = false) {
+function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random = Math.random) {
   const attributes = {};
   const warnings = [];
   let click;
+  const styleButtons = ["creative", "bold", "minimal", "original"].map((style) => ({
+    dataset: { portfolioStyle: style },
+    attributes: {},
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(name, callback) {
+      if (name === "click") this.clickHandler = callback;
+    },
+    click() { this.clickHandler(); }
+  }));
+  const styleStatus = { textContent: "" };
+  const styleChoicesContainer = { hidden: true };
+  const surpriseButton = {
+    addEventListener(name, callback) {
+      if (name === "click") this.clickHandler = callback;
+    },
+    click() { this.clickHandler(); }
+  };
   const button = {
     hidden: true,
     setAttribute(name, value) { attributes[name] = value; },
@@ -21,31 +38,41 @@ function loadPage(savedTheme, storageBlocked = false) {
     }
   };
   const storage = {
-    getItem() {
+    getItem(key) {
       if (storageBlocked) throw new Error("Storage blocked");
-      return savedTheme;
+      return key === "portfolio-theme" ? savedTheme : savedStyle;
     },
     setItem(key, value) {
       if (storageBlocked) throw new Error("Storage blocked");
-      assert.equal(key, "portfolio-theme");
-      savedTheme = value;
+      if (key === "portfolio-theme") savedTheme = value;
+      if (key === "portfolio-style") savedStyle = value || null;
     }
   };
   const document = {
     documentElement: { dataset: {} },
     querySelector(selector) {
-      return selector === ".theme-toggle" ? button : null;
+      if (selector === ".theme-toggle") return button;
+      if (selector === "[data-style-status]") return styleStatus;
+      if (selector === "[data-style-choices]") return styleChoicesContainer;
+      if (selector === "[data-style-surprise]") return surpriseButton;
+      return null;
     },
-    querySelectorAll() { return []; }
+    querySelectorAll(selector) {
+      return selector === "[data-portfolio-style]" ? styleButtons : [];
+    },
   };
   const context = vm.createContext({
     document,
     localStorage: storage,
+    Math: Object.assign(Object.create(Math), { random }),
     console: { warn(message) { warnings.push(message); } }
   });
   vm.runInContext(bootstrap, context);
   vm.runInContext(script, context);
-  return { document, button, attributes, warnings, click: () => click(), saved: () => savedTheme };
+  return {
+    document, button, attributes, warnings, styleButtons, styleStatus, styleChoicesContainer, surpriseButton,
+    click: () => click(), saved: () => savedTheme, savedStyle: () => savedStyle
+  };
 }
 
 test("theme toggle switches between light and dark and saves the choice", () => {
@@ -78,4 +105,62 @@ test("theme still switches when browser storage is unavailable", () => {
   assert.equal(page.document.documentElement.dataset.theme, "dark");
   assert.equal(page.button.textContent, "Default");
   assert.equal(page.warnings.length, 2);
+});
+
+test("style quiz applies a design, saves it, and restores the original", () => {
+  const page = loadPage(null);
+  const [creative, , , original] = page.styleButtons;
+
+  assert.equal(page.styleChoicesContainer.hidden, false);
+  creative.click();
+  assert.equal(page.document.documentElement.dataset.style, "creative");
+  assert.equal(creative.attributes["aria-pressed"], "true");
+  assert.equal(original.attributes["aria-pressed"], "false");
+  assert.equal(page.savedStyle(), "creative");
+  assert.equal(page.styleStatus.textContent, "You picked Creative & warm—enjoy exploring!");
+
+  original.click();
+  assert.equal(page.document.documentElement.dataset.style, undefined);
+  assert.equal(original.attributes["aria-pressed"], "true");
+  assert.equal(page.savedStyle(), null);
+  assert.equal(page.styleStatus.textContent, "You picked the original design—enjoy exploring!");
+});
+
+test("surprise chooses, confirms, and saves each possible style", () => {
+  for (const [random, style, message] of [
+    [0, "creative", "You picked Creative & warm—enjoy exploring!"],
+    [0.4, "bold", "You picked Bold & energetic—enjoy exploring!"],
+    [0.9, "minimal", "You picked Calm & minimal—enjoy exploring!"]
+  ]) {
+    const page = loadPage(null, false, null, () => random);
+    page.surpriseButton.click();
+    assert.equal(page.document.documentElement.dataset.style, style);
+    assert.equal(page.savedStyle(), style);
+    assert.equal(page.styleStatus.textContent, message);
+    assert.equal(page.styleButtons.find((button) => button.dataset.portfolioStyle === style).attributes["aria-pressed"], "true");
+  }
+});
+
+test("style selection still works when storage is unavailable", () => {
+  const page = loadPage(null, true);
+  page.styleButtons[1].click();
+  assert.equal(page.document.documentElement.dataset.style, "bold");
+  assert.equal(page.styleStatus.textContent, "You picked Bold & energetic—enjoy exploring!");
+});
+
+test("greeting and style choices come before the portfolio", () => {
+  assert.ok(html.indexOf('id="style-quiz"') < html.indexOf('class="hero"'));
+  assert.match(html, /Hi! Welcome to my portfolio\. What kind of style would you like to explore\?/);
+  assert.match(html, /href="#style-quiz">Change style<\/a>/);
+  assert.match(html, /data-style-surprise/);
+});
+
+test("saved style is restored and unknown styles are ignored", () => {
+  const savedPage = loadPage(null, false, "minimal");
+  assert.equal(savedPage.document.documentElement.dataset.style, "minimal");
+  assert.equal(savedPage.styleButtons[2].attributes["aria-pressed"], "true");
+
+  const invalidPage = loadPage(null, false, "unexpected");
+  assert.equal(invalidPage.document.documentElement.dataset.style, undefined);
+  assert.equal(invalidPage.styleButtons[3].attributes["aria-pressed"], "true");
 });

@@ -25,6 +25,54 @@
     });
   }
 
+  var styleChoices = Array.from(document.querySelectorAll("[data-portfolio-style]"));
+  var styleStatus = document.querySelector("[data-style-status]");
+  var styleChoicesContainer = document.querySelector("[data-style-choices]");
+  var surpriseButton = document.querySelector("[data-style-surprise]");
+  if (styleChoices.length && styleStatus && styleChoicesContainer && surpriseButton) {
+    var styleMessages = {
+      creative: "You picked Creative & warm—enjoy exploring!",
+      bold: "You picked Bold & energetic—enjoy exploring!",
+      minimal: "You picked Calm & minimal—enjoy exploring!",
+      original: "You picked the original design—enjoy exploring!"
+    };
+
+    function applyPortfolioStyle(style, announce) {
+      if (!Object.prototype.hasOwnProperty.call(styleMessages, style)) style = "original";
+      if (style === "original") {
+        delete document.documentElement.dataset.style;
+      } else {
+        document.documentElement.dataset.style = style;
+      }
+
+      styleChoices.forEach(function (choice) {
+        choice.setAttribute("aria-pressed", String(choice.dataset.portfolioStyle === style));
+      });
+      if (announce) styleStatus.textContent = styleMessages[style];
+    }
+
+    function choosePortfolioStyle(style) {
+      applyPortfolioStyle(style, true);
+      try {
+        localStorage.setItem("portfolio-style", style === "original" ? "" : style);
+      } catch (error) {
+        console.warn("Could not save the portfolio style preference.", error);
+      }
+    }
+
+    applyPortfolioStyle(document.documentElement.dataset.style || "original", false);
+    styleChoices.forEach(function (choice) {
+      choice.addEventListener("click", function () {
+        choosePortfolioStyle(choice.dataset.portfolioStyle);
+      });
+    });
+    surpriseButton.addEventListener("click", function () {
+      var styles = ["creative", "bold", "minimal"];
+      choosePortfolioStyle(styles[Math.floor(Math.random() * styles.length)]);
+    });
+    styleChoicesContainer.hidden = false;
+  }
+
   // 1. Keep the copyright year current.
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
