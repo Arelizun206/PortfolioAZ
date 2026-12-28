@@ -124,7 +124,7 @@ test("results ticker duplicates content accessibly without a pause button", () =
   const track = { append(node) { this.copy = node; } };
   const highlights = {
     classList: {
-      add(name) { classes.add(name); },
+      add(...names) { names.forEach((name) => classes.add(name)); },
     },
     querySelector(selector) {
       return {
@@ -169,13 +169,15 @@ test("creative magazine turns pages and recenters when palettes change", () => {
   function slide(offset) {
     const classes = new Set();
     return {
-      offsetLeft: offset, offsetWidth: 200,
+      offsetLeft: offset, offsetWidth: 200, style: {},
       classList: {
-        add(name) { classes.add(name); },
+        add(...names) { names.forEach((name) => classes.add(name)); },
         remove(...names) { names.forEach((name) => classes.delete(name)); },
         contains(name) { return classes.has(name); }
       },
       setAttribute(name, value) { this[name] = value; },
+      addEventListener(name, handler) { this[name] = handler; },
+      remove() { if (viewport.page === this) viewport.page = null; },
       cloneNode() { return slide(offset); }
     };
   }
@@ -191,12 +193,17 @@ test("creative magazine turns pages and recenters when palettes change", () => {
   const next = { addEventListener(name, handler) { this[name] = handler; } };
   const picker = { addEventListener(name, handler) { this[name] = handler; } };
   const status = {};
+  const viewport = {
+    clientWidth: 600, page: null,
+    append(page) { this.page = page; },
+    querySelector() { return this.page; }
+  };
   const carousel = {
     querySelector(selector) {
       return {
         ".photography-carousel__track": track,
         "[data-carousel-status]": status,
-        ".photography-carousel__viewport": { clientWidth: 600 },
+        ".photography-carousel__viewport": viewport,
         "[data-carousel-previous]": previous,
         "[data-carousel-next]": next
       }[selector];
@@ -213,20 +220,22 @@ test("creative magazine turns pages and recenters when palettes change", () => {
   vm.runInNewContext(script, { document, window });
   next.click();
   assert.equal(status.textContent, "2 / 2");
-  assert.ok(slides[1].classList.contains("photography-slide--flip-next"));
+  assert.ok(viewport.page.classList.contains("photography-slide--turn-next"));
+  assert.equal(viewport.page["aria-hidden"], "true");
+  assert.equal(track.style.transform, "translateX(-200px)");
   previous.click();
   assert.equal(status.textContent, "1 / 2");
-  assert.ok(slides[0].classList.contains("photography-slide--flip-previous"));
+  assert.ok(viewport.page.classList.contains("photography-slide--turn-previous"));
   previous.click();
   assert.equal(status.textContent, "2 / 2");
-  assert.ok(track.firstClone.classList.contains("photography-slide--flip-previous"));
+  assert.ok(viewport.page.classList.contains("photography-slide--turn-previous"));
   document.documentElement.dataset.style = "bold";
   slides[1].offsetLeft = 600;
   picker.click();
   assert.equal(track.style.transform, "translateX(-400px)");
-  assert.equal(track.firstClone.classList.contains("photography-slide--flip-previous"), false);
+  assert.equal(viewport.page, null);
   next.click();
-  assert.equal(track.lastClone.classList.contains("photography-slide--flip-next"), false);
+  assert.equal(viewport.page, null);
 });
 
 test("saved dark theme is restored before the toggle is initialized", () => {

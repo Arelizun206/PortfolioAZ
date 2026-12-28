@@ -202,30 +202,40 @@
     }
 
     function clearPhotographyFlip() {
-      photographyTrack.querySelectorAll(".photography-slide--flip-next, .photography-slide--flip-previous").forEach(function (slide) {
-        slide.classList.remove("photography-slide--flip-next", "photography-slide--flip-previous");
-      });
+      var turningPage = photographyViewport.querySelector(".photography-slide--turning");
+      if (turningPage) turningPage.remove();
     }
 
     function showPhotograph(index) {
       finishPhotographyWrap();
       var previousIndex = photographyIndex;
+      var creative = document.documentElement.dataset.style === "creative";
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      clearPhotographyFlip();
+      if (creative && !reducedMotion && index !== previousIndex) {
+        var turningPage = photographySlides[previousIndex].cloneNode(true);
+        turningPage.setAttribute("aria-hidden", "true");
+        turningPage.classList.add("photography-slide--turning", index > previousIndex ? "photography-slide--turn-next" : "photography-slide--turn-previous");
+        turningPage.style.width = photographySlides[previousIndex].offsetWidth + "px";
+        turningPage.addEventListener("animationend", function () { turningPage.remove(); }, { once: true });
+        photographyViewport.append(turningPage);
+      }
       photographyIndex = (index + photographySlides.length) % photographySlides.length;
       photographyWrapping = index < 0 || index >= photographySlides.length;
       var targetSlide = index < 0 ? lastClone : index >= photographySlides.length ? firstClone : photographySlides[photographyIndex];
-      clearPhotographyFlip();
-      if (document.documentElement.dataset.style === "creative" && index !== previousIndex) {
-        targetSlide.offsetWidth;
-        targetSlide.classList.add(index > previousIndex ? "photography-slide--flip-next" : "photography-slide--flip-previous");
+      if (creative) {
+        photographyWrapping = false;
+        centerPhotograph(photographySlides[photographyIndex], true);
+      } else {
+        centerPhotograph(targetSlide, false);
       }
-      centerPhotograph(targetSlide, false);
       photographyStatus.textContent = (photographyIndex + 1) + " / " + photographySlides.length;
 
       photographySlides.forEach(function (slide, slideIndex) {
         slide.setAttribute("aria-hidden", String(slideIndex !== photographyIndex));
       });
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finishPhotographyWrap();
+      if (reducedMotion) finishPhotographyWrap();
     }
 
     photographyTrack.addEventListener("transitionend", function (event) {
@@ -258,6 +268,7 @@
 
     window.addEventListener("resize", function () {
       photographyWrapping = false;
+      clearPhotographyFlip();
       centerPhotograph(photographySlides[photographyIndex], true);
     });
 

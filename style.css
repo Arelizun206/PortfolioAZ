@@ -1447,7 +1447,21 @@ h3 {
     url("PHOTOGRAPHY/WEB/Bee.jpg");
 }
 
+[data-style="creative"] .brand {
+  height: 48px;
+  padding-bottom: 0;
+  clip-path: none;
+  border-radius: 50%;
+}
+
+[data-style="creative"] #work {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath fill='%23c9a2b3' d='M24 7l2.8 8.6h9l-7.3 5.3 2.8 8.6-7.3-5.3-7.3 5.3 2.8-8.6-7.3-5.3h9z'/%3E%3Cpath fill='%23d5bdd0' d='M71 52l2.1 6.5h6.8l-5.5 4 2.1 6.5-5.5-4-5.5 4 2.1-6.5-5.5-4h6.8z'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
 [data-style="creative"] .photography-carousel__viewport {
+  position: relative;
+  perspective: 1200px;
   border: 1px solid #d5b9ab;
   border-radius: 2px;
   background: #e7d6cf;
@@ -1509,24 +1523,34 @@ h3 {
   transform: translateY(-50%) scale(1.05);
 }
 
-[data-style="creative"] .photography-slide--flip-next img {
+[data-style="creative"] .photography-slide--turning {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  opacity: 1;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+
+[data-style="creative"] .photography-slide--turn-next {
   transform-origin: left center;
-  animation: magazine-flip-next 0.45s ease-out;
+  animation: magazine-turn-next 0.65s ease-in-out forwards;
 }
 
-[data-style="creative"] .photography-slide--flip-previous img {
+[data-style="creative"] .photography-slide--turn-previous {
   transform-origin: right center;
-  animation: magazine-flip-previous 0.45s ease-out;
+  animation: magazine-turn-previous 0.65s ease-in-out forwards;
 }
 
-@keyframes magazine-flip-next {
-  from { transform: perspective(1000px) rotateY(65deg); }
-  to { transform: perspective(1000px) rotateY(0); }
+@keyframes magazine-turn-next {
+  from { transform: translateX(-50%) rotateY(0); }
+  to { transform: translateX(-50%) rotateY(-110deg); }
 }
 
-@keyframes magazine-flip-previous {
-  from { transform: perspective(1000px) rotateY(-65deg); }
-  to { transform: perspective(1000px) rotateY(0); }
+@keyframes magazine-turn-previous {
+  from { transform: translateX(-50%) rotateY(0); }
+  to { transform: translateX(-50%) rotateY(110deg); }
 }
 
 [data-style="bold"] {
@@ -1819,8 +1843,7 @@ h3 {
     transition: none;
   }
 
-  [data-style="creative"] .photography-slide--flip-next img,
-  [data-style="creative"] .photography-slide--flip-previous img {
+  [data-style="creative"] .photography-slide--turning {
     animation: none;
   }
 }
