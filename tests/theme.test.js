@@ -136,7 +136,7 @@ test("Bold & energetic uses an accessible scrollable photo collage only", () => 
   assert.match(css, /\[data-style="bold"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(0 50%, 100% 0, 100% 100%\)/);
   assert.match(css, /\[data-style="bold"\] #photography \.photography-lightbox\[open\]\s*\{[^}]*display:\s*grid/);
   assert.match(css, /\[data-style="bold"\] #photography \.photography-lightbox img\s*\{[^}]*max-width:\s*min\(84vw, 1200px\);[^}]*max-height:\s*82vh;[^}]*object-fit:\s*contain/);
-  assert.match(css, /\[data-style="bold"\] #photography \.photography-slide img\s*\{[^}]*object-fit:\s*contain/);
+  assert.match(css, /\[data-style="bold"\] #photography \.photography-slide img\s*\{[^}]*width:\s*100%;[^}]*height:\s*100%;[^}]*object-fit:\s*scale-down;[^}]*object-position:\s*center/);
   assert.match(script, /photographyLightbox\.showModal\(\)/);
   assert.match(script, /event\.target\.closest\("\.photography-slide"\)/);
 });

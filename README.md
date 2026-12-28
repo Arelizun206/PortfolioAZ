@@ -19,7 +19,8 @@ in its original design without JavaScript.
 
 In Bold & energetic, the key results scroll from right to left and pause on
 hover. Photography appears in a vertically scrollable collage of square and
-rectangular image tiles, with photos fitted to preserve their proportions.
+rectangular image tiles, with each full photo centered and fitted without
+cropping or upscaling.
 Click or keyboard-activate a tile to see it centered at a larger size. Its logo
 mark points left. These changes are limited to Bold & energetic; visitors who
 prefer reduced motion see a static results layout.
