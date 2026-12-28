@@ -1142,8 +1142,11 @@ h3 {
 }
 
 [data-style="bold"] #photography .photography-carousel__viewport {
-  max-height: none;
-  overflow: visible;
+  max-height: min(72vh, 720px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-blue) var(--color-light-brown);
   border-radius: 0;
   box-shadow: none;
 }
@@ -1167,7 +1170,7 @@ h3 {
 [data-style="bold"] #photography .photography-carousel__track {
   display: grid;
   grid-auto-flow: dense;
-  grid-auto-rows: clamp(110px, 14vw, 180px);
+  grid-auto-rows: clamp(180px, 24vw, 320px);
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(2px, 0.4vw, 6px);
   width: auto;
@@ -1214,6 +1217,7 @@ h3 {
 [data-style="bold"] #photography .photography-slide:nth-child(12n + 5),
 [data-style="bold"] #photography .photography-slide:nth-child(12n + 11) {
   grid-column: span 2;
+  grid-row: span 2;
 }
 
 [data-style="bold"] #photography .photography-slide:nth-child(12n + 8) {
@@ -2103,7 +2107,7 @@ h3 {
   }
 
   [data-style="bold"] #photography .photography-carousel__track {
-    grid-auto-rows: clamp(100px, 28vw, 150px);
+    grid-auto-rows: clamp(160px, 55vw, 300px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
