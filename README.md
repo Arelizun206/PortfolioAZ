@@ -6,12 +6,13 @@ Visitors can use the Dark mode button in the header to switch themes, then
 select Default to return to light mode. Their choice is saved in browser
 storage when available; the site defaults to light.
 
-## Portfolio styles
+## Portfolio color palettes
 
-The welcome section lets visitors choose a style, pick a random one, or keep
-the original design. The selection is saved in browser storage when available.
-Visitors can use the Change style link in the hero to return to the choices.
-The portfolio remains available in its original design without JavaScript.
+An introductory popup lets visitors choose a palette, pick a random one, or
+keep the original design. Each palette coordinates the site's accents, dots,
+and stripes. The selection is saved in browser storage when available. Use
+Change colors in the header or hero to reopen the choices. The portfolio
+remains available in its original design without JavaScript.
 
 ## Adding links
 

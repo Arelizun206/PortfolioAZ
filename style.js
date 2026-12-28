@@ -29,7 +29,9 @@
   var styleStatus = document.querySelector("[data-style-status]");
   var styleChoicesContainer = document.querySelector("[data-style-choices]");
   var surpriseButton = document.querySelector("[data-style-surprise]");
-  if (styleChoices.length && styleStatus && styleChoicesContainer && surpriseButton) {
+  var styleDialog = document.querySelector(".style-quiz");
+  var styleCloseButton = document.querySelector("[data-style-close]");
+  if (styleChoices.length && styleStatus && styleChoicesContainer && surpriseButton && styleDialog && styleCloseButton) {
     var styleMessages = {
       creative: "You picked Creative & warm—enjoy exploring!",
       bold: "You picked Bold & energetic—enjoy exploring!",
@@ -53,10 +55,29 @@
 
     function choosePortfolioStyle(style) {
       applyPortfolioStyle(style, true);
+      closeStyleDialog();
       try {
         localStorage.setItem("portfolio-style", style === "original" ? "" : style);
       } catch (error) {
         console.warn("Could not save the portfolio style preference.", error);
+      }
+    }
+
+    function openStyleDialog() {
+      if (styleDialog.open) return;
+      if (typeof styleDialog.showModal === "function") {
+        styleDialog.showModal();
+      } else {
+        styleDialog.setAttribute("open", "");
+      }
+    }
+
+    function closeStyleDialog() {
+      if (!styleDialog.open) return;
+      if (typeof styleDialog.close === "function") {
+        styleDialog.close();
+      } else {
+        styleDialog.removeAttribute("open");
       }
     }
 
@@ -70,7 +91,15 @@
       var styles = ["creative", "bold", "minimal"];
       choosePortfolioStyle(styles[Math.floor(Math.random() * styles.length)]);
     });
+    document.querySelectorAll("[data-style-open]").forEach(function (button) {
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        openStyleDialog();
+      });
+    });
+    styleCloseButton.addEventListener("click", closeStyleDialog);
     styleChoicesContainer.hidden = false;
+    openStyleDialog();
   }
 
   // 1. Keep the copyright year current.
