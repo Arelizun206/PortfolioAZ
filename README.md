@@ -18,8 +18,9 @@ the welcome appears again on a new page load. The portfolio remains available
 in its original design without JavaScript.
 
 In Bold & energetic, the key results scroll from right to left and pause on
-hover. The other palettes and visitors who prefer reduced motion see a static
-layout instead.
+hover. Photography appears in a vertically scrollable collage of square and
+rectangular image tiles. The other palettes and visitors who prefer reduced
+motion see a static results layout instead.
 
 Creative & warm presents the photography gallery as a magazine, with a
 single-page Photography cover, two-photo spreads and a final photograph. Landscape

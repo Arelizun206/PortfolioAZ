@@ -125,6 +125,16 @@ test("creative magazine has an image cover, photo spreads, full-page ending and 
   assert.match(css, /\[data-style="creative"\] \.magazine:not\(\[hidden\]\)\s*\{[^}]*width:\s*min\(100%, 900px, 115vh\)/);
 });
 
+test("Bold & energetic uses an accessible scrollable photo collage only", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="bold"\] #photography \.photography-carousel__viewport\s*\{[^}]*overflow-y:\s*auto/);
+  assert.match(css, /\[data-style="bold"\] #photography \.photography-carousel__track\s*\{[^}]*grid-template-columns:\s*repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\[data-style="bold"\] #photography \.photography-slide:nth-child\(12n \+ 2\)\s*\{[^}]*grid-column:\s*span 2;[^}]*grid-row:\s*span 2/);
+  assert.match(script, /var collage = document\.documentElement\.dataset\.style === "bold"/);
+  assert.match(script, /photographyViewport\.setAttribute\("aria-label", "Scrollable photography collage"\)/);
+  assert.match(script, /firstClone\.classList\.add\("photography-slide--clone"\)/);
+});
+
 test("results ticker duplicates content accessibly without a pause button", () => {
   const classes = new Set();
   const clone = {
@@ -252,6 +262,8 @@ test("creative magazine turns spreads and the other carousel still recenters", (
   })[selector];
   const viewport = {
     clientWidth: 600, page: null,
+    setAttribute(name, value) { this[name] = value; },
+    removeAttribute(name) { delete this[name]; },
     append(page) { this.page = page; },
     querySelector() { return this.page; }
   };

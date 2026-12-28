@@ -1141,6 +1141,70 @@ h3 {
   object-fit: contain;
 }
 
+[data-style="bold"] #photography .photography-carousel__viewport {
+  max-height: min(72vh, 720px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-blue) var(--color-light-brown);
+}
+
+[data-style="bold"] #photography .photography-carousel__track {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-auto-rows: clamp(110px, 14vw, 180px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 16px);
+  width: auto;
+  padding: clamp(8px, 1.2vw, 16px);
+  transform: none !important;
+  transition: none;
+}
+
+[data-style="bold"] #photography .photography-slide {
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  opacity: 1;
+  transition: none;
+}
+
+[data-style="bold"] #photography .photography-slide--clone {
+  display: none;
+}
+
+[data-style="bold"] #photography .photography-slide img {
+  display: block;
+  object-fit: cover;
+}
+
+[data-style="bold"] #photography .photography-slide:nth-child(12n + 2) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+[data-style="bold"] #photography .photography-slide:nth-child(12n + 5),
+[data-style="bold"] #photography .photography-slide:nth-child(12n + 11) {
+  grid-column: span 2;
+}
+
+[data-style="bold"] #photography .photography-slide:nth-child(12n + 8) {
+  grid-row: span 2;
+}
+
+[data-style="bold"] #photography .photography-carousel__button,
+[data-style="bold"] #photography .photography-carousel__status {
+  display: none;
+}
+
+[data-style="bold"] #photography .photography-carousel__viewport:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
 .photography-carousel__button {
   position: absolute;
   top: 0;
@@ -1943,6 +2007,11 @@ h3 {
 
   [data-style="creative"] .photography-slide {
     flex-basis: 82%;
+  }
+
+  [data-style="bold"] #photography .photography-carousel__track {
+    grid-auto-rows: clamp(100px, 28vw, 150px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .photography-carousel__button {
