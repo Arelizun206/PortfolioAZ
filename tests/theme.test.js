@@ -117,12 +117,12 @@ test("theme toggle switches between light and dark and saves the choice", () => 
 
 test("creative magazine has an image cover, photo spreads, full-page ending and triangle logo", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(script, /title\.textContent = "Areli Z"/);
+  assert.match(script, /title\.textContent = "Areli"/);
   assert.match(script, /makePhotoPage\(photographySlides\.length - 1\)/);
   assert.match(script, /var pageCount = magazineLast \+ 1/);
-  assert.match(css, /\[data-style="creative"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(0 0, 100% 0, 50% 100%\)/);
+  assert.match(css, /\[data-style="creative"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(50% 0, 100% 100%, 0 100%\)/);
   assert.match(css, /\.magazine__page img\s*\{[^}]*object-fit:\s*cover/);
-  assert.match(css, /\[data-style="creative"\] \.magazine:not\(\[hidden\]\)\s*\{[^}]*width:\s*min\(100%, 820px, 110vh\)/);
+  assert.match(css, /\[data-style="creative"\] \.magazine:not\(\[hidden\]\)\s*\{[^}]*width:\s*min\(100%, 900px, 115vh\)/);
 });
 
 test("results ticker duplicates content accessibly without a pause button", () => {
@@ -271,15 +271,19 @@ test("creative magazine turns spreads and the other carousel still recenters", (
   vm.runInNewContext(script, { document, window });
   assert.equal(magazine.hidden, false);
   assert.equal(magazineStatus.textContent, "Cover");
-  assert.equal(magazineSpread.children[1].children[0].src, "cover.jpg");
-  assert.equal(magazineSpread.children[1].children[1].textContent, "Areli Z");
+  assert.equal(magazineSpread.children.length, 1);
+  assert.equal(magazineSpread.children[0].children[0].src, "cover.jpg");
+  assert.equal(magazineSpread.children[0].children[1].textContent, "Areli");
   assert.equal(magazinePrevious.disabled, undefined);
   magazineNext.click();
   assert.equal(magazineStatus.textContent, "Photos 1–2 / 2");
   assert.equal(magazineSpread.children.length, 2);
+  assert.equal(magazineSpread.children[0].children[1].textContent, "1");
+  assert.equal(magazineSpread.children[1].children[1].textContent, "2");
   assert.ok(magazineBook.children[0].classList.contains("magazine__turning--next"));
   magazineNext.click();
   assert.equal(magazineStatus.textContent, "Photo 2 / 2");
+  assert.equal(magazineSpread.children.length, 1);
   assert.equal(magazineSpread.children[0].children[0].alt, "Photography from Areli Zuniga's portfolio");
   magazineNext.click();
   assert.equal(magazineStatus.textContent, "Cover");
