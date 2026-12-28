@@ -115,6 +115,60 @@ test("theme toggle switches between light and dark and saves the choice", () => 
   assert.equal(page.saved(), "light");
 });
 
+test("results ticker duplicates content accessibly and can be paused and resumed", () => {
+  const classes = new Set();
+  const clone = {
+    classList: { add(name) { classes.add(name); } },
+    setAttribute(name, value) { this[name] = value; }
+  };
+  const track = { append(node) { this.copy = node; } };
+  const toggle = {
+    hidden: true,
+    addEventListener(name, callback) { this.click = callback; }
+  };
+  const highlights = {
+    classList: {
+      add(name) { classes.add(name); },
+      toggle(name) {
+        if (classes.has(name)) { classes.delete(name); return false; }
+        classes.add(name);
+        return true;
+      }
+    },
+    querySelector(selector) {
+      return {
+        ".highlights__track": track,
+        ".highlights__grid": { cloneNode() { return clone; } },
+        ".highlights__toggle": toggle
+      }[selector];
+    }
+  };
+  const document = {
+    querySelector(selector) { return selector === ".highlights" ? highlights : null; },
+    querySelectorAll() { return []; }
+  };
+  vm.runInNewContext(script, { document });
+  assert.equal(track.copy, clone);
+  assert.equal(clone["aria-hidden"], "true");
+  assert.equal(toggle.hidden, false);
+  assert.ok(classes.has("highlights--animated"));
+  toggle.click();
+  assert.ok(classes.has("highlights--paused"));
+  assert.equal(toggle.textContent, "Play results");
+  toggle.click();
+  assert.equal(classes.has("highlights--paused"), false);
+  assert.equal(toggle.textContent, "Pause results");
+});
+
+test("hero background uses the photograph shown as slide 27", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  const slide = html.match(/aria-label="Photograph 27 of 33"><img src="([^"]+)"/);
+  const hero = css.match(/\.hero \{([\s\S]*?)\n\}/);
+  assert.ok(slide);
+  assert.ok(hero);
+  assert.ok(hero[1].includes(`url("${slide[1]}")`));
+});
+
 test("saved dark theme is restored before the toggle is initialized", () => {
   const page = loadPage("dark");
   assert.equal(page.document.documentElement.dataset.theme, "dark");
