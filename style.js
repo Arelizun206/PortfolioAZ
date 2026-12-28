@@ -28,10 +28,12 @@
   var styleChoices = Array.from(document.querySelectorAll("[data-portfolio-style]"));
   var styleStatus = document.querySelector("[data-style-status]");
   var styleChoicesContainer = document.querySelector("[data-style-choices]");
-  var surpriseButton = document.querySelector("[data-style-surprise]");
+  var surpriseButtons = document.querySelectorAll("[data-style-surprise]");
   var styleDialog = document.querySelector(".style-quiz");
   var styleCloseButton = document.querySelector("[data-style-close]");
-  if (styleChoices.length && styleStatus && styleChoicesContainer && surpriseButton && styleDialog && styleCloseButton) {
+  var stylePicker = document.querySelector("#style-picker");
+  var styleOpenButtons = document.querySelectorAll("[data-style-open]");
+  if (styleChoices.length && styleStatus && styleChoicesContainer && surpriseButtons.length && styleDialog && styleCloseButton && stylePicker && styleOpenButtons.length) {
     var styleMessages = {
       creative: "You picked Creative & warm—enjoy exploring!",
       bold: "You picked Bold & energetic—enjoy exploring!",
@@ -87,19 +89,33 @@
         choosePortfolioStyle(choice.dataset.portfolioStyle);
       });
     });
-    surpriseButton.addEventListener("click", function () {
-      var styles = ["creative", "bold", "minimal"];
-      choosePortfolioStyle(styles[Math.floor(Math.random() * styles.length)]);
+    surpriseButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var styles = ["creative", "bold", "minimal"];
+        choosePortfolioStyle(styles[Math.floor(Math.random() * styles.length)]);
+      });
     });
-    document.querySelectorAll("[data-style-open]").forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.preventDefault();
-        openStyleDialog();
+    styleOpenButtons.forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        stylePicker.hidden = !stylePicker.hidden;
+        styleOpenButtons.forEach(function (toggle) {
+          toggle.setAttribute("aria-expanded", String(!stylePicker.hidden));
+        });
+        if (!stylePicker.hidden) stylePicker.scrollIntoView({ block: "start" });
       });
     });
     styleCloseButton.addEventListener("click", closeStyleDialog);
     styleChoicesContainer.hidden = false;
-    openStyleDialog();
+    try {
+      if (localStorage.getItem("portfolio-style-welcomed") !== "true" && localStorage.getItem("portfolio-style") === null) {
+        openStyleDialog();
+        localStorage.setItem("portfolio-style-welcomed", "true");
+      }
+    } catch (error) {
+      console.warn("Could not save the portfolio welcome preference.", error);
+      openStyleDialog();
+    }
   }
 
   // 1. Keep the copyright year current.

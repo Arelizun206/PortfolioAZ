@@ -8,11 +8,13 @@ storage when available; the site defaults to light.
 
 ## Portfolio color palettes
 
-An introductory popup lets visitors choose a palette, pick a random one, or
-keep the original design. Each palette coordinates the site's accents, dots,
-and stripes. The selection is saved in browser storage when available. Use
-Change colors in the header or hero to reopen the choices. The portfolio
-remains available in its original design without JavaScript.
+On a first visit, an introductory popup lets visitors choose a palette, pick a
+random one, or keep the original design. Each palette coordinates the site's
+accents, dots, and stripes. The choice and welcome state are saved in browser
+storage when available. Use Change colors in the header or hero to toggle the
+palette choices without reopening the welcome message. If storage is blocked,
+the welcome appears again on a new page load. The portfolio remains available
+in its original design without JavaScript.
 
 ## Adding links
 
