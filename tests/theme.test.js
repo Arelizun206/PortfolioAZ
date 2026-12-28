@@ -115,31 +115,21 @@ test("theme toggle switches between light and dark and saves the choice", () => 
   assert.equal(page.saved(), "light");
 });
 
-test("results ticker duplicates content accessibly and can be paused and resumed", () => {
+test("results ticker duplicates content accessibly without a pause button", () => {
   const classes = new Set();
   const clone = {
     classList: { add(name) { classes.add(name); } },
     setAttribute(name, value) { this[name] = value; }
   };
   const track = { append(node) { this.copy = node; } };
-  const toggle = {
-    hidden: true,
-    addEventListener(name, callback) { this.click = callback; }
-  };
   const highlights = {
     classList: {
       add(name) { classes.add(name); },
-      toggle(name) {
-        if (classes.has(name)) { classes.delete(name); return false; }
-        classes.add(name);
-        return true;
-      }
     },
     querySelector(selector) {
       return {
         ".highlights__track": track,
         ".highlights__grid": { cloneNode() { return clone; } },
-        ".highlights__toggle": toggle
       }[selector];
     }
   };
@@ -150,14 +140,8 @@ test("results ticker duplicates content accessibly and can be paused and resumed
   vm.runInNewContext(script, { document });
   assert.equal(track.copy, clone);
   assert.equal(clone["aria-hidden"], "true");
-  assert.equal(toggle.hidden, false);
   assert.ok(classes.has("highlights--animated"));
-  toggle.click();
-  assert.ok(classes.has("highlights--paused"));
-  assert.equal(toggle.textContent, "Play results");
-  toggle.click();
-  assert.equal(classes.has("highlights--paused"), false);
-  assert.equal(toggle.textContent, "Pause results");
+  assert.doesNotMatch(html, /Pause results/);
 });
 
 test("only bold uses the slide 27 hero and scrolling results", () => {
@@ -169,7 +153,7 @@ test("only bold uses the slide 27 hero and scrolling results", () => {
   assert.ok(hero[1].includes(`url("${slide[1]}")`));
   assert.match(css, /\.hero \{[^}]*url\("ASSETS\/IMG_7654\.jpg"\)/);
   assert.match(css, /\[data-style="bold"\] \.highlights--animated \.highlights__track \{[^}]*animation:\s*highlights-scroll/);
-  assert.match(css, /\.highlights__copy,\s*\.highlights__toggle\s*\{\s*display:\s*none;/);
+  assert.match(css, /\.highlights__copy\s*\{\s*display:\s*none;/);
 });
 
 test("saved dark theme is restored before the toggle is initialized", () => {
