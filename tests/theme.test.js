@@ -156,6 +156,15 @@ test("only bold uses the slide 27 hero and scrolling results", () => {
   assert.match(css, /\.highlights__copy\s*\{\s*display:\s*none;/);
 });
 
+test("creative hero uses the photograph shown as slide 31", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  const slide = html.match(/aria-label="Photograph 31 of 33"><img src="([^"]+)"/);
+  const hero = css.match(/\[data-style="creative"\] \.hero \{([\s\S]*?)\n\}/);
+  assert.ok(slide);
+  assert.ok(hero);
+  assert.ok(hero[1].includes(`url("${slide[1]}")`));
+});
+
 test("saved dark theme is restored before the toggle is initialized", () => {
   const page = loadPage("dark");
   assert.equal(page.document.documentElement.dataset.theme, "dark");
