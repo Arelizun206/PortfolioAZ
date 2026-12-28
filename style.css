@@ -1447,6 +1447,88 @@ h3 {
     url("PHOTOGRAPHY/WEB/Bee.jpg");
 }
 
+[data-style="creative"] .photography-carousel__viewport {
+  border: 1px solid #d5b9ab;
+  border-radius: 2px;
+  background: #e7d6cf;
+}
+
+[data-style="creative"] .photography-slide {
+  display: flex;
+  flex-basis: 62%;
+  flex-direction: column;
+  padding: clamp(10px, 2vw, 24px);
+  border: 1px solid #d5b9ab;
+  background: #f9f3eb;
+  color: #56324f;
+  box-shadow: inset 8px 0 12px -12px rgba(62, 33, 45, 0.6);
+  opacity: 0.8;
+}
+
+[data-style="creative"] .photography-slide:not([aria-hidden="true"]) {
+  opacity: 1;
+}
+
+[data-style="creative"] .photography-slide::before,
+[data-style="creative"] .photography-slide::after {
+  flex: none;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-style="creative"] .photography-slide::before {
+  content: "Photography journal";
+  padding-bottom: 0.5em;
+  font-size: clamp(0.65rem, 1.3vw, 0.95rem);
+}
+
+[data-style="creative"] .photography-slide::after {
+  content: "Areli Zuniga  /  Visual stories";
+  padding-top: 0.5em;
+  font-size: clamp(0.5rem, 0.9vw, 0.7rem);
+}
+
+[data-style="creative"] .photography-slide img {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+[data-style="creative"] .photography-carousel__button {
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #56324f;
+  transform: translateY(-50%);
+}
+
+[data-style="creative"] .photography-carousel__button:hover {
+  background: #75405d;
+  transform: translateY(-50%) scale(1.05);
+}
+
+[data-style="creative"] .photography-slide--flip-next img {
+  transform-origin: left center;
+  animation: magazine-flip-next 0.45s ease-out;
+}
+
+[data-style="creative"] .photography-slide--flip-previous img {
+  transform-origin: right center;
+  animation: magazine-flip-previous 0.45s ease-out;
+}
+
+@keyframes magazine-flip-next {
+  from { transform: perspective(1000px) rotateY(65deg); }
+  to { transform: perspective(1000px) rotateY(0); }
+}
+
+@keyframes magazine-flip-previous {
+  from { transform: perspective(1000px) rotateY(-65deg); }
+  to { transform: perspective(1000px) rotateY(0); }
+}
+
 [data-style="bold"] {
   --color-prussian-blue: #103D3A;
   --color-warm-mocha: #85520D;
@@ -1642,6 +1724,10 @@ h3 {
     flex-basis: 50.4%;
   }
 
+  [data-style="creative"] .photography-slide {
+    flex-basis: 82%;
+  }
+
   .photography-carousel__button {
     width: 44px;
     font-size: 1.25rem;
@@ -1732,6 +1818,11 @@ h3 {
   .photography-carousel__button {
     transition: none;
   }
+
+  [data-style="creative"] .photography-slide--flip-next img,
+  [data-style="creative"] .photography-slide--flip-previous img {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce), print {
@@ -1749,7 +1840,9 @@ h3 {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   }
 
-  [data-style="bold"] .highlights--animated .highlights__copy,
+  [data-style="bold"] .highlights--animated .highlights__copy {
+    display: none;
+  }
 }
 
 @media print {
