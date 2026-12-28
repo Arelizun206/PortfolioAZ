@@ -203,7 +203,7 @@
       });
       if (collage) {
         photographyViewport.setAttribute("tabindex", "0");
-        photographyViewport.setAttribute("aria-label", "Scrollable photography collage");
+        photographyViewport.setAttribute("aria-label", "Photography collage");
       } else {
         photographyViewport.removeAttribute("tabindex");
         photographyViewport.removeAttribute("aria-label");
