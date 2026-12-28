@@ -24,6 +24,15 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
   }));
   const styleStatus = { textContent: "" };
   const styleChoicesContainer = { hidden: true };
+  const styleDialog = {
+    open: false,
+    showModal() { this.open = true; },
+    close() { this.open = false; },
+    setAttribute(name) { if (name === "open") this.open = true; },
+    removeAttribute(name) { if (name === "open") this.open = false; },
+  };
+  const openStyleButtons = [{ addEventListener(name, callback) { if (name === "click") this.clickHandler = callback; }, click() { this.clickHandler({ preventDefault() {} }); } }, { addEventListener(name, callback) { if (name === "click") this.clickHandler = callback; }, click() { this.clickHandler({ preventDefault() {} }); } }];
+  const closeStyleButton = { addEventListener(name, callback) { if (name === "click") this.clickHandler = callback; }, click() { this.clickHandler(); } };
   const surpriseButton = {
     addEventListener(name, callback) {
       if (name === "click") this.clickHandler = callback;
@@ -55,10 +64,14 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
       if (selector === "[data-style-status]") return styleStatus;
       if (selector === "[data-style-choices]") return styleChoicesContainer;
       if (selector === "[data-style-surprise]") return surpriseButton;
+      if (selector === ".style-quiz") return styleDialog;
+      if (selector === "[data-style-close]") return closeStyleButton;
       return null;
     },
     querySelectorAll(selector) {
       return selector === "[data-portfolio-style]" ? styleButtons : [];
+      if (selector === "[data-style-open]") return openStyleButtons;
+      return [];
     },
   };
   const context = vm.createContext({
@@ -70,7 +83,7 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
   vm.runInContext(bootstrap, context);
   vm.runInContext(script, context);
   return {
-    document, button, attributes, warnings, styleButtons, styleStatus, styleChoicesContainer, surpriseButton,
+    document, button, attributes, warnings, styleButtons, styleStatus, styleChoicesContainer, surpriseButton, styleDialog, openStyleButtons, closeStyleButton,
     click: () => click(), saved: () => savedTheme, savedStyle: () => savedStyle
   };
 }
@@ -112,7 +125,9 @@ test("style quiz applies a design, saves it, and restores the original", () => {
   const [creative, , , original] = page.styleButtons;
 
   assert.equal(page.styleChoicesContainer.hidden, false);
+  assert.equal(page.styleDialog.open, true);
   creative.click();
+  assert.equal(page.styleDialog.open, false);
   assert.equal(page.document.documentElement.dataset.style, "creative");
   assert.equal(creative.attributes["aria-pressed"], "true");
   assert.equal(original.attributes["aria-pressed"], "false");
@@ -150,9 +165,33 @@ test("style selection still works when storage is unavailable", () => {
 
 test("greeting and style choices come before the portfolio", () => {
   assert.ok(html.indexOf('id="style-quiz"') < html.indexOf('class="hero"'));
-  assert.match(html, /Hi! Welcome to my portfolio\. What kind of style would you like to explore\?/);
-  assert.match(html, /href="#style-quiz">Change style<\/a>/);
+  assert.match(html, /<dialog class="style-quiz" id="style-quiz"/);
+  assert.match(html, /Choose a color palette to explore/);
+  assert.match(html, /href="#style-quiz" data-style-open>Change colors<\/a>/);
   assert.match(html, /data-style-surprise/);
+});
+
+test("style chooser can be reopened and dismissed without changing the palette", () => {
+  const page = loadPage(null);
+  page.closeStyleButton.click();
+  assert.equal(page.styleDialog.open, false);
+  page.openStyleButtons[0].click();
+  assert.equal(page.styleDialog.open, true);
+  page.closeStyleButton.click();
+  assert.equal(page.styleDialog.open, false);
+  assert.equal(page.document.documentElement.dataset.style, undefined);
+});
+
+test("each palette defines coordinated dot and stripe colors", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  for (const style of ["creative", "bold", "minimal"]) {
+    const palette = css.match(new RegExp("\\[data-style=\"" + style + "\"\\] \\{([\\s\\S]*?)\\n\\}"));
+    assert.ok(palette);
+    assert.match(palette[1], /--approach-dot-brown:/);
+    assert.match(palette[1], /--approach-dot-blue:/);
+    assert.match(palette[1], /--color-light-brown:/);
+    assert.match(palette[1], /--color-pastel-blue:/);
+  }
 });
 
 test("saved style is restored and unknown styles are ignored", () => {

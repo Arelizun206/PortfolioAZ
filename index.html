@@ -56,31 +56,34 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="theme-toggle" type="button" hidden>Dark mode</button>
+    <div class="site-header__controls">
+      <button class="theme-toggle" type="button" hidden>Dark mode</button>
+      <button class="style-open" type="button" data-style-open>Change colors</button>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="style-quiz" id="style-quiz" aria-labelledby="style-quiz-title">
+  <dialog class="style-quiz" id="style-quiz" aria-labelledby="style-quiz-title">
     <div class="container style-quiz__inner">
       <div class="style-quiz__intro">
         <p class="eyebrow">Welcome</p>
-        <h2 id="style-quiz-title">Hi! Welcome to my portfolio. What kind of style would you like to explore?</h2>
-        <p>Choose a look below. You can change it anytime.</p>
+        <h2 id="style-quiz-title">Hi! Welcome to my portfolio. Choose a color palette to explore.</h2>
+        <p>Your choice updates the accents, dots, and stripes. You can change it anytime.</p>
       </div>
       <div class="style-quiz__choices" role="group" aria-label="Choose a portfolio style" data-style-choices hidden>
         <button class="style-quiz__choice" type="button" data-portfolio-style="creative" aria-pressed="false">
           <span class="style-quiz__swatch style-quiz__swatch--creative" aria-hidden="true"></span>
-          <span><strong>Creative &amp; warm</strong><small>Expressive color and softer shapes</small></span>
+          <span><strong>Creative &amp; warm</strong><small>Berry accents with rosy dots and stripes</small></span>
         </button>
         <button class="style-quiz__choice" type="button" data-portfolio-style="bold" aria-pressed="false">
           <span class="style-quiz__swatch style-quiz__swatch--bold" aria-hidden="true"></span>
-          <span><strong>Bold &amp; energetic</strong><small>Confident contrast and crisp type</small></span>
+          <span><strong>Bold &amp; energetic</strong><small>Teal accents with golden dots and stripes</small></span>
         </button>
         <button class="style-quiz__choice" type="button" data-portfolio-style="minimal" aria-pressed="false">
           <span class="style-quiz__swatch style-quiz__swatch--minimal" aria-hidden="true"></span>
-          <span><strong>Calm &amp; minimal</strong><small>Cool tones and clean lines</small></span>
+          <span><strong>Calm &amp; minimal</strong><small>Cool accents with blue-gray dots and stripes</small></span>
         </button>
         <button class="style-quiz__choice" type="button" data-style-surprise>
           <span><strong>Surprise me</strong><small>Choose a look for me</small></span>
@@ -89,10 +92,11 @@
           <span><strong>Keep the original</strong><small>View the original portfolio design</small></span>
         </button>
       </div>
+      <button class="style-quiz__close" type="button" data-style-close>Continue with current colors</button>
       <p class="style-quiz__status" data-style-status role="status" aria-live="polite"></p>
       <noscript><p>JavaScript is needed to change the portfolio style. You can still explore the original design below.</p></noscript>
     </div>
-  </section>
+  </dialog>
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
@@ -104,7 +108,7 @@
         <div class="actions">
           <a class="btn btn--primary" href="#work">View selected work</a>
           <a class="btn btn--outline" href="ZunigaAreli..Resume.pdf" download>Download resume (PDF)</a>
-          <a class="btn btn--outline" href="#style-quiz">Change style</a>
+          <a class="btn btn--outline" href="#style-quiz" data-style-open>Change colors</a>
         </div>
       </div>
       <figure class="hero__photo">
