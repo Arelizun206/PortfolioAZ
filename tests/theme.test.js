@@ -22,7 +22,6 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
     },
     click() { this.clickHandler(); }
   }));
-  const styleStatus = { textContent: "" };
   const styleChoicesContainer = { hidden: true };
   const styleDialog = {
     open: false,
@@ -73,7 +72,6 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
     documentElement: { dataset: {} },
     querySelector(selector) {
       if (selector === ".theme-toggle") return button;
-      if (selector === "[data-style-status]") return styleStatus;
       if (selector === "[data-style-choices]") return styleChoicesContainer;
       if (selector === ".style-quiz") return styleDialog;
       if (selector === "[data-style-close]") return closeStyleButton;
@@ -95,7 +93,7 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
   vm.runInContext(bootstrap, context);
   vm.runInContext(script, context);
   return {
-    document, button, attributes, warnings, styleButtons, styleStatus, styleChoicesContainer, surpriseButton, styleDialog, stylePicker, openStyleButtons, closeStyleButton,
+    document, button, attributes, warnings, styleButtons, styleChoicesContainer, surpriseButton, styleDialog, stylePicker, openStyleButtons, closeStyleButton,
     click: () => click(), saved: () => savedTheme, savedStyle: () => savedStyle, welcomed: () => welcomed
   };
 }
@@ -144,26 +142,23 @@ test("style quiz applies a design, saves it, and restores the original", () => {
   assert.equal(creative.attributes["aria-pressed"], "true");
   assert.equal(original.attributes["aria-pressed"], "false");
   assert.equal(page.savedStyle(), "creative");
-  assert.equal(page.styleStatus.textContent, "You picked Creative & warm—enjoy exploring!");
 
   original.click();
   assert.equal(page.document.documentElement.dataset.style, undefined);
   assert.equal(original.attributes["aria-pressed"], "true");
   assert.equal(page.savedStyle(), "");
-  assert.equal(page.styleStatus.textContent, "You picked the original design—enjoy exploring!");
 });
 
-test("surprise chooses, confirms, and saves each possible style", () => {
-  for (const [random, style, message] of [
-    [0, "creative", "You picked Creative & warm—enjoy exploring!"],
-    [0.4, "bold", "You picked Bold & energetic—enjoy exploring!"],
-    [0.9, "minimal", "You picked Calm & minimal—enjoy exploring!"]
+test("surprise chooses and saves each possible style", () => {
+  for (const [random, style] of [
+    [0, "creative"],
+    [0.4, "bold"],
+    [0.9, "minimal"]
   ]) {
     const page = loadPage(null, false, null, () => random);
     page.surpriseButton.click();
     assert.equal(page.document.documentElement.dataset.style, style);
     assert.equal(page.savedStyle(), style);
-    assert.equal(page.styleStatus.textContent, message);
     assert.equal(page.styleButtons.find((button) => button.dataset.portfolioStyle === style).attributes["aria-pressed"], "true");
   }
 });
@@ -172,7 +167,6 @@ test("style selection still works when storage is unavailable", () => {
   const page = loadPage(null, true);
   page.styleButtons[1].click();
   assert.equal(page.document.documentElement.dataset.style, "bold");
-  assert.equal(page.styleStatus.textContent, "You picked Bold & energetic—enjoy exploring!");
 });
 
 test("greeting and style choices come before the portfolio", () => {
