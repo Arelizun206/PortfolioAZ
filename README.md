@@ -17,9 +17,9 @@ palette choices without reopening the welcome message. If storage is blocked,
 the welcome appears again on a new page load. The portfolio remains available
 in its original design without JavaScript.
 
-The key results scroll from right to left. Hover over them or use the pause
-button to stop the animation. Visitors who prefer reduced motion see a static
-layout instead.
+In Bold & energetic, the key results scroll from right to left. Hover over
+them or use the pause button to stop the animation. The other palettes and
+visitors who prefer reduced motion see a static layout instead.
 
 ## Adding links
 
