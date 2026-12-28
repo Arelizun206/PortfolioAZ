@@ -19,9 +19,10 @@ in its original design without JavaScript.
 
 In Bold & energetic, the key results scroll from right to left and pause on
 hover. Photography appears in a vertically scrollable collage of square and
-rectangular image tiles; click or keyboard-activate any tile to expand it across
-the screen. Its logo mark points left. These changes are limited to Bold &
-energetic; visitors who prefer reduced motion see a static results layout.
+rectangular image tiles, with photos fitted to preserve their proportions.
+Click or keyboard-activate a tile to see it centered at a larger size. Its logo
+mark points left. These changes are limited to Bold & energetic; visitors who
+prefer reduced motion see a static results layout.
 
 Creative & warm presents the photography gallery as a magazine, with a
 single-page Photography cover, two-photo spreads and a final photograph. Landscape
