@@ -1455,11 +1455,11 @@ h3 {
 }
 
 [data-style="creative"] #photography {
-  padding-block: clamp(12px, 2vh, 20px);
+  padding-block: clamp(8px, 1vh, 12px);
 }
 
 [data-style="creative"] #photography .section__header {
-  margin-bottom: clamp(12px, 2vh, 24px);
+  margin-bottom: clamp(8px, 1vh, 12px);
 }
 
 .magazine {
@@ -1479,7 +1479,7 @@ h3 {
 .magazine__book {
   position: relative;
   perspective: 1500px;
-  height: min(72vh, 680px, calc(100dvh - var(--header-height) - 142px));
+  height: min(75vh, 700px, calc(100dvh - var(--header-height) - 120px));
   min-height: 220px;
   box-shadow: 0 16px 35px rgba(20, 10, 20, 0.3);
 }
@@ -1617,7 +1617,7 @@ h3 {
   justify-content: center;
   align-items: center;
   gap: var(--space-4);
-  margin-top: var(--space-3);
+  margin-top: var(--space-1);
 }
 
 .magazine__navigation button {
@@ -1644,6 +1644,12 @@ h3 {
 [data-style="creative"] #work {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath fill='%23c9a2b3' d='M24 7l2.8 8.6h9l-7.3 5.3 2.8 8.6-7.3-5.3-7.3 5.3 2.8-8.6-7.3-5.3h9z'/%3E%3Cpath fill='%23d5bdd0' d='M71 52l2.1 6.5h6.8l-5.5 4 2.1 6.5-5.5-4-5.5 4 2.1-6.5-5.5-4h6.8z'/%3E%3C/svg%3E");
   background-size: 96px 96px;
+}
+
+[data-style="creative"] #video {
+  background-image:
+    radial-gradient(ellipse at 22% 28%, rgba(196, 112, 150, 0.3), transparent 58%),
+    radial-gradient(ellipse at 78% 72%, rgba(222, 148, 113, 0.22), transparent 55%);
 }
 
 [data-style="creative"] .photography-carousel__viewport {

@@ -117,7 +117,7 @@ test("theme toggle switches between light and dark and saves the choice", () => 
 
 test("creative magazine has an image cover, photo spreads, full-page ending and triangle logo", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(script, /title\.textContent = "Areli"/);
+  assert.match(script, /title\.textContent = "Photography"/);
   assert.match(script, /makePhotoPage\(photographySlides\.length - 1\)/);
   assert.match(script, /var pageCount = magazineLast \+ 1/);
   assert.match(css, /\[data-style="creative"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(50% 0, 100% 100%, 0 100%\)/);
@@ -285,7 +285,7 @@ test("creative magazine turns spreads and the other carousel still recenters", (
   assert.equal(magazineStatus.textContent, "Cover");
   assert.equal(magazineSpread.children.length, 1);
   assert.equal(magazineSpread.children[0].children[0].src, "boat.jpg");
-  assert.equal(magazineSpread.children[0].children[1].textContent, "Areli");
+  assert.equal(magazineSpread.children[0].children[1].textContent, "Photography");
   assert.doesNotMatch(magazineSpread.children[0].className, /magazine__page--photo/);
   assert.equal(magazinePrevious.disabled, undefined);
   magazineNext.click();
