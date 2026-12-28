@@ -1449,8 +1449,8 @@ h3 {
 
 [data-style="creative"] .brand {
   height: 50px;
-  padding-bottom: 7px;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  padding: 10px 0 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
   border-radius: 0;
 }
 
@@ -1468,7 +1468,7 @@ h3 {
 
 [data-style="creative"] .magazine:not([hidden]) {
   display: block;
-  width: min(100%, 820px, 110vh);
+  width: min(100%, 900px, 115vh);
   margin-inline: auto;
 }
 
@@ -1479,24 +1479,27 @@ h3 {
 .magazine__book {
   position: relative;
   perspective: 1500px;
-  height: min(64vh, 600px);
+  height: min(67vh, 640px, calc(100dvh - var(--header-height) - 155px));
   min-height: 220px;
   box-shadow: 0 16px 35px rgba(20, 10, 20, 0.3);
 }
 
 .magazine__spread {
   display: flex;
+  justify-content: center;
   height: 100%;
 }
 
 .magazine__page {
+  position: relative;
   display: flex;
-  flex: 1 1 50%;
+  flex: 0 0 50%;
   width: 50%;
   min-width: 0;
   flex-direction: column;
-  padding: clamp(8px, 1.5vw, 18px);
-  border: 1px solid #d5b9ab;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
   background: #f9f3eb;
   color: #56324f;
   box-shadow: inset -8px 0 14px -14px #56324f;
@@ -1515,9 +1518,18 @@ h3 {
 }
 
 .magazine__page figcaption {
-  flex: none;
-  padding-top: 0.35em;
-  font-size: clamp(0.6rem, 1vw, 0.75rem);
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  padding: 0.1em 0.45em;
+  background: rgba(30, 20, 28, 0.65);
+  color: #fff;
+  font-size: clamp(0.7rem, 1vw, 0.85rem);
+}
+
+.magazine__page:nth-child(even) figcaption {
+  left: auto;
+  right: 0.6rem;
 }
 
 .magazine__page--cover {
@@ -1529,6 +1541,7 @@ h3 {
 .magazine__page--cover img {
   position: absolute;
   inset: 0;
+  height: 100%;
 }
 
 .magazine__page--cover strong {
@@ -1562,13 +1575,11 @@ h3 {
 }
 
 .magazine__turning--next {
-  left: 50%;
   transform-origin: left center;
   animation: magazine-spread-next 0.65s ease-in-out forwards;
 }
 
 .magazine__turning--previous {
-  left: 0;
   transform-origin: right center;
   animation: magazine-spread-previous 0.65s ease-in-out forwards;
 }

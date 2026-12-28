@@ -22,7 +22,7 @@ hover. The other palettes and visitors who prefer reduced motion see a static
 layout instead.
 
 Creative & warm presents the photography gallery as a magazine, with an
-Areli Z cover, two-photo spreads and a final full-page photograph. Visitors can
+single-page Areli cover, two-photo spreads and a final full-page photograph. Visitors can
 flip through and wrap back to the cover using the buttons, keyboard arrows, or
 swipe gestures; reduced-motion settings disable the page-turn animation.
 
