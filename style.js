@@ -302,7 +302,7 @@
 
       function makePhotoPage(index) {
         var page = document.createElement("figure");
-        page.className = "magazine__page";
+        page.className = "magazine__page magazine__page--photo" + (index % 2 ? " magazine__page--line-right" : "");
         var sourceImage = photographySlides[index].querySelector("img");
         var image = sourceImage.cloneNode(true);
         image.alt = sourceImage.alt;

@@ -1479,7 +1479,7 @@ h3 {
 .magazine__book {
   position: relative;
   perspective: 1500px;
-  height: min(67vh, 640px, calc(100dvh - var(--header-height) - 155px));
+  height: min(70vh, 660px, calc(100dvh - var(--header-height) - 155px));
   min-height: 220px;
   box-shadow: 0 16px 35px rgba(20, 10, 20, 0.3);
 }
@@ -1515,6 +1515,22 @@ h3 {
   min-height: 0;
   height: auto;
   object-fit: cover;
+}
+
+.magazine__page--photo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.magazine__page--line-right::after {
+  left: auto;
+  right: 0;
 }
 
 .magazine__page figcaption {
