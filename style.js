@@ -110,6 +110,25 @@
     }
   }
 
+  var highlights = document.querySelector(".highlights");
+  if (highlights) {
+    var highlightsTrack = highlights.querySelector(".highlights__track");
+    var highlightsGrid = highlights.querySelector(".highlights__grid");
+    var highlightsToggle = highlights.querySelector(".highlights__toggle");
+    if (highlightsTrack && highlightsGrid && highlightsToggle) {
+      var highlightsCopy = highlightsGrid.cloneNode(true);
+      highlightsCopy.classList.add("highlights__copy");
+      highlightsCopy.setAttribute("aria-hidden", "true");
+      highlightsTrack.append(highlightsCopy);
+      highlights.classList.add("highlights--animated");
+      highlightsToggle.hidden = false;
+      highlightsToggle.addEventListener("click", function () {
+        var paused = highlights.classList.toggle("highlights--paused");
+        highlightsToggle.textContent = paused ? "Play results" : "Pause results";
+      });
+    }
+  }
+
   // 1. Keep the copyright year current.
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
