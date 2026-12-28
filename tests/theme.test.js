@@ -217,6 +217,12 @@ test("each palette defines coordinated dot and stripe colors", () => {
   }
 });
 
+test("calm palette removes patterned backgrounds and the name glow", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="minimal"\] #approach,\s*\[data-style="minimal"\] #work,\s*\[data-style="minimal"\] #skills\s*\{\s*background-image:\s*none;/);
+  assert.match(css, /\[data-style="minimal"\] \.hero h1:hover\s*\{[^}]*-webkit-text-stroke:\s*0 transparent;[^}]*filter:\s*none;/);
+});
+
 test("saved style is restored and unknown styles are ignored", () => {
   const savedPage = loadPage(null, false, "minimal");
   assert.equal(savedPage.document.documentElement.dataset.style, "minimal");
