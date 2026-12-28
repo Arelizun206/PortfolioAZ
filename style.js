@@ -114,18 +114,12 @@
   if (highlights) {
     var highlightsTrack = highlights.querySelector(".highlights__track");
     var highlightsGrid = highlights.querySelector(".highlights__grid");
-    var highlightsToggle = highlights.querySelector(".highlights__toggle");
-    if (highlightsTrack && highlightsGrid && highlightsToggle) {
+    if (highlightsTrack && highlightsGrid) {
       var highlightsCopy = highlightsGrid.cloneNode(true);
       highlightsCopy.classList.add("highlights__copy");
       highlightsCopy.setAttribute("aria-hidden", "true");
       highlightsTrack.append(highlightsCopy);
       highlights.classList.add("highlights--animated");
-      highlightsToggle.hidden = false;
-      highlightsToggle.addEventListener("click", function () {
-        var paused = highlights.classList.toggle("highlights--paused");
-        highlightsToggle.textContent = paused ? "Play results" : "Pause results";
-      });
     }
   }
 
