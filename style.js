@@ -322,7 +322,7 @@
         var image = photographySlides[0].querySelector("img").cloneNode(true);
         image.alt = "";
         var title = document.createElement("strong");
-        title.textContent = "Areli";
+        title.textContent = "Photography";
         page.append(image, title);
         return page;
       }
