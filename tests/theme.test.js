@@ -133,6 +133,10 @@ test("Bold & energetic uses an accessible scrollable photo collage only", () => 
   assert.match(script, /var collage = document\.documentElement\.dataset\.style === "bold"/);
   assert.match(script, /photographyViewport\.setAttribute\("aria-label", "Scrollable photography collage"\)/);
   assert.match(script, /firstClone\.classList\.add\("photography-slide--clone"\)/);
+  assert.match(css, /\[data-style="bold"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(0 50%, 100% 0, 100% 100%\)/);
+  assert.match(css, /\[data-style="bold"\] #photography \.photography-lightbox\[open\]\s*\{[^}]*display:\s*grid/);
+  assert.match(script, /photographyLightbox\.showModal\(\)/);
+  assert.match(script, /event\.target\.closest\("\.photography-slide"\)/);
 });
 
 test("results ticker duplicates content accessibly without a pause button", () => {
@@ -214,6 +218,7 @@ test("creative magazine turns spreads and the other carousel still recenters", (
         contains(name) { return classes.has(name); }
       },
       setAttribute(name, value) { this[name] = value; },
+      removeAttribute(name) { delete this[name]; },
       querySelector() {
         const image = element();
         image.alt = "Photography from Areli Zuniga's portfolio";
