@@ -180,7 +180,11 @@ test("creative magazine turns spreads and the other carousel still recenters", (
     const classes = new Set();
     return {
       children: [], style: {},
-      classList: { add(...names) { names.forEach((name) => classes.add(name)); }, contains(name) { return classes.has(name); } },
+      classList: {
+        add(...names) { names.forEach((name) => classes.add(name)); },
+        contains(name) { return classes.has(name); },
+        toggle(name, enabled) { if (enabled) classes.add(name); else classes.delete(name); }
+      },
       setAttribute(name, value) { this[name] = value; },
       addEventListener(name, handler) { this[name] = handler; },
       querySelector(selector) { return selector === "img" ? this.children[0] : null; },
@@ -203,6 +207,15 @@ test("creative magazine turns spreads and the other carousel still recenters", (
       querySelector() {
         const image = element();
         image.alt = "Photography from Areli Zuniga's portfolio";
+        image.src = offset === 200 ? "boat.jpg" : "portrait.jpg";
+        image.cloneNode = () => {
+          const copy = element();
+          copy.src = image.src;
+          copy.complete = offset === 200;
+          copy.naturalWidth = offset === 200 ? 1200 : 600;
+          copy.naturalHeight = offset === 200 ? 600 : 1200;
+          return copy;
+        };
         return image;
       },
       addEventListener(name, handler) { this[name] = handler; },
@@ -261,7 +274,6 @@ test("creative magazine turns spreads and the other carousel still recenters", (
     querySelector(selector) {
       if (selector === "[data-photography-carousel]") return carousel;
       if (selector === "[data-magazine]") return magazine;
-      if (selector === ".hero__photo img") return { cloneNode() { const image = element(); image.src = "cover.jpg"; return image; } };
       return null;
     },
     querySelectorAll(selector) { return selector === "[data-portfolio-style], [data-style-surprise]" ? [picker] : []; },
@@ -272,7 +284,7 @@ test("creative magazine turns spreads and the other carousel still recenters", (
   assert.equal(magazine.hidden, false);
   assert.equal(magazineStatus.textContent, "Cover");
   assert.equal(magazineSpread.children.length, 1);
-  assert.equal(magazineSpread.children[0].children[0].src, "cover.jpg");
+  assert.equal(magazineSpread.children[0].children[0].src, "boat.jpg");
   assert.equal(magazineSpread.children[0].children[1].textContent, "Areli");
   assert.doesNotMatch(magazineSpread.children[0].className, /magazine__page--photo/);
   assert.equal(magazinePrevious.disabled, undefined);
@@ -281,6 +293,13 @@ test("creative magazine turns spreads and the other carousel still recenters", (
   assert.equal(magazineSpread.children.length, 2);
   assert.equal(magazineSpread.children[0].children[1].textContent, "1");
   assert.equal(magazineSpread.children[1].children[1].textContent, "2");
+  assert.ok(magazineSpread.children[0].children[0].classList.contains("magazine__image--landscape"));
+  const portrait = magazineSpread.children[1].children[0];
+  portrait.load();
+  assert.equal(portrait.classList.contains("magazine__image--landscape"), false);
+  portrait.naturalWidth = 1600;
+  portrait.load();
+  assert.ok(portrait.classList.contains("magazine__image--landscape"));
   assert.match(magazineSpread.children[0].className, /magazine__page--photo/);
   assert.doesNotMatch(magazineSpread.children[0].className, /magazine__page--line-right/);
   assert.match(magazineSpread.children[1].className, /magazine__page--line-right/);

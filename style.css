@@ -1455,7 +1455,7 @@ h3 {
 }
 
 [data-style="creative"] #photography {
-  padding-block: clamp(16px, 3vh, 28px);
+  padding-block: clamp(12px, 2vh, 20px);
 }
 
 [data-style="creative"] #photography .section__header {
@@ -1479,7 +1479,7 @@ h3 {
 .magazine__book {
   position: relative;
   perspective: 1500px;
-  height: min(70vh, 660px, calc(100dvh - var(--header-height) - 155px));
+  height: min(72vh, 680px, calc(100dvh - var(--header-height) - 142px));
   min-height: 220px;
   box-shadow: 0 16px 35px rgba(20, 10, 20, 0.3);
 }
@@ -1515,6 +1515,10 @@ h3 {
   min-height: 0;
   height: auto;
   object-fit: cover;
+}
+
+.magazine__page--photo .magazine__image--landscape {
+  object-fit: contain;
 }
 
 .magazine__page--photo::after {
