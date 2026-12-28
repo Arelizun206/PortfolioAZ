@@ -26,23 +26,17 @@
   }
 
   var styleChoices = Array.from(document.querySelectorAll("[data-portfolio-style]"));
-  var styleStatus = document.querySelector("[data-style-status]");
   var styleChoicesContainer = document.querySelector("[data-style-choices]");
   var surpriseButtons = document.querySelectorAll("[data-style-surprise]");
   var styleDialog = document.querySelector(".style-quiz");
   var styleCloseButton = document.querySelector("[data-style-close]");
   var stylePicker = document.querySelector("#style-picker");
   var styleOpenButtons = document.querySelectorAll("[data-style-open]");
-  if (styleChoices.length && styleStatus && styleChoicesContainer && surpriseButtons.length && styleDialog && styleCloseButton && stylePicker && styleOpenButtons.length) {
-    var styleMessages = {
-      creative: "You picked Creative & warm—enjoy exploring!",
-      bold: "You picked Bold & energetic—enjoy exploring!",
-      minimal: "You picked Calm & minimal—enjoy exploring!",
-      original: "You picked the original design—enjoy exploring!"
-    };
+  if (styleChoices.length && styleChoicesContainer && surpriseButtons.length && styleDialog && styleCloseButton && stylePicker && styleOpenButtons.length) {
+    var styles = ["creative", "bold", "minimal"];
 
-    function applyPortfolioStyle(style, announce) {
-      if (!Object.prototype.hasOwnProperty.call(styleMessages, style)) style = "original";
+    function applyPortfolioStyle(style) {
+      if (styles.indexOf(style) === -1) style = "original";
       if (style === "original") {
         delete document.documentElement.dataset.style;
       } else {
@@ -52,11 +46,10 @@
       styleChoices.forEach(function (choice) {
         choice.setAttribute("aria-pressed", String(choice.dataset.portfolioStyle === style));
       });
-      if (announce) styleStatus.textContent = styleMessages[style];
     }
 
     function choosePortfolioStyle(style) {
-      applyPortfolioStyle(style, true);
+      applyPortfolioStyle(style);
       closeStyleDialog();
       try {
         localStorage.setItem("portfolio-style", style === "original" ? "" : style);
@@ -83,7 +76,7 @@
       }
     }
 
-    applyPortfolioStyle(document.documentElement.dataset.style || "original", false);
+    applyPortfolioStyle(document.documentElement.dataset.style || "original");
     styleChoices.forEach(function (choice) {
       choice.addEventListener("click", function () {
         choosePortfolioStyle(choice.dataset.portfolioStyle);
@@ -91,7 +84,6 @@
     });
     surpriseButtons.forEach(function (button) {
       button.addEventListener("click", function () {
-        var styles = ["creative", "bold", "minimal"];
         choosePortfolioStyle(styles[Math.floor(Math.random() * styles.length)]);
       });
     });
