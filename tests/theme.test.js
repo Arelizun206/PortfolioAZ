@@ -165,7 +165,20 @@ test("creative hero uses the photograph shown as slide 31", () => {
   assert.ok(hero[1].includes(`url("${slide[1]}")`));
 });
 
-test("creative magazine turns pages and recenters when palettes change", () => {
+test("creative magazine turns spreads and the other carousel still recenters", () => {
+  function element() {
+    const classes = new Set();
+    return {
+      children: [], style: {},
+      classList: { add(...names) { names.forEach((name) => classes.add(name)); }, contains(name) { return classes.has(name); } },
+      setAttribute(name, value) { this[name] = value; },
+      addEventListener(name, handler) { this[name] = handler; },
+      append(...nodes) { this.children.push(...nodes); nodes.forEach((node) => { node.parent = this; }); },
+      replaceChildren(...nodes) { this.children = []; this.append(...nodes); },
+      remove() { if (this.parent) this.parent.children = this.parent.children.filter((node) => node !== this); },
+      cloneNode() { return element(); }
+    };
+  }
   function slide(offset) {
     const classes = new Set();
     return {
@@ -176,6 +189,7 @@ test("creative magazine turns pages and recenters when palettes change", () => {
         contains(name) { return classes.has(name); }
       },
       setAttribute(name, value) { this[name] = value; },
+      querySelector() { return element(); },
       addEventListener(name, handler) { this[name] = handler; },
       remove() { if (viewport.page === this) viewport.page = null; },
       cloneNode() { return slide(offset); }
@@ -193,12 +207,28 @@ test("creative magazine turns pages and recenters when palettes change", () => {
   const next = { addEventListener(name, handler) { this[name] = handler; } };
   const picker = { addEventListener(name, handler) { this[name] = handler; } };
   const status = {};
+  const magazineSpread = element();
+  const magazineBook = element();
+  magazineBook.querySelector = () => magazineBook.children.find((child) => child.classList.contains("magazine__turning"));
+  const magazinePrevious = element();
+  const magazineNext = element();
+  const magazineStatus = element();
+  const magazine = element();
+  magazine.hidden = true;
+  magazine.querySelector = (selector) => ({
+    "[data-magazine-spread]": magazineSpread,
+    ".magazine__book": magazineBook,
+    "[data-magazine-previous]": magazinePrevious,
+    "[data-magazine-next]": magazineNext,
+    "[data-magazine-status]": magazineStatus
+  })[selector];
   const viewport = {
     clientWidth: 600, page: null,
     append(page) { this.page = page; },
     querySelector() { return this.page; }
   };
   const carousel = {
+    classList: { add() {} },
     querySelector(selector) {
       return {
         ".photography-carousel__track": track,
@@ -213,11 +243,27 @@ test("creative magazine turns pages and recenters when palettes change", () => {
   };
   const document = {
     documentElement: { dataset: { style: "creative" } },
-    querySelector(selector) { return selector === "[data-photography-carousel]" ? carousel : null; },
-    querySelectorAll(selector) { return selector === "[data-portfolio-style], [data-style-surprise]" ? [picker] : []; }
+    querySelector(selector) { return selector === "[data-photography-carousel]" ? carousel : selector === "[data-magazine]" ? magazine : null; },
+    querySelectorAll(selector) { return selector === "[data-portfolio-style], [data-style-surprise]" ? [picker] : []; },
+    createElement() { return element(); }
   };
   const window = { addEventListener() {}, matchMedia() { return { matches: false }; } };
   vm.runInNewContext(script, { document, window });
+  assert.equal(magazine.hidden, false);
+  assert.equal(magazineStatus.textContent, "Cover");
+  assert.equal(magazinePrevious.disabled, true);
+  magazineNext.click();
+  assert.equal(magazineStatus.textContent, "Photos 1–2 / 2");
+  assert.equal(magazineSpread.children.length, 2);
+  assert.ok(magazineBook.children[0].classList.contains("magazine__turning--next"));
+  magazineNext.click();
+  assert.equal(magazineStatus.textContent, "Back cover");
+  assert.equal(magazineNext.disabled, true);
+  magazineNext.click();
+  assert.equal(magazineStatus.textContent, "Back cover");
+  magazinePrevious.click();
+  assert.equal(magazineStatus.textContent, "Photos 1–2 / 2");
+  assert.ok(magazineBook.children[0].classList.contains("magazine__turning--previous"));
   next.click();
   assert.equal(status.textContent, "2 / 2");
   assert.ok(viewport.page.classList.contains("photography-slide--turn-next"));

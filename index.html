@@ -36,8 +36,8 @@
       console.warn("Could not load saved portfolio preferences.", error);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=creative-book">
-  <script src="style.js?v=creative-book" defer></script>
+  <link rel="stylesheet" href="style.css?v=creative-spreads">
+  <script src="style.js?v=creative-spreads" defer></script>
 </head>
 <body>
 
@@ -618,6 +618,16 @@
         </div>
         <button class="photography-carousel__button photography-carousel__button--next" type="button" aria-label="Next photograph" data-carousel-next>&rarr;</button>
         <div class="photography-carousel__status" aria-live="polite" aria-atomic="true" data-carousel-status>1 / 33</div>
+      </div>
+      <div class="magazine" data-magazine role="region" aria-label="Photography magazine" tabindex="0" hidden>
+        <div class="magazine__book">
+          <div class="magazine__spread" data-magazine-spread></div>
+        </div>
+        <div class="magazine__navigation">
+          <button type="button" data-magazine-previous aria-label="Previous magazine pages">&larr; Previous</button>
+          <span data-magazine-status role="status" aria-live="polite"></span>
+          <button type="button" data-magazine-next aria-label="Next magazine pages">Next &rarr;</button>
+        </div>
       </div>
     </div>
   </section>

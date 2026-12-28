@@ -282,6 +282,91 @@
 
     centerPhotograph(photographySlides[0], true);
     showPhotograph(0);
+
+    var magazine = document.querySelector("[data-magazine]");
+    if (magazine) {
+      var magazineSpread = magazine.querySelector("[data-magazine-spread]");
+      var magazineBook = magazine.querySelector(".magazine__book");
+      var magazinePrevious = magazine.querySelector("[data-magazine-previous]");
+      var magazineNext = magazine.querySelector("[data-magazine-next]");
+      var magazineStatus = magazine.querySelector("[data-magazine-status]");
+      var magazineIndex = 0;
+      var magazineLast = Math.ceil(photographySlides.length / 2) + 1;
+      var magazineTouch = null;
+
+      function makeMagazinePage(kind, title, detail) {
+        var page = document.createElement("div");
+        page.className = "magazine__page magazine__page--" + kind;
+        if (title) {
+          var heading = document.createElement("strong");
+          heading.textContent = title;
+          var text = document.createElement("span");
+          text.textContent = detail;
+          page.append(heading, text);
+        }
+        return page;
+      }
+
+      function makePhotoPage(index) {
+        var page = document.createElement("figure");
+        page.className = "magazine__page";
+        var image = photographySlides[index].querySelector("img").cloneNode(true);
+        var caption = document.createElement("figcaption");
+        caption.textContent = "Photograph " + (index + 1) + " / " + photographySlides.length;
+        page.append(image, caption);
+        return page;
+      }
+
+      function showMagazine(index) {
+        if (index < 0 || index > magazineLast) return;
+        var turning = magazineBook.querySelector(".magazine__turning");
+        if (turning) turning.remove();
+        if (index !== magazineIndex && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          var forward = index > magazineIndex;
+          var oldPage = magazineSpread.children[forward ? 1 : 0].cloneNode(true);
+          oldPage.classList.add("magazine__turning", forward ? "magazine__turning--next" : "magazine__turning--previous");
+          oldPage.setAttribute("aria-hidden", "true");
+          oldPage.addEventListener("animationend", function () { oldPage.remove(); }, { once: true });
+          magazineBook.append(oldPage);
+        }
+        magazineIndex = index;
+        if (index === 0) {
+          magazineSpread.replaceChildren(makeMagazinePage("blank"), makeMagazinePage("cover", "Photography journal", "Areli Zuniga  /  Visual stories"));
+          magazineStatus.textContent = "Cover";
+        } else if (index === magazineLast) {
+          magazineSpread.replaceChildren(makeMagazinePage("cover", "Thank you for viewing", "Areli Zuniga  /  Photography"), makeMagazinePage("blank"));
+          magazineStatus.textContent = "Back cover";
+        } else {
+          var first = (index - 1) * 2;
+          magazineSpread.replaceChildren(makePhotoPage(first), first + 1 < photographySlides.length ? makePhotoPage(first + 1) : makeMagazinePage("blank"));
+          magazineStatus.textContent = "Photos " + (first + 1) + (first + 1 < photographySlides.length ? "–" + (first + 2) : "") + " / " + photographySlides.length;
+        }
+        magazinePrevious.disabled = index === 0;
+        magazineNext.disabled = index === magazineLast;
+      }
+
+      magazinePrevious.addEventListener("click", function () { showMagazine(magazineIndex - 1); });
+      magazineNext.addEventListener("click", function () { showMagazine(magazineIndex + 1); });
+      magazine.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          showMagazine(magazineIndex + (event.key === "ArrowLeft" ? -1 : 1));
+        }
+      });
+      magazine.addEventListener("touchstart", function (event) {
+        magazineTouch = { x: event.changedTouches[0].clientX, y: event.changedTouches[0].clientY };
+      }, { passive: true });
+      magazine.addEventListener("touchend", function (event) {
+        if (!magazineTouch) return;
+        var dx = event.changedTouches[0].clientX - magazineTouch.x;
+        var dy = event.changedTouches[0].clientY - magazineTouch.y;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showMagazine(magazineIndex + (dx < 0 ? 1 : -1));
+        magazineTouch = null;
+      }, { passive: true });
+      showMagazine(0);
+      magazine.hidden = false;
+      photographyCarousel.classList.add("photography-carousel--magazine-ready");
+    }
   }
 
   // 2. Contact form: send with fetch and show a status message.
