@@ -25,6 +25,44 @@
     });
   }
 
+  var styleChoices = Array.from(document.querySelectorAll("[data-portfolio-style]"));
+  var styleStatus = document.querySelector("[data-style-status]");
+  if (styleChoices.length && styleStatus) {
+    var styleMessages = {
+      creative: "Creative & warm style applied.",
+      bold: "Bold & energetic style applied.",
+      minimal: "Calm & minimal style applied.",
+      original: "Original portfolio design restored."
+    };
+
+    function applyPortfolioStyle(style, announce) {
+      if (!Object.prototype.hasOwnProperty.call(styleMessages, style)) style = "original";
+      if (style === "original") {
+        delete document.documentElement.dataset.style;
+      } else {
+        document.documentElement.dataset.style = style;
+      }
+
+      styleChoices.forEach(function (choice) {
+        choice.setAttribute("aria-pressed", String(choice.dataset.portfolioStyle === style));
+      });
+      if (announce) styleStatus.textContent = styleMessages[style];
+    }
+
+    applyPortfolioStyle(document.documentElement.dataset.style || "original", false);
+    styleChoices.forEach(function (choice) {
+      choice.addEventListener("click", function () {
+        var style = choice.dataset.portfolioStyle;
+        applyPortfolioStyle(style, true);
+        try {
+          localStorage.setItem("portfolio-style", style === "original" ? "" : style);
+        } catch (error) {
+          console.warn("Could not save the portfolio style preference.", error);
+        }
+      });
+    });
+  }
+
   // 1. Keep the copyright year current.
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
