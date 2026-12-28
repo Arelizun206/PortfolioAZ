@@ -31,7 +31,12 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
     setAttribute(name) { if (name === "open") this.open = true; },
     removeAttribute(name) { if (name === "open") this.open = false; },
   };
-  const openStyleButtons = [{ addEventListener(name, callback) { if (name === "click") this.clickHandler = callback; }, click() { this.clickHandler({ preventDefault() {} }); } }, { addEventListener(name, callback) { if (name === "click") this.clickHandler = callback; }, click() { this.clickHandler({ preventDefault() {} }); } }];
+  const openStyleButtons = [0, 1].map(() => ({
+    addEventListener(name, callback) {
+      if (name === "click") this.clickHandler = callback;
+    },
+    click() { this.clickHandler({ preventDefault() {} }); }
+  }));
   const closeStyleButton = { addEventListener(name, callback) { if (name === "click") this.clickHandler = callback; }, click() { this.clickHandler(); } };
   const surpriseButton = {
     addEventListener(name, callback) {
@@ -69,9 +74,8 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
       return null;
     },
     querySelectorAll(selector) {
-      return selector === "[data-portfolio-style]" ? styleButtons : [];
       if (selector === "[data-style-open]") return openStyleButtons;
-      return [];
+      return selector === "[data-portfolio-style]" ? styleButtons : [];
     },
   };
   const context = vm.createContext({
