@@ -115,6 +115,16 @@ test("theme toggle switches between light and dark and saves the choice", () => 
   assert.equal(page.saved(), "light");
 });
 
+test("creative magazine has an image cover, photo spreads, full-page ending and triangle logo", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(script, /title\.textContent = "Areli Z"/);
+  assert.match(script, /makePhotoPage\(photographySlides\.length - 1\)/);
+  assert.match(script, /var pageCount = magazineLast \+ 1/);
+  assert.match(css, /\[data-style="creative"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(0 0, 100% 0, 50% 100%\)/);
+  assert.match(css, /\.magazine__page img\s*\{[^}]*object-fit:\s*cover/);
+  assert.match(css, /\[data-style="creative"\] \.magazine:not\(\[hidden\]\)\s*\{[^}]*width:\s*min\(100%, 820px, 110vh\)/);
+});
+
 test("results ticker duplicates content accessibly without a pause button", () => {
   const classes = new Set();
   const clone = {
@@ -173,6 +183,7 @@ test("creative magazine turns spreads and the other carousel still recenters", (
       classList: { add(...names) { names.forEach((name) => classes.add(name)); }, contains(name) { return classes.has(name); } },
       setAttribute(name, value) { this[name] = value; },
       addEventListener(name, handler) { this[name] = handler; },
+      querySelector(selector) { return selector === "img" ? this.children[0] : null; },
       append(...nodes) { this.children.push(...nodes); nodes.forEach((node) => { node.parent = this; }); },
       replaceChildren(...nodes) { this.children = []; this.append(...nodes); },
       remove() { if (this.parent) this.parent.children = this.parent.children.filter((node) => node !== this); },
@@ -189,7 +200,11 @@ test("creative magazine turns spreads and the other carousel still recenters", (
         contains(name) { return classes.has(name); }
       },
       setAttribute(name, value) { this[name] = value; },
-      querySelector() { return element(); },
+      querySelector() {
+        const image = element();
+        image.alt = "Photography from Areli Zuniga's portfolio";
+        return image;
+      },
       addEventListener(name, handler) { this[name] = handler; },
       remove() { if (viewport.page === this) viewport.page = null; },
       cloneNode() { return slide(offset); }
@@ -243,7 +258,12 @@ test("creative magazine turns spreads and the other carousel still recenters", (
   };
   const document = {
     documentElement: { dataset: { style: "creative" } },
-    querySelector(selector) { return selector === "[data-photography-carousel]" ? carousel : selector === "[data-magazine]" ? magazine : null; },
+    querySelector(selector) {
+      if (selector === "[data-photography-carousel]") return carousel;
+      if (selector === "[data-magazine]") return magazine;
+      if (selector === ".hero__photo img") return { cloneNode() { const image = element(); image.src = "cover.jpg"; return image; } };
+      return null;
+    },
     querySelectorAll(selector) { return selector === "[data-portfolio-style], [data-style-surprise]" ? [picker] : []; },
     createElement() { return element(); }
   };
@@ -251,18 +271,20 @@ test("creative magazine turns spreads and the other carousel still recenters", (
   vm.runInNewContext(script, { document, window });
   assert.equal(magazine.hidden, false);
   assert.equal(magazineStatus.textContent, "Cover");
-  assert.equal(magazinePrevious.disabled, true);
+  assert.equal(magazineSpread.children[1].children[0].src, "cover.jpg");
+  assert.equal(magazineSpread.children[1].children[1].textContent, "Areli Z");
+  assert.equal(magazinePrevious.disabled, undefined);
   magazineNext.click();
   assert.equal(magazineStatus.textContent, "Photos 1–2 / 2");
   assert.equal(magazineSpread.children.length, 2);
   assert.ok(magazineBook.children[0].classList.contains("magazine__turning--next"));
   magazineNext.click();
-  assert.equal(magazineStatus.textContent, "Back cover");
-  assert.equal(magazineNext.disabled, true);
+  assert.equal(magazineStatus.textContent, "Photo 2 / 2");
+  assert.equal(magazineSpread.children[0].children[0].alt, "Photography from Areli Zuniga's portfolio");
   magazineNext.click();
-  assert.equal(magazineStatus.textContent, "Back cover");
+  assert.equal(magazineStatus.textContent, "Cover");
   magazinePrevious.click();
-  assert.equal(magazineStatus.textContent, "Photos 1–2 / 2");
+  assert.equal(magazineStatus.textContent, "Photo 2 / 2");
   assert.ok(magazineBook.children[0].classList.contains("magazine__turning--previous"));
   next.click();
   assert.equal(status.textContent, "2 / 2");
