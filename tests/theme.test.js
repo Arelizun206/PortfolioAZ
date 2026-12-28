@@ -160,13 +160,16 @@ test("results ticker duplicates content accessibly and can be paused and resumed
   assert.equal(toggle.textContent, "Pause results");
 });
 
-test("hero background uses the photograph shown as slide 27", () => {
+test("only bold uses the slide 27 hero and scrolling results", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   const slide = html.match(/aria-label="Photograph 27 of 33"><img src="([^"]+)"/);
-  const hero = css.match(/\.hero \{([\s\S]*?)\n\}/);
+  const hero = css.match(/\[data-style="bold"\] \.hero \{([\s\S]*?)\n\}/);
   assert.ok(slide);
   assert.ok(hero);
   assert.ok(hero[1].includes(`url("${slide[1]}")`));
+  assert.match(css, /\.hero \{[^}]*url\("ASSETS\/IMG_7654\.jpg"\)/);
+  assert.match(css, /\[data-style="bold"\] \.highlights--animated \.highlights__track \{[^}]*animation:\s*highlights-scroll/);
+  assert.match(css, /\.highlights__copy,\s*\.highlights__toggle\s*\{\s*display:\s*none;/);
 });
 
 test("saved dark theme is restored before the toggle is initialized", () => {

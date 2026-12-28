@@ -615,17 +615,23 @@ h3 {
   gap: var(--space-8);
 }
 
-.highlights--animated .highlights__viewport {
+.highlights__copy,
+.highlights__toggle {
+  display: none;
+}
+
+[data-style="bold"] .highlights--animated .highlights__viewport {
   overflow: hidden;
 }
 
-.highlights--animated .highlights__track {
+[data-style="bold"] .highlights--animated .highlights__track {
   display: flex;
   width: max(100%, 1120px);
   animation: highlights-scroll 28s linear infinite;
 }
 
-.highlights--animated .highlights__grid {
+[data-style="bold"] .highlights--animated .highlights__grid {
+  display: grid;
   flex: 0 0 100%;
   width: 100%;
   margin: 0;
@@ -633,12 +639,12 @@ h3 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.highlights--paused .highlights__track {
+[data-style="bold"] .highlights--paused .highlights__track {
   animation-play-state: paused;
 }
 
 @media (hover: hover) {
-  .highlights--animated:hover .highlights__track {
+  [data-style="bold"] .highlights--animated:hover .highlights__track {
     animation-play-state: paused;
   }
 }
@@ -661,6 +667,10 @@ h3 {
   font: inherit;
   font-size: var(--text-sm);
   cursor: pointer;
+}
+
+[data-style="bold"] .highlights__toggle:not([hidden]) {
+  display: inline-block;
 }
 
 .highlight__value {
@@ -1274,8 +1284,11 @@ h3 {
   padding-block: var(--space-24) var(--space-16);
   background-color: var(--color-prussian-blue);
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-    url("PHOTOGRAPHY/WEB/Leaves.jpg");
+    linear-gradient(
+      color-mix(in srgb, var(--color-prussian-blue) 48%, transparent),
+      color-mix(in srgb, var(--color-prussian-blue) 58%, transparent)
+    ),
+    url("ASSETS/IMG_7654.jpg");
   background-position: center, center 58%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -1461,6 +1474,12 @@ h3 {
   --approach-dot-blue: #C89D51;
   --font-serif: var(--font-sans);
   --radius-md: 4px;
+}
+
+[data-style="bold"] .hero {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    url("PHOTOGRAPHY/WEB/Leaves.jpg");
 }
 
 [data-style="minimal"] {
@@ -1732,22 +1751,22 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce), print {
-  .highlights--animated .highlights__track {
+  [data-style="bold"] .highlights--animated .highlights__track {
     display: block;
     width: auto;
     animation: none;
     transform: none;
   }
 
-  .highlights--animated .highlights__grid {
+  [data-style="bold"] .highlights--animated .highlights__grid {
     width: min(100% - 48px, var(--container-width));
     margin-inline: auto;
     padding: 0;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   }
 
-  .highlights__copy,
-  .highlights__toggle {
+  [data-style="bold"] .highlights--animated .highlights__copy,
+  [data-style="bold"] .highlights__toggle:not([hidden]) {
     display: none;
   }
 }
