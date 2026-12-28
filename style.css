@@ -1432,6 +1432,40 @@ h3 {
   --radius-pill: 4px;
 }
 
+[data-style="minimal"] #approach,
+[data-style="minimal"] #work,
+[data-style="minimal"] #skills {
+  background-image: none;
+}
+
+[data-style="minimal"] .hero h1 {
+  transition: none;
+}
+
+[data-style="minimal"] .hero h1:hover {
+  -webkit-text-stroke: 0 transparent;
+  filter: none;
+}
+
+[data-style="minimal"] .experience-details > summary:hover,
+[data-style="minimal"] .experience-details > summary:focus-visible,
+[data-style="minimal"] .process__step:hover {
+  box-shadow: none;
+}
+
+[data-style="minimal"] .hero__photo:hover,
+[data-style="minimal"] .hero__photo:focus-within,
+[data-style="minimal"] .case:hover,
+[data-style="minimal"] .case:focus-within,
+[data-style="minimal"] .video-card:hover img,
+[data-style="minimal"] .video-card:focus-visible img {
+  box-shadow: var(--shadow-card);
+}
+
+[data-style="minimal"] .video-card:hover img {
+  transform: none;
+}
+
 [data-theme="dark"][data-style="creative"] {
   --color-prussian-blue: #56324F;
   --color-warm-mocha: #A25775;
