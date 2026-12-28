@@ -21,6 +21,10 @@ In Bold & energetic, the key results scroll from right to left and pause on
 hover. The other palettes and visitors who prefer reduced motion see a static
 layout instead.
 
+Creative & warm presents the photography gallery as a magazine. Visitors can
+flip through the photographs using the arrows, keyboard arrows, or swipe
+gestures; reduced-motion settings disable the page-turn animation.
+
 ## Adding links
 
 Edit `index.html` and wrap the text or image you want to link in an anchor:

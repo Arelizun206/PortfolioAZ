@@ -165,6 +165,70 @@ test("creative hero uses the photograph shown as slide 31", () => {
   assert.ok(hero[1].includes(`url("${slide[1]}")`));
 });
 
+test("creative magazine turns pages and recenters when palettes change", () => {
+  function slide(offset) {
+    const classes = new Set();
+    return {
+      offsetLeft: offset, offsetWidth: 200,
+      classList: {
+        add(name) { classes.add(name); },
+        remove(...names) { names.forEach((name) => classes.delete(name)); },
+        contains(name) { return classes.has(name); }
+      },
+      setAttribute(name, value) { this[name] = value; },
+      cloneNode() { return slide(offset); }
+    };
+  }
+  const slides = [slide(200), slide(400)];
+  const track = {
+    style: {}, classList: { add() {}, remove() {} },
+    prepend(node) { this.firstClone = node; },
+    append(node) { this.lastClone = node; },
+    querySelectorAll() { return [...slides, this.firstClone, this.lastClone]; },
+    addEventListener(name, handler) { this[name] = handler; }
+  };
+  const previous = { addEventListener(name, handler) { this[name] = handler; } };
+  const next = { addEventListener(name, handler) { this[name] = handler; } };
+  const picker = { addEventListener(name, handler) { this[name] = handler; } };
+  const status = {};
+  const carousel = {
+    querySelector(selector) {
+      return {
+        ".photography-carousel__track": track,
+        "[data-carousel-status]": status,
+        ".photography-carousel__viewport": { clientWidth: 600 },
+        "[data-carousel-previous]": previous,
+        "[data-carousel-next]": next
+      }[selector];
+    },
+    querySelectorAll() { return slides; },
+    addEventListener() {}
+  };
+  const document = {
+    documentElement: { dataset: { style: "creative" } },
+    querySelector(selector) { return selector === "[data-photography-carousel]" ? carousel : null; },
+    querySelectorAll(selector) { return selector === "[data-portfolio-style], [data-style-surprise]" ? [picker] : []; }
+  };
+  const window = { addEventListener() {}, matchMedia() { return { matches: false }; } };
+  vm.runInNewContext(script, { document, window });
+  next.click();
+  assert.equal(status.textContent, "2 / 2");
+  assert.ok(slides[1].classList.contains("photography-slide--flip-next"));
+  previous.click();
+  assert.equal(status.textContent, "1 / 2");
+  assert.ok(slides[0].classList.contains("photography-slide--flip-previous"));
+  previous.click();
+  assert.equal(status.textContent, "2 / 2");
+  assert.ok(track.firstClone.classList.contains("photography-slide--flip-previous"));
+  document.documentElement.dataset.style = "bold";
+  slides[1].offsetLeft = 600;
+  picker.click();
+  assert.equal(track.style.transform, "translateX(-400px)");
+  assert.equal(track.firstClone.classList.contains("photography-slide--flip-previous"), false);
+  next.click();
+  assert.equal(track.lastClone.classList.contains("photography-slide--flip-next"), false);
+});
+
 test("saved dark theme is restored before the toggle is initialized", () => {
   const page = loadPage("dark");
   assert.equal(page.document.documentElement.dataset.theme, "dark");
