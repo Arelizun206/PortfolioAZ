@@ -256,6 +256,16 @@ test("Bold video and work sections keep their wording and share a luxe cinema fi
   assert.match(css, /\[data-style="bold"\] \.video-carousel--ready\s*\{[^}]*background-image:\s*radial-gradient/);
 });
 
+test("skills prioritize social media across palettes with Bold-only cinema credits", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  const skills = html.match(/<section class="section" id="skills"[\s\S]*?<\/section>/)[0];
+  assert.match(skills, /50\+ campus events, helping grow audience interaction by 246%/);
+  assert.match(skills, /Social media &amp; content[\s\S]*?Social media strategy[\s\S]*?Research, data &amp; digital tools[\s\S]*?Data management[\s\S]*?Languages[\s\S]*?Memberships &amp; interests/);
+  assert.match(css, /\[data-style="bold"\] #skills\s*\{[^}]*background-image:[^}]*linear-gradient/);
+  assert.match(css, /\[data-style="bold"\] #skills \.skill-category\s*\{[^}]*border-block:/);
+  assert.doesNotMatch(css, /\[data-style="(?:creative|minimal)"\] #skills \.skill-category/);
+});
+
 test("Bold & energetic uses an accessible scrollable photo collage only", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\] #photography \.photography-carousel__viewport\s*\{[^}]*overflow-y:\s*auto/);
