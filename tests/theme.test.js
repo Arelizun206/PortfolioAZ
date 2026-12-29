@@ -573,6 +573,13 @@ test("Creative & warm highlights use expandable labeled folders", () => {
   assert.doesNotMatch(css, /\[data-style="creative"\] \.highlights\s*\{[^}]*radial-gradient/);
 });
 
+test("Creative & warm uses the burgundy and olive palette", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="creative"\]\s*\{[^}]*--color-prussian-blue:\s*#690B25;[^}]*--color-blue:\s*#454A2C/);
+  assert.match(css, /\[data-style="creative"\]:not\(\[data-theme="dark"\]\)\s*\{[^}]*--color-cream:\s*#F7F2ED/);
+  assert.match(css, /\[data-theme="dark"\]\[data-style="creative"\]\s*\{[^}]*--color-blue:\s*#D8DFB4/);
+});
+
 test("Campus Dining gallery includes ReusePass and expressive styles exclude Minimal", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   const campusDining = html.match(/<h3>Campus dining accounts<\/h3>([\s\S]*?)<\/article>/);

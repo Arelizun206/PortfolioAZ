@@ -32,7 +32,7 @@ Use the arrows on either side to switch videos; a counter shows the current posi
 Open the centered video on Instagram.
 The original video grid remains available in other palettes and without JavaScript.
 
-Creative & warm presents the photography gallery as a magazine, with a
+Creative & warm uses burgundy, olive, beige and light gray. It presents the photography gallery as a magazine, with a
 single-page Photography cover, two-photo spreads and a final photograph. Landscape
 photos fit fully within their pages. Visitors can flip through and wrap back
 to the cover using the buttons, keyboard arrows, or swipe gestures;
