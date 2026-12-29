@@ -166,8 +166,7 @@
             link.setAttribute("tabindex", "-1");
           }
         });
-        videoStatus.textContent = (videoIndex + 1) + " / " + videoSlides.length + " — " +
-          videoSlides[videoIndex].querySelector(".video-card__title").textContent;
+        videoStatus.textContent = (videoIndex + 1) + " / " + videoSlides.length;
       }
 
       videoPrevious.addEventListener("click", function () {

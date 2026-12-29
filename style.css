@@ -2095,7 +2095,7 @@ h3 {
 }
 
 [data-style="bold"] .video-carousel--ready .video-card img {
-  aspect-ratio: 1 / 2;
+  aspect-ratio: 9 / 19;
   border-radius: 26px;
 }
 
@@ -2104,12 +2104,7 @@ h3 {
 }
 
 [data-style="bold"] .video-carousel--ready .video-card__title {
-  min-height: 3.2em;
-  text-align: center;
-}
-
-[data-style="bold"] .video-carousel--ready li:not([data-video-position="current"]) .video-card__title {
-  visibility: hidden;
+  display: none;
 }
 
 [data-style="bold"] .video-carousel__controls:not([hidden]) {

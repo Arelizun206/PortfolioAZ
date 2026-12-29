@@ -157,7 +157,7 @@ test("bold video carousel wraps, selects previews, and restores the grid for oth
   previous.click();
   assert.equal(slides[3].dataset.videoPosition, "current");
   next.click();
-  assert.equal(status.textContent, "1 / 4 — Video 1");
+  assert.equal(status.textContent, "1 / 4");
   let prevented = false;
   slides[1].link.click({ preventDefault() { prevented = true; } });
   assert.equal(prevented, true);
@@ -175,7 +175,8 @@ test("bold video carousel wraps, selects previews, and restores the grid for oth
 
 test("bold video carousel uses a taller phone and side navigation", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \.video-card img\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*2/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \.video-card img\s*\{[^}]*aspect-ratio:\s*9\s*\/\s*19/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \.video-card__title\s*\{[^}]*display:\s*none/);
   assert.match(css, /\[data-style="bold"\] \.video-carousel__controls \[data-video-previous\]\s*\{[^}]*left:\s*0/);
   assert.match(css, /\[data-style="bold"\] \.video-carousel__controls \[data-video-next\]\s*\{[^}]*right:\s*0/);
 });
