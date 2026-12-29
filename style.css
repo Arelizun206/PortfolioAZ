@@ -2031,6 +2031,94 @@ h3 {
   box-shadow: 8px 9px 0 rgba(213, 181, 109, 0.85);
 }
 
+[data-style="bold"] .case-dialog {
+  --receipt-paper: #FFFCF3;
+  --receipt-ink: #173C38;
+  --receipt-line: #66847A;
+  width: min(570px, calc(100vw - 32px));
+  border: 1px solid var(--receipt-line);
+  border-radius: 2px;
+  background: var(--receipt-paper);
+  color: var(--receipt-ink);
+  font-family: "Courier New", Courier, monospace;
+}
+
+[data-style="bold"] .case-dialog__content {
+  padding: clamp(24px, 5vw, 48px);
+  padding-top: 68px;
+}
+
+[data-style="bold"] .case-dialog__close {
+  border-color: var(--receipt-line);
+  border-radius: 0;
+  background: var(--receipt-paper);
+  color: var(--receipt-ink);
+}
+
+[data-style="bold"] .case-dialog__context {
+  color: var(--receipt-ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-style="bold"] .case-dialog h3 {
+  color: var(--receipt-ink);
+  font-family: inherit;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-style="bold"] .case-dialog__description {
+  margin-block: var(--space-6);
+  padding-block: var(--space-4);
+  border-block: 1px dashed var(--receipt-line);
+  color: var(--receipt-ink);
+}
+
+[data-style="bold"] .case-dialog__gallery {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+[data-style="bold"] .case-dialog__gallery::before {
+  content: "PROJECT WORK / DETAILS";
+  color: var(--receipt-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+[data-style="bold"] .case-dialog__gallery figure {
+  padding-bottom: var(--space-4);
+  border: 0;
+  border-bottom: 1px dashed var(--receipt-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-style="bold"] .case-dialog__gallery figcaption {
+  padding-inline: 0;
+  color: var(--receipt-ink);
+  font-weight: 700;
+}
+
+[data-style="bold"] .case-dialog__gallery::after {
+  width: min(100%, 220px);
+  height: 36px;
+  margin: var(--space-4) auto 0;
+  content: "";
+  background: repeating-linear-gradient(90deg, var(--receipt-ink) 0 2px, transparent 2px 4px, var(--receipt-ink) 4px 5px, transparent 5px 8px);
+}
+
+[data-theme="dark"][data-style="bold"] .case-dialog {
+  --receipt-paper: #172D2A;
+  --receipt-ink: #ECF4E9;
+  --receipt-line: #A0BBB0;
+}
+
 [data-style="minimal"] {
   --color-prussian-blue: #34445B;
   --color-warm-mocha: #435B7A;

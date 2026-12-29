@@ -26,6 +26,7 @@ cropping or upscaling.
 Click or keyboard-activate a tile to see it centered at a larger size. Its logo
 mark points left. These changes are limited to Bold & energetic; visitors who
 prefer reduced motion see a static results layout.
+Project galleries open in a receipt-inspired layout in both light and dark mode.
 
 Creative & warm presents the photography gallery as a magazine, with a
 single-page Photography cover, two-photo spreads and a final photograph. Landscape
