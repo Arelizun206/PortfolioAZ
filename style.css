@@ -1630,10 +1630,6 @@ h3 {
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-[data-style="creative"] .highlight__tab {
-  display: block;
-}
-
 [data-style="creative"] .highlight:hover {
   z-index: 1;
   transform: translateY(-4px);
@@ -1641,7 +1637,7 @@ h3 {
 
 [data-style="creative"] .highlight__tab {
   display: block;
-  width: min(100%, 168px);
+  width: 100%;
   min-height: 44px;
   padding: 11px 16px;
   border: 1px solid #BFA6AD;

@@ -567,6 +567,7 @@ test("Creative & warm highlights use expandable labeled folders", () => {
   assert.equal((html.match(/<details class="highlight" open>/g) || []).length, 4);
   assert.match(html, /<summary class="highlight__tab">Reach<\/summary>/);
   assert.match(html, /<summary class="highlight__tab">Pipeline<\/summary>/);
+  assert.match(css, /\[data-style="creative"\] \.highlight__tab\s*\{[^}]*width:\s*100%/);
   assert.match(css, /\[data-style="creative"\] \.highlight\[open\] \.highlight__tab/);
   assert.match(css, /\[data-style="creative"\] \.highlight__tab:focus-visible/);
   assert.doesNotMatch(css, /\[data-style="creative"\] \.highlights\s*\{[^}]*radial-gradient/);
