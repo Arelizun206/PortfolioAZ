@@ -1628,6 +1628,83 @@ h3 {
   box-shadow: 8px 9px 0 rgba(145, 69, 100, 0.2);
 }
 
+[data-style="creative"] .case-dialog {
+  --menu-paper: #FFF9F2;
+  --menu-ink: #56324F;
+  --menu-accent: #914564;
+  --menu-line: #C99BAE;
+  width: min(820px, calc(100vw - 32px));
+  border: 6px double var(--menu-accent);
+  border-radius: 2px;
+  background: var(--menu-paper);
+  color: var(--menu-ink);
+}
+
+[data-style="creative"] .case-dialog__content {
+  padding: clamp(24px, 5vw, 56px);
+  padding-top: 64px;
+  text-align: center;
+}
+
+[data-style="creative"] .case-dialog__close {
+  border-color: var(--menu-line);
+  background: var(--menu-paper);
+  color: var(--menu-ink);
+}
+
+[data-style="creative"] .case-dialog__context {
+  color: var(--menu-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+[data-style="creative"] .case-dialog h3 {
+  color: var(--menu-ink);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+[data-style="creative"] .case-dialog__description {
+  margin-inline: auto;
+  color: var(--menu-ink);
+}
+
+[data-style="creative"] .case-dialog__gallery {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--menu-line);
+}
+
+[data-style="creative"] .case-dialog__gallery::before {
+  grid-column: 1 / -1;
+  content: "A selection of work";
+  color: var(--menu-accent);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-style: italic;
+}
+
+[data-style="creative"] .case-dialog__gallery figure {
+  padding: var(--space-3);
+  border: 1px solid var(--menu-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-style="creative"] .case-dialog__gallery figcaption {
+  padding-bottom: 0;
+  color: var(--menu-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+[data-theme="dark"][data-style="creative"] .case-dialog {
+  --menu-paper: #30232D;
+  --menu-ink: #F7E8EA;
+  --menu-accent: #F0BED1;
+  --menu-line: #A5798F;
+}
+
 [data-style="creative"] #photography {
   padding-block: clamp(8px, 1vh, 12px);
 }
