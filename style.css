@@ -1607,6 +1607,87 @@ h3 {
   border-radius: 0;
 }
 
+[data-style="creative"] .process__step {
+  position: relative;
+  min-height: 200px;
+  border: 0;
+  border-radius: 1px;
+  background: #FBE1DA;
+  box-shadow: 3px 6px 12px rgba(65, 36, 45, 0.2);
+}
+
+[data-style="creative"] .process__step:nth-child(2) {
+  background: #FFF0CE;
+}
+
+[data-style="creative"] .process__step:nth-child(3) {
+  background: #F3DBE8;
+}
+
+[data-style="creative"] .process__step:nth-child(4) {
+  background: #EFE7D3;
+}
+
+[data-style="creative"] .process__step::before {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  background: rgba(215, 187, 176, 0.7);
+  content: "";
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+[data-style="creative"] .process__step h3,
+[data-style="creative"] .process__step p {
+  color: #3D2934;
+}
+
+[data-style="creative"] .process__num {
+  background: #56324F;
+  color: #FFF;
+}
+
+[data-style="creative"] #video .video-card {
+  height: 100%;
+  padding: 10px 10px 24px;
+  background: #FFF9F2;
+  color: #3D2934;
+  box-shadow: 4px 8px 18px rgba(28, 12, 24, 0.3);
+}
+
+[data-style="creative"] #video .video-card img {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-style="creative"] #video .video-card:hover img,
+[data-style="creative"] #video .video-card:focus-visible img {
+  transform: none;
+  box-shadow: none;
+}
+
+[data-style="creative"] #video .video-card__title {
+  margin-top: var(--space-4);
+  color: #3D2934;
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-align: center;
+}
+
+@media screen and (min-width: 961px) {
+  [data-style="creative"] .process__step:nth-child(odd),
+  [data-style="creative"] #video .video-grid li:nth-child(odd) .video-card {
+    transform: rotate(-1deg);
+  }
+
+  [data-style="creative"] .process__step:nth-child(even),
+  [data-style="creative"] #video .video-grid li:nth-child(even) .video-card {
+    transform: rotate(1deg);
+  }
+}
+
 [data-style="creative"] .case,
 [data-style="bold"] .case {
   position: relative;
