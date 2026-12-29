@@ -8,14 +8,12 @@ storage when available; the site defaults to light.
 
 ## Portfolio color palettes
 
-On a first visit, an introductory popup lets visitors choose a palette, pick a
-random one, or keep the original design. The palettes coordinate the site's
-accents and backgrounds; Calm & minimal uses plain backgrounds and subdued
-hover effects. The choice and welcome state are saved in browser
-storage when available. Use Change colors in the header or hero to toggle the
-palette choices without reopening the welcome message. If storage is blocked,
-the welcome appears again on a new page load. The portfolio remains available
-in its original design without JavaScript.
+On a first visit, the original design appears immediately. Explore looks in
+the header or hero opens a palette chooser, including a surprise option.
+Visitors' selections are saved in browser storage when available and restored
+on later visits. Without JavaScript, the original design remains available.
+Each palette gives the portrait its own treatment: an editorial photo for
+Creative, a poster frame for Bold, and a quiet circle for Calm.
 
 Calm & minimal uses a right-pointing logo mark.
 
