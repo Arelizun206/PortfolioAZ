@@ -183,6 +183,14 @@ test("bold video carousel uses a taller phone and side navigation", () => {
   assert.match(css, /\[data-style="bold"\] \.video-carousel__controls \[data-video-next\]\s*\{[^}]*right:\s*0/);
 });
 
+test("Bold & energetic video carousel uses a cinema marquee and screen frame", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="bold"\] #video \.section__header\s*\{[^}]*border:\s*2px solid #D5B56D/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready\s*\{[^}]*background:\s*#252C36/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \[data-video-position="current"\] \.video-card__screen\s*\{[^}]*border:\s*8px solid #B39F84;[^}]*border-bottom-width:\s*16px/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \[data-video-position="current"\] \.video-card__title\s*\{[^}]*display:\s*block/);
+});
+
 test("Bold & energetic styles its process steps as film frames only", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\] \.process\s*\{[^}]*background:\s*#30261D/);
