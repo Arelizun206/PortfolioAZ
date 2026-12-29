@@ -461,6 +461,17 @@ test("calm palette removes patterned backgrounds and the name glow", () => {
   assert.match(css, /\[data-style="minimal"\] \.hero h1:hover\s*\{[^}]*-webkit-text-stroke:\s*0 transparent;[^}]*filter:\s*none;/);
 });
 
+test("Campus Dining gallery includes ReusePass and expressive styles exclude Minimal", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  const campusDining = html.match(/<h3>Campus dining accounts<\/h3>([\s\S]*?)<\/article>/);
+
+  assert.ok(campusDining);
+  assert.match(campusDining[1], /src="ASSETS\/ReusePass\.png" alt="ReusePass program graphic"/);
+  assert.match(css, /\[data-style="creative"\] \.case::before/);
+  assert.match(css, /\[data-style="bold"\] \.case::before/);
+  assert.doesNotMatch(css, /\[data-style="minimal"\] \.case::before/);
+});
+
 test("saved style is restored and unknown styles are ignored", () => {
   const savedPage = loadPage(null, false, "minimal");
   assert.equal(savedPage.document.documentElement.dataset.style, "minimal");
