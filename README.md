@@ -31,8 +31,8 @@ deep teal backdrop, and galleries open in a receipt-inspired layout in both
 light and dark mode.
 Short-form video appears in a cinema-inspired carousel with neighboring previews,
 a refined marquee heading, and a softly lit theater-screen frame. Serif headings, softened
-champagne details, and polished section finishes carry the same restrained
-luxury through the Bold page.
+champagne details, softer shadows, and restrained motion carry the same
+understated luxury through the Bold page.
 Use the arrows on either side to switch videos; a counter shows the current position.
 Open the centered video on Instagram.
 The original video grid remains available in other palettes and without JavaScript.
@@ -51,8 +51,9 @@ Existing section backgrounds remain in place. Project galleries open as
 menu-inspired pages, including in dark mode.
 The process steps resemble sticky notes and short-form videos appear as
 Polaroid-style cards in both light and dark mode.
-Key results appear as labeled file folders that lift on hover and expand inline
-when clicked. The stats stay collapsed to their tabs only in Creative & warm.
+Key results appear as labeled file folders that expand inline when clicked.
+Softer shadows and flatter cards keep the editorial details harmonious. The
+stats stay collapsed to their tabs only in Creative & warm.
 
 ## Adding links
 
