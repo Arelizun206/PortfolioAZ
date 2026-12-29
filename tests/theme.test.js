@@ -582,6 +582,13 @@ test("Creative & warm uses the rosy pink, forest green and deep red palette", ()
   assert.match(css, /\[data-theme="dark"\]\[data-style="creative"\]\s*\{[^}]*--color-blue:\s*#D8DFB4/);
 });
 
+test("Bold & energetic uses a moss green and champagne palette", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="bold"\]\s*\{[^}]*--color-prussian-blue:\s*#2C3A2D;[^}]*--color-warm-mocha:\s*#672322;[^}]*--color-blue:\s*#252C36/);
+  assert.match(css, /\.style-quiz__swatch--bold\s*\{[^}]*#2C3A2D[^}]*#B39F84/);
+  assert.match(css, /\[data-theme="dark"\]\[data-style="bold"\]\s*\{[^}]*--color-cream:\s*#0C0C00/);
+});
+
 test("Campus Dining gallery includes ReusePass and expressive styles exclude Minimal", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   const campusDining = html.match(/<h3>Campus dining accounts<\/h3>([\s\S]*?)<\/article>/);

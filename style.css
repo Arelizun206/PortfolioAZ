@@ -541,7 +541,7 @@ h3 {
 }
 
 .style-quiz__swatch--bold {
-  background: linear-gradient(135deg, #092D2B 50%, #D5B56D 50%);
+  background: linear-gradient(135deg, #2C3A2D 50%, #B39F84 50%);
 }
 
 .style-quiz__swatch--minimal {
@@ -2251,21 +2251,37 @@ h3 {
 }
 
 [data-style="bold"] {
-  --color-prussian-blue: #092D2B;
-  --color-warm-mocha: #85520D;
-  --color-blue: #285F59;
-  --color-blush: #D5B56D;
-  --color-light-brown: #D9E7DE;
-  --color-pastel-blue: #E8DDBF;
-  --approach-dot-brown: #6C977F;
-  --approach-dot-blue: #C89D51;
+  --color-prussian-blue: #2C3A2D;
+  --color-shadow-gray: #252C36;
+  --color-shadow-plum: #30261D;
+  --color-deep-mocha: #30261D;
+  --color-espresso: #0C0C00;
+  --color-warm-mocha: #672322;
+  --color-burgundy: #672322;
+  --color-blue: #252C36;
+  --color-blush: #E3D4BF;
+  --color-light-brown: #E9E1D6;
+  --color-pastel-blue: #DDE3D9;
+  --approach-dot-brown: #B39F84;
+  --approach-dot-blue: #758776;
   --font-serif: var(--font-sans);
   --radius-md: 4px;
 }
 
+[data-style="bold"]:not([data-theme="dark"]) {
+  --color-cream: #F7F4EE;
+  --color-ink: #0C0C00;
+  --color-ink-soft: #514A43;
+  --color-line: #D2C7B9;
+  --color-pink-tint: #F0DDDA;
+  --color-blue-tint: #E2E9DF;
+  --color-blue-ink: #2C3A2D;
+  --color-accent-soft: #E9E1D6;
+}
+
 [data-style="bold"] .hero {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    linear-gradient(rgba(44, 58, 45, 0.8), rgba(44, 58, 45, 0.8)),
     url("PHOTOGRAPHY/WEB/Leaves.jpg");
 }
 
@@ -2394,23 +2410,23 @@ h3 {
 
 [data-style="bold"] .case {
   border: 2px solid var(--color-prussian-blue);
-  box-shadow: 6px 6px 0 rgba(213, 181, 109, 0.75);
+  box-shadow: 6px 6px 0 rgba(179, 159, 132, 0.75);
 }
 
 [data-style="bold"] .case::before {
-  background: repeating-linear-gradient(90deg, var(--color-prussian-blue) 0 18px, #D5B56D 18px 36px);
+  background: repeating-linear-gradient(90deg, var(--color-prussian-blue) 0 18px, #B39F84 18px 36px);
 }
 
 [data-style="bold"] .case:hover,
 [data-style="bold"] .case:focus-within {
   transform: translateY(-4px);
-  box-shadow: 8px 9px 0 rgba(213, 181, 109, 0.85);
+  box-shadow: 8px 9px 0 rgba(179, 159, 132, 0.85);
 }
 
 [data-style="bold"] .case-dialog {
-  --receipt-paper: #FFFCF3;
-  --receipt-ink: #173C38;
-  --receipt-line: #66847A;
+  --receipt-paper: #F7F4EE;
+  --receipt-ink: #2C3A2D;
+  --receipt-line: #B39F84;
   width: min(570px, calc(100vw - 32px));
   border: 1px solid var(--receipt-line);
   border-radius: 2px;
@@ -2490,9 +2506,9 @@ h3 {
 }
 
 [data-theme="dark"][data-style="bold"] .case-dialog {
-  --receipt-paper: #172D2A;
-  --receipt-ink: #ECF4E9;
-  --receipt-line: #A0BBB0;
+  --receipt-paper: #2C3A2D;
+  --receipt-ink: #F7F4EE;
+  --receipt-line: #B39F84;
 }
 
 [data-style="minimal"] {
@@ -2592,13 +2608,38 @@ h3 {
 }
 
 [data-theme="dark"][data-style="bold"] {
-  --color-warm-mocha: #92702D;
-  --color-blue: #A9D5C8;
-  --color-blush: #D5B56D;
-  --color-light-brown: #263A35;
-  --color-pastel-blue: #3D3829;
-  --approach-dot-brown: #6CA38A;
-  --approach-dot-blue: #B99A58;
+  --color-cream: #0C0C00;
+  --color-ink: #F7F4EE;
+  --color-ink-soft: #D5CBBE;
+  --color-line: #71695D;
+  --color-warm-mocha: #672322;
+  --color-blue: #E3D4BF;
+  --color-blush: #E3D4BF;
+  --color-light-brown: #30261D;
+  --color-pastel-blue: #252C36;
+  --color-blue-tint: #2C3A2D;
+  --color-pink-tint: #4B2927;
+  --color-accent-soft: #30261D;
+  --approach-dot-brown: #B39F84;
+  --approach-dot-blue: #758776;
+}
+
+[data-theme="dark"][data-style="bold"] .site-header {
+  background: rgba(12, 12, 0, 0.96);
+}
+
+[data-theme="dark"][data-style="bold"] .process__step,
+[data-theme="dark"][data-style="bold"] .case,
+[data-theme="dark"][data-style="bold"] .education,
+[data-theme="dark"][data-style="bold"] .skill-list li,
+[data-theme="dark"][data-style="bold"] .contact-form,
+[data-theme="dark"][data-style="bold"] .field input,
+[data-theme="dark"][data-style="bold"] .field textarea {
+  background: #2C3A2D;
+}
+
+[data-theme="dark"][data-style="bold"] .skill-list li:hover {
+  background: #672322;
 }
 
 [data-theme="dark"][data-style="minimal"] {
