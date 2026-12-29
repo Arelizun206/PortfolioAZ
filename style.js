@@ -26,13 +26,10 @@
   }
 
   var styleChoices = Array.from(document.querySelectorAll("[data-portfolio-style]"));
-  var styleChoicesContainer = document.querySelector("[data-style-choices]");
   var surpriseButtons = document.querySelectorAll("[data-style-surprise]");
-  var styleDialog = document.querySelector(".style-quiz");
-  var styleCloseButton = document.querySelector("[data-style-close]");
   var stylePicker = document.querySelector("#style-picker");
   var styleOpenButtons = document.querySelectorAll("[data-style-open]");
-  if (styleChoices.length && styleChoicesContainer && surpriseButtons.length && styleDialog && styleCloseButton && stylePicker && styleOpenButtons.length) {
+  if (styleChoices.length && surpriseButtons.length && stylePicker && styleOpenButtons.length) {
     var styles = ["creative", "bold", "minimal"];
 
     function applyPortfolioStyle(style) {
@@ -54,29 +51,10 @@
 
     function choosePortfolioStyle(style) {
       applyPortfolioStyle(style);
-      closeStyleDialog();
       try {
         localStorage.setItem("portfolio-style", style === "original" ? "" : style);
       } catch (error) {
         console.warn("Could not save the portfolio style preference.", error);
-      }
-    }
-
-    function openStyleDialog() {
-      if (styleDialog.open) return;
-      if (typeof styleDialog.showModal === "function") {
-        styleDialog.showModal();
-      } else {
-        styleDialog.setAttribute("open", "");
-      }
-    }
-
-    function closeStyleDialog() {
-      if (!styleDialog.open) return;
-      if (typeof styleDialog.close === "function") {
-        styleDialog.close();
-      } else {
-        styleDialog.removeAttribute("open");
       }
     }
 
@@ -101,17 +79,6 @@
         if (!stylePicker.hidden) stylePicker.scrollIntoView({ block: "start" });
       });
     });
-    styleCloseButton.addEventListener("click", closeStyleDialog);
-    styleChoicesContainer.hidden = false;
-    try {
-      if (localStorage.getItem("portfolio-style-welcomed") !== "true" && localStorage.getItem("portfolio-style") === null) {
-        openStyleDialog();
-        localStorage.setItem("portfolio-style-welcomed", "true");
-      }
-    } catch (error) {
-      console.warn("Could not save the portfolio welcome preference.", error);
-      openStyleDialog();
-    }
   }
 
   var highlights = document.querySelector(".highlights");

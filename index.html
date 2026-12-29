@@ -36,8 +36,8 @@
       console.warn("Could not load saved portfolio preferences.", error);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=creative-editorial-v1">
-  <script src="style.js?v=creative-folder-tabs-v2" defer></script>
+  <link rel="stylesheet" href="style.css?v=palette-portraits-v1">
+  <script src="style.js?v=palette-explore-v1" defer></script>
 </head>
 <body>
 
@@ -58,44 +58,12 @@
     </nav>
     <div class="site-header__controls">
       <button class="theme-toggle" type="button" hidden>Dark mode</button>
-      <button class="style-open" type="button" data-style-open aria-controls="style-picker" aria-expanded="false" hidden>Change colors</button>
+      <button class="style-open" type="button" data-style-open aria-controls="style-picker" aria-expanded="false" hidden>Explore looks</button>
     </div>
   </div>
 </header>
 
 <main id="main">
-
-  <dialog class="style-quiz" id="style-quiz" aria-labelledby="style-quiz-title">
-    <div class="container style-quiz__inner">
-      <div class="style-quiz__intro">
-        <p class="eyebrow">Welcome</p>
-        <h2 id="style-quiz-title">Hi! Welcome to my portfolio. Choose a color palette to explore.</h2>
-        <p>Your choice updates the accents and backgrounds. You can change it anytime.</p>
-      </div>
-      <div class="style-quiz__choices" role="group" aria-label="Choose a portfolio style" data-style-choices hidden>
-        <button class="style-quiz__choice" type="button" data-portfolio-style="creative" aria-pressed="false">
-          <span class="style-quiz__swatch style-quiz__swatch--creative" aria-hidden="true"></span>
-          <span><strong>Creative &amp; warm</strong><small>Rosy pink with forest green and deep red</small></span>
-        </button>
-        <button class="style-quiz__choice" type="button" data-portfolio-style="bold" aria-pressed="false">
-          <span class="style-quiz__swatch style-quiz__swatch--bold" aria-hidden="true"></span>
-          <span><strong>Bold &amp; energetic</strong><small>Deep teal and gold with champagne and rich accents</small></span>
-        </button>
-        <button class="style-quiz__choice" type="button" data-portfolio-style="minimal" aria-pressed="false">
-          <span class="style-quiz__swatch style-quiz__swatch--minimal" aria-hidden="true"></span>
-          <span><strong>Calm &amp; minimal</strong><small>Cool accents and simple backgrounds</small></span>
-        </button>
-        <button class="style-quiz__choice" type="button" data-style-surprise>
-          <span><strong>Surprise me</strong><small>Choose a look for me</small></span>
-        </button>
-        <button class="style-quiz__choice" type="button" data-portfolio-style="original" aria-pressed="false">
-          <span><strong>Keep the original</strong><small>View the original portfolio design</small></span>
-        </button>
-      </div>
-      <button class="style-quiz__close" type="button" data-style-close>Continue with current colors</button>
-      <noscript><p>JavaScript is needed to change the portfolio style. You can still explore the original design below.</p></noscript>
-    </div>
-  </dialog>
 
   <section class="style-picker" id="style-picker" aria-label="Color palettes" hidden>
     <div class="container">
@@ -133,7 +101,7 @@
         <div class="actions">
           <a class="btn btn--primary" href="#work">View selected work</a>
           <a class="btn btn--outline" href="ZunigaAreli..Resume.pdf" download>Download resume (PDF)</a>
-          <button class="btn btn--outline" type="button" data-style-open aria-controls="style-picker" aria-expanded="false" hidden>Change colors</button>
+          <button class="btn btn--outline" type="button" data-style-open aria-controls="style-picker" aria-expanded="false" hidden>Explore other looks</button>
         </div>
       </div>
       <figure class="hero__photo">

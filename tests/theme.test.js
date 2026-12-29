@@ -9,7 +9,7 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const bootstrap = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const script = fs.readFileSync(path.join(root, "style.js"), "utf8");
 
-function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random = Math.random, welcomed = null) {
+function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random = Math.random) {
   const attributes = {};
   const warnings = [];
   let click;
@@ -22,15 +22,7 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
     },
     click() { this.clickHandler(); }
   }));
-  const styleChoicesContainer = { hidden: true };
   const highlightFolders = Array.from({ length: 4 }, () => ({ open: true }));
-  const styleDialog = {
-    open: false,
-    showModal() { this.open = true; },
-    close() { this.open = false; },
-    setAttribute(name) { if (name === "open") this.open = true; },
-    removeAttribute(name) { if (name === "open") this.open = false; },
-  };
   const stylePicker = { hidden: true, scrollIntoView() {} };
   const openStyleButtons = [0, 1].map(() => ({
     attributes: {},
@@ -40,7 +32,6 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
     },
     click() { this.clickHandler({ preventDefault() {} }); }
   }));
-  const closeStyleButton = { addEventListener(name, callback) { if (name === "click") this.clickHandler = callback; }, click() { this.clickHandler(); } };
   const surpriseButton = {
     addEventListener(name, callback) {
       if (name === "click") this.clickHandler = callback;
@@ -59,23 +50,18 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
       if (storageBlocked) throw new Error("Storage blocked");
       if (key === "portfolio-theme") return savedTheme;
       if (key === "portfolio-style") return savedStyle;
-      if (key === "portfolio-style-welcomed") return welcomed;
       return null;
     },
     setItem(key, value) {
       if (storageBlocked) throw new Error("Storage blocked");
       if (key === "portfolio-theme") savedTheme = value;
       if (key === "portfolio-style") savedStyle = value;
-      if (key === "portfolio-style-welcomed") welcomed = value;
     }
   };
   const document = {
     documentElement: { dataset: {} },
     querySelector(selector) {
       if (selector === ".theme-toggle") return button;
-      if (selector === "[data-style-choices]") return styleChoicesContainer;
-      if (selector === ".style-quiz") return styleDialog;
-      if (selector === "[data-style-close]") return closeStyleButton;
       if (selector === "#style-picker") return stylePicker;
       return null;
     },
@@ -95,8 +81,8 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
   vm.runInContext(bootstrap, context);
   vm.runInContext(script, context);
   return {
-    document, button, attributes, warnings, styleButtons, styleChoicesContainer, highlightFolders, surpriseButton, styleDialog, stylePicker, openStyleButtons, closeStyleButton,
-    click: () => click(), saved: () => savedTheme, savedStyle: () => savedStyle, welcomed: () => welcomed
+    document, button, attributes, warnings, styleButtons, highlightFolders, surpriseButton, stylePicker, openStyleButtons,
+    click: () => click(), saved: () => savedTheme, savedStyle: () => savedStyle
   };
 }
 
@@ -527,17 +513,14 @@ test("theme still switches when browser storage is unavailable", () => {
   page.click();
   assert.equal(page.document.documentElement.dataset.theme, "dark");
   assert.equal(page.button.textContent, "Default");
-  assert.equal(page.warnings.length, 3);
+  assert.equal(page.warnings.length, 2);
 });
 
-test("style quiz applies a design, saves it, and restores the original", () => {
+test("style picker applies a design, saves it, and restores the original", () => {
   const page = loadPage(null);
   const [creative, , , original] = page.styleButtons;
 
-  assert.equal(page.styleChoicesContainer.hidden, false);
-  assert.equal(page.styleDialog.open, true);
   creative.click();
-  assert.equal(page.styleDialog.open, false);
   assert.equal(page.document.documentElement.dataset.style, "creative");
   assert.equal(creative.attributes["aria-pressed"], "true");
   assert.equal(original.attributes["aria-pressed"], "false");
@@ -581,20 +564,19 @@ test("style selection still works when storage is unavailable", () => {
   assert.equal(page.document.documentElement.dataset.style, "bold");
 });
 
-test("greeting and style choices come before the portfolio", () => {
-  assert.ok(html.indexOf('id="style-quiz"') < html.indexOf('class="hero"'));
-  assert.match(html, /<dialog class="style-quiz" id="style-quiz"/);
-  assert.match(html, /Choose a color palette to explore/);
+test("original design invites visitors to explore without a popup", () => {
+  const page = loadPage(null);
+  assert.equal(page.document.documentElement.dataset.style, undefined);
+  assert.equal(page.stylePicker.hidden, true);
+  assert.doesNotMatch(html, /<dialog class="style-quiz"/);
+  assert.match(html, />Explore other looks<\/button>/);
   assert.match(html, /data-style-open aria-controls="style-picker" aria-expanded="false"/);
   assert.match(html, /data-style-surprise/);
 });
 
-test("style controls toggle an inline chooser without reopening the welcome", () => {
+test("style controls toggle the inline chooser", () => {
   const page = loadPage(null);
-  page.closeStyleButton.click();
-  assert.equal(page.styleDialog.open, false);
   page.openStyleButtons[0].click();
-  assert.equal(page.styleDialog.open, false);
   assert.equal(page.stylePicker.hidden, false);
   assert.equal(page.openStyleButtons[1].attributes["aria-expanded"], "true");
   page.openStyleButtons[1].click();
@@ -603,18 +585,19 @@ test("style controls toggle an inline chooser without reopening the welcome", ()
   assert.equal(page.document.documentElement.dataset.style, undefined);
 });
 
-test("welcome is remembered even when dismissed without a palette choice", () => {
-  const firstVisit = loadPage(null);
-  assert.equal(firstVisit.styleDialog.open, true);
-  assert.equal(firstVisit.welcomed(), "true");
-  firstVisit.closeStyleButton.click();
-  const returningVisit = loadPage(null, false, firstVisit.savedStyle(), Math.random, firstVisit.welcomed());
-  assert.equal(returningVisit.styleDialog.open, false);
+test("returning visitors keep their selected palette with the chooser closed", () => {
+  const page = loadPage(null, false, "creative");
+  assert.equal(page.document.documentElement.dataset.style, "creative");
+  assert.equal(page.stylePicker.hidden, true);
 });
 
-test("existing palette preferences do not trigger the welcome", () => {
-  assert.equal(loadPage(null, false, "creative").styleDialog.open, false);
-  assert.equal(loadPage(null, false, "").styleDialog.open, false);
+test("portrait styling is specific to each palette", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\.hero__photo\s*\{[^}]*border-radius:\s*50%/);
+  assert.match(css, /\[data-style="creative"\] \.hero__caption\s*\{[^}]*font-family:[^}]*cursive/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo\s*\{[^}]*border:\s*1px solid #D5B56D/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo a\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*5/);
+  assert.match(css, /\[data-style="minimal"\] \.hero__photo\s*\{[^}]*box-shadow:\s*none/);
 });
 
 test("each palette defines coordinated dot and stripe colors", () => {
