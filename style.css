@@ -541,7 +541,7 @@ h3 {
 }
 
 .style-quiz__swatch--bold {
-  background: linear-gradient(135deg, #103D3A 50%, #D5B56D 50%);
+  background: linear-gradient(135deg, #092D2B 50%, #D5B56D 50%);
 }
 
 .style-quiz__swatch--minimal {
@@ -2006,7 +2006,7 @@ h3 {
 }
 
 [data-style="bold"] {
-  --color-prussian-blue: #103D3A;
+  --color-prussian-blue: #092D2B;
   --color-warm-mocha: #85520D;
   --color-blue: #285F59;
   --color-blush: #D5B56D;
@@ -2119,7 +2119,7 @@ h3 {
   height: 44px;
   border: 1px solid currentColor;
   border-radius: 50%;
-  background: #103D3A;
+  background: var(--color-prussian-blue);
   color: var(--color-paper);
   font: inherit;
   font-size: 1.25rem;
@@ -2148,12 +2148,12 @@ h3 {
 }
 
 [data-style="bold"] .case {
-  border: 2px solid #103D3A;
+  border: 2px solid var(--color-prussian-blue);
   box-shadow: 6px 6px 0 rgba(213, 181, 109, 0.75);
 }
 
 [data-style="bold"] .case::before {
-  background: repeating-linear-gradient(90deg, #103D3A 0 18px, #D5B56D 18px 36px);
+  background: repeating-linear-gradient(90deg, var(--color-prussian-blue) 0 18px, #D5B56D 18px 36px);
 }
 
 [data-style="bold"] .case:hover,
@@ -2325,7 +2325,6 @@ h3 {
 }
 
 [data-theme="dark"][data-style="bold"] {
-  --color-prussian-blue: #103D3A;
   --color-warm-mocha: #92702D;
   --color-blue: #A9D5C8;
   --color-blush: #D5B56D;
