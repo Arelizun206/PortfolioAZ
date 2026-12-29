@@ -1968,6 +1968,12 @@ h3 {
   --radius-pill: 4px;
 }
 
+[data-style="minimal"] .brand {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  padding: 0 6px 0 0;
+  font-size: 0.72rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-style="creative"] .case:hover,
   [data-style="creative"] .case:focus-within,

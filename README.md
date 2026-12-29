@@ -17,6 +17,8 @@ palette choices without reopening the welcome message. If storage is blocked,
 the welcome appears again on a new page load. The portfolio remains available
 in its original design without JavaScript.
 
+Calm & minimal uses a right-pointing logo mark.
+
 In Bold & energetic, the key results scroll from right to left and pause on
 hover. Photography appears in a vertically scrollable collage of square and
 rectangular image tiles, with each full photo centered and fitted without

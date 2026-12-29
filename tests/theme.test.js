@@ -461,6 +461,11 @@ test("calm palette removes patterned backgrounds and the name glow", () => {
   assert.match(css, /\[data-style="minimal"\] \.hero h1:hover\s*\{[^}]*-webkit-text-stroke:\s*0 transparent;[^}]*filter:\s*none;/);
 });
 
+test("calm palette logo points right", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="minimal"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(0 0, 100% 50%, 0 100%\)/);
+});
+
 test("Campus Dining gallery includes ReusePass and expressive styles exclude Minimal", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   const campusDining = html.match(/<h3>Campus dining accounts<\/h3>([\s\S]*?)<\/article>/);
