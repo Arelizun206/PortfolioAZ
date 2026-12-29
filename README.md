@@ -21,8 +21,8 @@ Calm & minimal uses a right-pointing logo mark.
 
 Bold & energetic pairs its original deep teal and gold with champagne, moss,
 midnight blue, onyx, umber, and burgundy accents. Its process steps connect
-inside a continuous film strip. The key results scroll from right to left and pause on
-hover. Photography appears in a vertically scrollable collage of square and
+inside a continuous film strip, while key results scroll through a marquee and
+pause on hover. Photography appears in a vertically scrollable collage of square and
 rectangular image tiles, with each full photo centered and fitted without
 cropping or upscaling.
 Click or keyboard-activate a tile to see it centered at a larger size. Its logo
