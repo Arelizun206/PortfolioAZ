@@ -43,6 +43,10 @@
         document.documentElement.dataset.style = style;
       }
 
+      document.querySelectorAll(".highlights .highlight").forEach(function (folder) {
+        folder.open = style !== "creative";
+      });
+
       styleChoices.forEach(function (choice) {
         choice.setAttribute("aria-pressed", String(choice.dataset.portfolioStyle === style));
       });

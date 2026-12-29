@@ -36,7 +36,7 @@
       console.warn("Could not load saved portfolio preferences.", error);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=creative-file-folders-v1">
+  <link rel="stylesheet" href="style.css?v=creative-expandable-folders-v1">
   <script src="style.js?v=bold-video-carousel-v2" defer></script>
 </head>
 <body>
@@ -148,22 +148,34 @@
     <div class="highlights__viewport">
       <div class="highlights__track">
         <div class="container highlights__grid">
-          <div class="highlight">
-            <p class="highlight__value">300K+</p>
-            <p class="highlight__label">Views reached across campus content I created and posted</p>
-          </div>
-          <div class="highlight">
-            <p class="highlight__value">246%</p>
-            <p class="highlight__label">Audience growth on campus social media I managed</p>
-          </div>
-          <div class="highlight">
-            <p class="highlight__value">65%</p>
-            <p class="highlight__label">Increase in event attendance after research and promotion</p>
-          </div>
-          <div class="highlight">
-            <p class="highlight__value">$450K+</p>
-            <p class="highlight__label">Sales pipeline generated through prospecting and outreach</p>
-          </div>
+          <details class="highlight" open>
+            <summary class="highlight__tab">Reach</summary>
+            <div class="highlight__content">
+              <p class="highlight__value">300K+</p>
+              <p class="highlight__label">Views reached across campus content I created and posted</p>
+            </div>
+          </details>
+          <details class="highlight" open>
+            <summary class="highlight__tab">Growth</summary>
+            <div class="highlight__content">
+              <p class="highlight__value">246%</p>
+              <p class="highlight__label">Audience growth on campus social media I managed</p>
+            </div>
+          </details>
+          <details class="highlight" open>
+            <summary class="highlight__tab">Events</summary>
+            <div class="highlight__content">
+              <p class="highlight__value">65%</p>
+              <p class="highlight__label">Increase in event attendance after research and promotion</p>
+            </div>
+          </details>
+          <details class="highlight" open>
+            <summary class="highlight__tab">Pipeline</summary>
+            <div class="highlight__content">
+              <p class="highlight__value">$450K+</p>
+              <p class="highlight__label">Sales pipeline generated through prospecting and outreach</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>

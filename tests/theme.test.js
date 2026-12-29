@@ -23,6 +23,7 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
     click() { this.clickHandler(); }
   }));
   const styleChoicesContainer = { hidden: true };
+  const highlightFolders = Array.from({ length: 4 }, () => ({ open: true }));
   const styleDialog = {
     open: false,
     showModal() { this.open = true; },
@@ -81,6 +82,7 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
     querySelectorAll(selector) {
       if (selector === "[data-style-open]") return openStyleButtons;
       if (selector === "[data-style-surprise]") return [surpriseButton];
+      if (selector === ".highlights .highlight") return highlightFolders;
       return selector === "[data-portfolio-style]" ? styleButtons : [];
     },
   };
@@ -93,7 +95,7 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
   vm.runInContext(bootstrap, context);
   vm.runInContext(script, context);
   return {
-    document, button, attributes, warnings, styleButtons, styleChoicesContainer, surpriseButton, styleDialog, stylePicker, openStyleButtons, closeStyleButton,
+    document, button, attributes, warnings, styleButtons, styleChoicesContainer, highlightFolders, surpriseButton, styleDialog, stylePicker, openStyleButtons, closeStyleButton,
     click: () => click(), saved: () => savedTheme, savedStyle: () => savedStyle, welcomed: () => welcomed
   };
 }
@@ -469,6 +471,17 @@ test("style quiz applies a design, saves it, and restores the original", () => {
   assert.equal(page.savedStyle(), "");
 });
 
+test("Creative & warm folders collapse to tabs and expand inline in other styles", () => {
+  const page = loadPage(null);
+  assert.ok(page.highlightFolders.every((folder) => folder.open));
+  page.styleButtons[0].click();
+  assert.ok(page.highlightFolders.every((folder) => !folder.open));
+  page.styleButtons[1].click();
+  assert.ok(page.highlightFolders.every((folder) => folder.open));
+  page.styleButtons[0].click();
+  assert.ok(page.highlightFolders.every((folder) => !folder.open));
+});
+
 test("surprise chooses and saves each possible style", () => {
   for (const [random, style] of [
     [0, "creative"],
@@ -548,11 +561,13 @@ test("calm palette logo points right", () => {
   assert.match(css, /\[data-style="minimal"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(0 0, 100% 50%, 0 100%\)/);
 });
 
-test("Creative & warm highlights use labeled folders instead of a cork board", () => {
+test("Creative & warm highlights use expandable labeled folders", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="creative"\] \.highlight::before\s*\{[^}]*content:\s*"REACH"/);
-  assert.match(css, /\[data-style="creative"\] \.highlight:nth-child\(4\)::before\s*\{[^}]*content:\s*"PIPELINE"/);
-  assert.match(css, /\[data-style="creative"\] \.highlight\s*\{[^}]*border-radius:\s*0 10px 8px 8px/);
+  assert.equal((html.match(/<details class="highlight" open>/g) || []).length, 4);
+  assert.match(html, /<summary class="highlight__tab">Reach<\/summary>/);
+  assert.match(html, /<summary class="highlight__tab">Pipeline<\/summary>/);
+  assert.match(css, /\[data-style="creative"\] \.highlight\[open\] \.highlight__tab/);
+  assert.match(css, /\[data-style="creative"\] \.highlight__tab:focus-visible/);
   assert.doesNotMatch(css, /\[data-style="creative"\] \.highlights\s*\{[^}]*radial-gradient/);
 });
 
