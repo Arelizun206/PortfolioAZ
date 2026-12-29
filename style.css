@@ -1607,6 +1607,70 @@ h3 {
   border-radius: 0;
 }
 
+[data-style="creative"] .highlights {
+  padding-block: clamp(32px, 5vw, 56px);
+  border-block: 8px solid #704936;
+  background-color: #BD8962;
+  background-image:
+    radial-gradient(ellipse at 15% 30%, rgba(108, 64, 40, 0.25) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 70% 65%, rgba(255, 230, 190, 0.3) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 40% 75%, rgba(114, 67, 43, 0.17) 0 2px, transparent 3px);
+  background-size: 19px 17px, 23px 21px, 37px 31px;
+  box-shadow: inset 0 3px 8px rgba(58, 31, 20, 0.3);
+}
+
+[data-style="creative"] .highlight {
+  position: relative;
+  min-width: 0;
+  min-height: 165px;
+  padding: 30px 20px 20px;
+  background: #FFF4DC;
+  box-shadow: 3px 6px 12px rgba(58, 31, 20, 0.3);
+}
+
+[data-style="creative"] .highlight:nth-child(2) {
+  background: #FBE1DA;
+}
+
+[data-style="creative"] .highlight:nth-child(3) {
+  background: #F3DBE8;
+}
+
+[data-style="creative"] .highlight:nth-child(4) {
+  background: #F4E9D1;
+}
+
+[data-style="creative"] .highlight::before {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #F8C3C8, #9B415B 65%, #713047);
+  box-shadow: 1px 3px 3px rgba(58, 31, 20, 0.5);
+  content: "";
+  transform: translateX(-50%);
+}
+
+[data-style="creative"] .highlight__value {
+  color: #56324F;
+}
+
+[data-style="creative"] .highlight__label {
+  color: #3D2934;
+}
+
+@media screen and (min-width: 961px) {
+  [data-style="creative"] .highlight:nth-child(odd) {
+    transform: rotate(-1deg);
+  }
+
+  [data-style="creative"] .highlight:nth-child(even) {
+    transform: rotate(1deg);
+  }
+}
+
 [data-style="creative"] .process__step {
   position: relative;
   min-height: 200px;
