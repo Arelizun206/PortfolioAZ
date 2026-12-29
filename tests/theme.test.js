@@ -115,6 +115,64 @@ test("theme toggle switches between light and dark and saves the choice", () => 
   assert.equal(page.saved(), "light");
 });
 
+test("bold video carousel wraps, selects previews, and restores the grid for other styles", () => {
+  function element() {
+    return {
+      dataset: {}, attributes: {}, handlers: {},
+      setAttribute(name, value) { this.attributes[name] = value; },
+      removeAttribute(name) { delete this.attributes[name]; },
+      addEventListener(name, callback) { this.handlers[name] = callback; },
+      click(event = {}) { this.handlers.click(event); }
+    };
+  }
+  const slides = Array.from({ length: 4 }, (_, index) => {
+    const slide = element();
+    const link = element();
+    const title = { textContent: `Video ${index + 1}` };
+    slide.querySelector = (selector) => selector === ".video-card" ? link : title;
+    slide.link = link;
+    return slide;
+  });
+  const controls = element();
+  const previous = element();
+  const next = element();
+  const status = element();
+  const picker = element();
+  const carousel = element();
+  carousel.classList = { add() {} };
+  carousel.querySelectorAll = () => slides;
+  carousel.querySelector = (selector) => ({
+    "[data-video-controls]": controls, "[data-video-previous]": previous,
+    "[data-video-next]": next, "[data-video-status]": status
+  })[selector];
+  const document = {
+    documentElement: { dataset: { style: "bold" } },
+    querySelector: (selector) => selector === "[data-video-carousel]" ? carousel : null,
+    querySelectorAll: (selector) => selector === "[data-portfolio-style], [data-style-surprise]" ? [picker] : []
+  };
+  vm.runInNewContext(script, { document });
+  assert.equal(controls.hidden, false);
+  assert.equal(slides[0].dataset.videoPosition, "current");
+  assert.equal(slides[3].dataset.videoPosition, "previous");
+  previous.click();
+  assert.equal(slides[3].dataset.videoPosition, "current");
+  next.click();
+  assert.equal(status.textContent, "1 / 4 — Video 1");
+  let prevented = false;
+  slides[1].link.click({ preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(slides[1].dataset.videoPosition, "current");
+  assert.equal(slides[1].attributes["aria-hidden"], undefined);
+  document.documentElement.dataset.style = "minimal";
+  picker.click();
+  assert.equal(controls.hidden, true);
+  for (const slide of slides) {
+    assert.equal(slide.dataset.videoPosition, undefined);
+    assert.equal(slide.attributes["aria-hidden"], undefined);
+    assert.equal(slide.link.attributes.tabindex, undefined);
+  }
+});
+
 test("creative magazine has an image cover, photo spreads, full-page ending and triangle logo", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(script, /title\.textContent = "Photography"/);

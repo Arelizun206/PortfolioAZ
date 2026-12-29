@@ -123,6 +123,78 @@
     }
   }
 
+  var videoCarousel = document.querySelector("[data-video-carousel]");
+  if (videoCarousel) {
+    var videoSlides = Array.from(videoCarousel.querySelectorAll(".video-grid > li"));
+    var videoControls = videoCarousel.querySelector("[data-video-controls]");
+    var videoPrevious = videoCarousel.querySelector("[data-video-previous]");
+    var videoNext = videoCarousel.querySelector("[data-video-next]");
+    var videoStatus = videoCarousel.querySelector("[data-video-status]");
+    if (videoSlides.length > 2 && videoControls && videoPrevious && videoNext && videoStatus) {
+      var videoIndex = 0;
+
+      function updateVideoCarousel() {
+        var isBold = document.documentElement.dataset.style === "bold";
+        videoControls.hidden = !isBold;
+        if (isBold) {
+          videoCarousel.setAttribute("role", "region");
+          videoCarousel.setAttribute("aria-roledescription", "carousel");
+          videoCarousel.setAttribute("aria-label", "Short-form videos");
+        } else {
+          videoCarousel.removeAttribute("role");
+          videoCarousel.removeAttribute("aria-roledescription");
+          videoCarousel.removeAttribute("aria-label");
+        }
+
+        videoSlides.forEach(function (slide, index) {
+          var link = slide.querySelector(".video-card");
+          if (!isBold) {
+            delete slide.dataset.videoPosition;
+            slide.removeAttribute("aria-hidden");
+            link.removeAttribute("tabindex");
+            return;
+          }
+          var position = index === videoIndex ? "current" :
+            index === (videoIndex + videoSlides.length - 1) % videoSlides.length ? "previous" :
+            index === (videoIndex + 1) % videoSlides.length ? "next" : "hidden";
+          slide.dataset.videoPosition = position;
+          if (position === "current") {
+            slide.removeAttribute("aria-hidden");
+            link.removeAttribute("tabindex");
+          } else {
+            slide.setAttribute("aria-hidden", "true");
+            link.setAttribute("tabindex", "-1");
+          }
+        });
+        videoStatus.textContent = (videoIndex + 1) + " / " + videoSlides.length + " — " +
+          videoSlides[videoIndex].querySelector(".video-card__title").textContent;
+      }
+
+      videoPrevious.addEventListener("click", function () {
+        videoIndex = (videoIndex + videoSlides.length - 1) % videoSlides.length;
+        updateVideoCarousel();
+      });
+      videoNext.addEventListener("click", function () {
+        videoIndex = (videoIndex + 1) % videoSlides.length;
+        updateVideoCarousel();
+      });
+      videoSlides.forEach(function (slide, index) {
+        slide.querySelector(".video-card").addEventListener("click", function (event) {
+          if (document.documentElement.dataset.style === "bold" && index !== videoIndex) {
+            event.preventDefault();
+            videoIndex = index;
+            updateVideoCarousel();
+          }
+        });
+      });
+      document.querySelectorAll("[data-portfolio-style], [data-style-surprise]").forEach(function (button) {
+        button.addEventListener("click", updateVideoCarousel);
+      });
+      videoCarousel.classList.add("video-carousel--ready");
+      updateVideoCarousel();
+    }
+  }
+
   // 1. Keep the copyright year current.
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

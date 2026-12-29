@@ -36,8 +36,8 @@
       console.warn("Could not load saved portfolio preferences.", error);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=bold-project-receipt-v1">
-  <script src="style.js?v=bold-collage-scroll-v3" defer></script>
+  <link rel="stylesheet" href="style.css?v=bold-video-carousel-v1">
+  <script src="style.js?v=bold-video-carousel-v1" defer></script>
 </head>
 <body>
 
@@ -208,32 +208,39 @@
         <p class="eyebrow">Video</p>
         <h2 id="video-title">Short-form video</h2>
       </header>
-      <ul class="video-grid">
+      <div class="video-carousel" data-video-carousel>
+      <ul class="video-grid" id="video-carousel-list">
         <li>
           <a class="video-card" href="https://www.instagram.com/reel/DU9OVazgXhu/?gwpx=MTZpYnUxcTZicjBjdw==" target="_blank" rel="noopener noreferrer" aria-label="Oat milk campaign video">
-            <img src="ASSETS/IMG_0725.png" alt="Oat milk campaign video thumbnail" width="360" height="640" loading="lazy">
+            <span class="video-card__screen"><img src="ASSETS/IMG_0725.png" alt="Oat milk campaign video thumbnail" width="360" height="640" loading="lazy"></span>
             <span class="video-card__title">Oat milk campaign</span>
           </a>
         </li>
         <li>
           <a class="video-card" href="https://www.instagram.com/reel/DXE6MEGgt70/?bqrl=aGNuZTM1amFvbmR5" target="_blank" rel="noopener noreferrer" aria-label="Upcoming events video">
-            <img src="ASSETS/IMG_0726.png" alt="Upcoming events video thumbnail" width="360" height="640" loading="lazy">
+            <span class="video-card__screen"><img src="ASSETS/IMG_0726.png" alt="Upcoming events video thumbnail" width="360" height="640" loading="lazy"></span>
             <span class="video-card__title">Upcoming events</span>
           </a>
         </li>
         <li>
           <a class="video-card" href="https://www.instagram.com/reel/DU1o8j8gfUE/?lqvp=eWlwYmhyNTNiYTYx" target="_blank" rel="noopener noreferrer" aria-label="Event promotion video">
-            <img src="ASSETS/IMG_0724.png" alt="Event promotion video thumbnail" width="360" height="640" loading="lazy">
+            <span class="video-card__screen"><img src="ASSETS/IMG_0724.png" alt="Event promotion video thumbnail" width="360" height="640" loading="lazy"></span>
             <span class="video-card__title">Event promotion</span>
           </a>
         </li>
         <li>
           <a class="video-card" href="https://www.instagram.com/reel/DUTsfFBAcT1/?hvrq=MW5qM2d6eWsyNWV2Ng==" target="_blank" rel="noopener noreferrer" aria-label="New implementation video">
-            <img src="ASSETS/IMG_0723.png" alt="New implementation video thumbnail" width="360" height="640" loading="lazy">
+            <span class="video-card__screen"><img src="ASSETS/IMG_0723.png" alt="New implementation video thumbnail" width="360" height="640" loading="lazy"></span>
             <span class="video-card__title">New implementation</span>
           </a>
         </li>
       </ul>
+      <div class="video-carousel__controls" data-video-controls hidden>
+        <button type="button" data-video-previous aria-controls="video-carousel-list" aria-label="Previous video">&larr;</button>
+        <p data-video-status role="status" aria-live="polite"></p>
+        <button type="button" data-video-next aria-controls="video-carousel-list" aria-label="Next video">&rarr;</button>
+      </div>
+      </div>
     </div>
   </section>
 
