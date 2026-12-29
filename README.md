@@ -38,6 +38,8 @@ luxury through the Bold page.
 Use the arrows on either side to switch videos; a counter shows the current position.
 Open the centered video on Instagram.
 The original video grid remains available in other palettes and without JavaScript.
+Skills are grouped with social media and content first in every palette; Bold
+uses a cinema-credits-inspired treatment with champagne dividers.
 
 Creative & warm uses rosy pink with forest green and deep red accents. It presents the photography gallery as a magazine, with a
 single-page Photography cover, two-photo spreads and a final photograph. Landscape

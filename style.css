@@ -1073,6 +1073,11 @@ h3 {
 }
 
 /* Skills */
+.skills__intro {
+  margin-top: var(--space-4);
+  color: var(--color-ink-soft);
+}
+
 .skill-list {
   display: flex;
   flex-wrap: wrap;
@@ -2729,6 +2734,52 @@ h3 {
 [data-style="bold"] .skill-list li {
   border-color: #D0C4B1;
   border-radius: 3px;
+}
+
+[data-style="bold"] #skills {
+  background-color: #092D2B;
+  background-image:
+    radial-gradient(ellipse at 50% 0, rgba(213, 181, 109, 0.14), transparent 50%),
+    linear-gradient(180deg, #092D2B, #101A17);
+}
+
+[data-style="bold"] #skills .section__header {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+[data-style="bold"] #skills .section__header .eyebrow,
+[data-style="bold"] #skills .skill-category {
+  color: #D5B56D;
+}
+
+[data-style="bold"] #skills h2,
+[data-style="bold"] #skills .skills__intro {
+  color: #F7F4EE;
+}
+
+[data-style="bold"] #skills .skill-category {
+  padding-block: var(--space-3);
+  border-block: 1px solid rgba(179, 159, 132, 0.6);
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+[data-style="bold"] #skills .skill-list {
+  justify-content: center;
+}
+
+[data-style="bold"] #skills .skill-list li {
+  border: 1px solid rgba(179, 159, 132, 0.6);
+  background: #18231F;
+  color: #F7F4EE;
+}
+
+[data-style="bold"] #skills .skill-list li:hover {
+  border-color: #D5B56D;
+  background: #30261D;
+  color: #F7F4EE;
 }
 
 [data-style="bold"] .contact-form {
