@@ -183,6 +183,14 @@ test("bold video carousel uses a taller phone and side navigation", () => {
   assert.match(css, /\[data-style="bold"\] \.video-carousel__controls \[data-video-next\]\s*\{[^}]*right:\s*0/);
 });
 
+test("Bold & energetic styles its process steps as film frames only", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="bold"\] \.process__step\s*\{[^}]*background:\s*linear-gradient\([\s\S]*?#B39F84[\s\S]*?#092D2B/);
+  assert.match(css, /\[data-style="bold"\] \.process__step::before,[\s\S]*?\[data-style="bold"\] \.process__step::after\s*\{[^}]*radial-gradient/);
+  assert.match(css, /\[data-style="bold"\] \.process__num\s*\{[^}]*background:\s*#D5B56D/);
+  assert.match(css, /\[data-style="creative"\] \.process__step::before\s*\{[^}]*width:\s*64px/);
+});
+
 test("creative magazine has an image cover, photo spreads, full-page ending and triangle logo", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(script, /title\.textContent = "Photography"/);
