@@ -227,6 +227,15 @@ test("bold project galleries use a receipt layout in light and dark themes", () 
   assert.match(css, /\[data-theme="dark"\]\[data-style="bold"\] \.case-dialog\s*\{[^}]*--receipt-paper:/);
 });
 
+test("Bold & energetic project cards use premiere-poster styling only", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="bold"\] \.case\s*\{[^}]*background:\s*#0C0C00/);
+  assert.match(css, /\[data-style="bold"\] \.case__context::before\s*\{[^}]*content:\s*"NOW SHOWING"/);
+  assert.match(css, /\[data-style="bold"\] \.case__trigger h3\s*\{[^}]*text-transform:\s*uppercase/);
+  assert.match(css, /\[data-style="bold"\] \.case__action\s*\{[^}]*border-top:\s*1px dashed #B39F84/);
+  assert.doesNotMatch(css, /\[data-style="creative"\] \.case__context::before/);
+});
+
 test("Bold & energetic uses an accessible scrollable photo collage only", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\] #photography \.photography-carousel__viewport\s*\{[^}]*overflow-y:\s*auto/);

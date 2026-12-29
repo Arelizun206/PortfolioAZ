@@ -2525,18 +2525,74 @@ h3 {
 }
 
 [data-style="bold"] .case {
-  border: 2px solid var(--color-prussian-blue);
-  box-shadow: 6px 6px 0 rgba(213, 181, 109, 0.65);
+  border: 2px solid #B39F84;
+  background: #0C0C00;
+  box-shadow: 6px 6px 0 #30261D, 0 0 0 3px rgba(213, 181, 109, 0.45);
 }
 
 [data-style="bold"] .case::before {
   background: repeating-linear-gradient(90deg, var(--color-prussian-blue) 0 18px, #D5B56D 18px 36px, #672322 36px 42px, #B39F84 42px 54px);
 }
 
+[data-style="bold"] .case__trigger {
+  background: radial-gradient(ellipse at 50% 0, rgba(44, 58, 45, 0.85), transparent 68%);
+  color: #F7F4EE;
+}
+
+[data-style="bold"] .case__context {
+  width: 100%;
+  padding: var(--space-2) 0 var(--space-3);
+  border-bottom: 1px solid rgba(179, 159, 132, 0.65);
+  border-radius: 0;
+  background: transparent;
+  color: #B39F84;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-style="bold"] .case__context::before {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: #D5B56D;
+  content: "NOW SHOWING";
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+[data-style="bold"] .case__trigger h3 {
+  width: 100%;
+  color: #F7F4EE;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: 0.025em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+[data-style="bold"] .case__trigger:hover h3 {
+  color: #D5B56D;
+}
+
+[data-style="bold"] .case__trigger > p:not(.case__context) {
+  color: #E3D4BF;
+  text-align: center;
+}
+
+[data-style="bold"] .case__action {
+  border-top: 1px dashed #B39F84;
+  color: #D5B56D;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 [data-style="bold"] .case:hover,
 [data-style="bold"] .case:focus-within {
   transform: translateY(-4px);
-  box-shadow: 8px 9px 0 rgba(213, 181, 109, 0.75);
+  box-shadow: 8px 9px 0 #30261D, 0 0 0 3px rgba(213, 181, 109, 0.7);
 }
 
 [data-style="bold"] .case-dialog {
@@ -2745,13 +2801,16 @@ h3 {
 }
 
 [data-theme="dark"][data-style="bold"] .process__step,
-[data-theme="dark"][data-style="bold"] .case,
 [data-theme="dark"][data-style="bold"] .education,
 [data-theme="dark"][data-style="bold"] .skill-list li,
 [data-theme="dark"][data-style="bold"] .contact-form,
 [data-theme="dark"][data-style="bold"] .field input,
 [data-theme="dark"][data-style="bold"] .field textarea {
   background: #092D2B;
+}
+
+[data-theme="dark"][data-style="bold"] .case {
+  background: #0C0C00;
 }
 
 [data-theme="dark"][data-style="bold"] .skill-list li:hover {
