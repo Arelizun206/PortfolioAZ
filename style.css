@@ -2306,9 +2306,9 @@ h3 {
   --color-blush: #D5B56D;
   --color-light-brown: #D9E7DE;
   --color-pastel-blue: #E8DDBF;
-  --approach-dot-brown: #B39F84;
-  --approach-dot-blue: #252C36;
-  --font-serif: var(--font-sans);
+  --approach-dot-brown: #D9D0C3;
+  --approach-dot-blue: #E9E1D6;
+  --font-serif: Georgia, "Times New Roman", serif;
   --radius-md: 4px;
 }
 
@@ -2393,11 +2393,9 @@ h3 {
   max-width: 720px;
   margin-inline: auto;
   padding: var(--space-6);
-  border: 2px solid #D5B56D;
-  outline: 1px solid #B39F84;
-  outline-offset: 4px;
+  border: 1px solid #B39F84;
   background: #0C0C00;
-  box-shadow: 0 8px 22px rgba(12, 12, 0, 0.32);
+  box-shadow: 0 8px 22px rgba(12, 12, 0, 0.32), inset 0 0 0 3px rgba(179, 159, 132, 0.12);
   text-align: center;
 }
 
@@ -2425,7 +2423,7 @@ h3 {
 
 [data-style="bold"] #video .section__header h2 {
   color: #F7F4EE;
-  text-shadow: 0 0 18px rgba(213, 181, 109, 0.25);
+  text-shadow: 0 1px 14px rgba(213, 181, 109, 0.14);
 }
 
 [data-style="bold"] .video-carousel--ready {
@@ -2433,10 +2431,10 @@ h3 {
   max-width: 720px;
   margin-inline: auto;
   padding: var(--space-4);
-  border: 2px solid #B39F84;
+  border: 1px solid #B39F84;
   border-radius: 8px;
-  background: #252C36;
-  box-shadow: 0 0 0 5px #30261D, 0 0 0 7px #D5B56D, 0 18px 40px rgba(12, 12, 0, 0.45);
+  background: #0C0C00;
+  box-shadow: 0 0 0 4px #252C36, 0 0 0 5px rgba(179, 159, 132, 0.55), 0 18px 40px rgba(12, 12, 0, 0.4);
 }
 
 [data-style="bold"] .video-carousel--ready .video-grid {
@@ -2485,11 +2483,11 @@ h3 {
 
 [data-style="bold"] .video-carousel--ready [data-video-position="current"] .video-card__screen {
   padding: 8px;
-  border: 8px solid #B39F84;
-  border-bottom-width: 16px;
+  border: 6px solid #B39F84;
+  border-bottom-width: 12px;
   border-radius: 4px;
   background: #0C0C00;
-  box-shadow: 0 0 0 3px #D5B56D, 0 14px 35px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px #D5B56D, 0 14px 35px rgba(0, 0, 0, 0.45);
 }
 
 [data-style="bold"] .video-carousel--ready [data-video-position="current"] .video-card__screen::after {
@@ -2532,11 +2530,11 @@ h3 {
   top: 40%;
   width: 44px;
   height: 44px;
-  border: 2px solid #B39F84;
+  border: 1px solid #B39F84;
   border-radius: 50%;
   background: #672322;
   color: #F7F4EE;
-  box-shadow: 0 0 0 3px #252C36, 0 0 0 4px #D5B56D;
+  box-shadow: 0 0 0 2px #252C36;
   font: inherit;
   font-size: 1.25rem;
   cursor: pointer;
@@ -2649,6 +2647,76 @@ h3 {
   background: var(--receipt-paper);
   color: var(--receipt-ink);
   font-family: "Courier New", Courier, monospace;
+}
+
+[data-style="bold"] .site-header {
+  background: rgba(247, 244, 238, 0.96);
+  border-bottom-color: #B39F84;
+}
+
+[data-style="bold"] .site-nav a:hover {
+  color: #672322;
+  border-bottom-color: #B39F84;
+}
+
+[data-style="bold"] .btn {
+  border-color: #B39F84;
+  border-radius: 3px;
+  letter-spacing: 0.035em;
+}
+
+[data-style="bold"] .section__header .eyebrow {
+  color: #85520D;
+  letter-spacing: 0.17em;
+}
+
+[data-style="bold"] .section__header h2 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+[data-style="bold"] .section--dark .section__header .eyebrow {
+  color: #B39F84;
+}
+
+[data-style="bold"] .hero h1 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-shadow: 0 8px 30px rgba(12, 12, 0, 0.35);
+}
+
+[data-style="bold"] #experience .timeline {
+  border-left-color: #B39F84;
+}
+
+[data-style="bold"] #experience .timeline__marker::before {
+  background: #D5B56D;
+  box-shadow: 0 0 0 4px #092D2B;
+}
+
+[data-style="bold"] #photography .photography-carousel__viewport {
+  border: 1px solid #B39F84;
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(12, 12, 0, 0.32);
+}
+
+[data-style="bold"] .skill-list li {
+  border-color: #D0C4B1;
+  border-radius: 3px;
+}
+
+[data-style="bold"] .contact-form {
+  border: 1px solid #B39F84;
+  border-radius: 4px;
+  box-shadow: 0 16px 36px rgba(12, 12, 0, 0.25);
+}
+
+[data-theme="dark"][data-style="bold"] .section__header .eyebrow {
+  color: #D5B56D;
+}
+
+[data-theme="dark"][data-style="bold"] .btn--primary {
+  color: #0C0C00;
 }
 
 [data-style="bold"] .case-dialog__content {
@@ -2836,8 +2904,8 @@ h3 {
   --color-blue-tint: #2C3A2D;
   --color-pink-tint: #4B2927;
   --color-accent-soft: #30261D;
-  --approach-dot-brown: #B39F84;
-  --approach-dot-blue: #B99A58;
+  --approach-dot-brown: #71695D;
+  --approach-dot-blue: #514A43;
 }
 
 [data-theme="dark"][data-style="bold"] .site-header {

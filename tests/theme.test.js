@@ -183,12 +183,22 @@ test("bold video carousel uses a taller phone and side navigation", () => {
   assert.match(css, /\[data-style="bold"\] \.video-carousel__controls \[data-video-next\]\s*\{[^}]*right:\s*0/);
 });
 
-test("Bold & energetic video carousel uses a cinema marquee and screen frame", () => {
+test("Bold & energetic video carousel keeps its cinema details with a refined finish", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="bold"\] #video \.section__header\s*\{[^}]*border:\s*2px solid #D5B56D/);
-  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready\s*\{[^}]*background:\s*#252C36/);
-  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \[data-video-position="current"\] \.video-card__screen\s*\{[^}]*border:\s*8px solid #B39F84;[^}]*border-bottom-width:\s*16px/);
+  assert.match(css, /\[data-style="bold"\] #video \.section__header\s*\{[^}]*border:\s*1px solid #B39F84/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready\s*\{[^}]*background:\s*#0C0C00/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \[data-video-position="current"\] \.video-card__screen\s*\{[^}]*border:\s*6px solid #B39F84;[^}]*border-bottom-width:\s*12px/);
   assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \[data-video-position="current"\] \.video-card__title\s*\{[^}]*display:\s*block/);
+});
+
+test("Bold & energetic has restrained luxury details in both themes only", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="bold"\]\s*\{[^}]*--font-serif:\s*Georgia, "Times New Roman", serif/);
+  assert.match(css, /\[data-style="bold"\] \.site-header\s*\{[^}]*border-bottom-color:\s*#B39F84/);
+  assert.match(css, /\[data-style="bold"\] #photography \.photography-carousel__viewport\s*\{[^}]*border:\s*1px solid #B39F84/);
+  assert.match(css, /\[data-theme="dark"\]\[data-style="bold"\] \.section__header \.eyebrow\s*\{[^}]*color:\s*#D5B56D/);
+  assert.match(css, /\[data-theme="dark"\]\[data-style="bold"\] \.btn--primary\s*\{[^}]*color:\s*#0C0C00/);
+  assert.doesNotMatch(css, /\[data-style="minimal"\] \.site-header\s*\{[^}]*border-bottom-color:\s*#B39F84/);
 });
 
 test("Bold & energetic styles its process steps as film frames only", () => {
