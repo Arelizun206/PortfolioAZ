@@ -2381,11 +2381,11 @@ h3 {
 }
 
 [data-style="bold"] #video {
-  border-block: 6px solid #B39F84;
+  border-block: 1px solid #B39F84;
   background-color: #092D2B;
   background-image:
-    radial-gradient(ellipse at 50% 12%, rgba(179, 159, 132, 0.16), transparent 58%),
-    linear-gradient(90deg, #672322 0 10px, transparent 10px calc(100% - 10px), #672322 calc(100% - 10px) 100%);
+    radial-gradient(ellipse at 50% 8%, rgba(213, 181, 109, 0.18), transparent 48%),
+    linear-gradient(90deg, #30201E 0, #092D2B 18%, #092D2B 82%, #30201E 100%);
 }
 
 [data-style="bold"] #video .section__header {
@@ -2394,7 +2394,7 @@ h3 {
   margin-inline: auto;
   padding: var(--space-6);
   border: 1px solid #B39F84;
-  background: #0C0C00;
+  background: linear-gradient(135deg, #182824, #0C0C00 65%);
   box-shadow: 0 8px 22px rgba(12, 12, 0, 0.32), inset 0 0 0 3px rgba(179, 159, 132, 0.12);
   text-align: center;
 }
@@ -2405,7 +2405,7 @@ h3 {
   right: 12px;
   left: 12px;
   height: 7px;
-  background: radial-gradient(circle, #D5B56D 0 2px, transparent 2.5px) 0 50% / 20px 7px repeat-x;
+  background: radial-gradient(circle, #D5B56D 0 1px, transparent 1.5px) 0 50% / 20px 7px repeat-x;
   content: "";
 }
 
@@ -2434,6 +2434,7 @@ h3 {
   border: 1px solid #B39F84;
   border-radius: 8px;
   background: #0C0C00;
+  background-image: radial-gradient(ellipse at 50% 0, rgba(213, 181, 109, 0.12), transparent 65%);
   box-shadow: 0 0 0 4px #252C36, 0 0 0 5px rgba(179, 159, 132, 0.55), 0 18px 40px rgba(12, 12, 0, 0.4);
 }
 
@@ -2511,9 +2512,9 @@ h3 {
   display: block;
   margin: var(--space-3) 0 0;
   padding: var(--space-2) var(--space-3);
-  border: 1px dashed #B39F84;
-  background: #0C0C00;
-  color: #D5B56D;
+  border: 1px solid rgba(179, 159, 132, 0.65);
+  background: #18231F;
+  color: #F7E5BC;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-align: center;
@@ -2552,9 +2553,9 @@ h3 {
 [data-style="bold"] .video-carousel__controls p {
   min-width: 4em;
   padding: var(--space-2) var(--space-3);
-  border: 1px dashed #B39F84;
-  background: #0C0C00;
-  color: #D5B56D;
+  border: 1px solid rgba(179, 159, 132, 0.65);
+  background: #18231F;
+  color: #F7E5BC;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-align: center;
@@ -2566,22 +2567,46 @@ h3 {
   }
 }
 
-[data-style="bold"] .case {
-  border: 2px solid #B39F84;
-  background: #0C0C00;
-  box-shadow: 6px 6px 0 #30261D, 0 0 0 3px rgba(213, 181, 109, 0.45);
+[data-style="bold"] #work {
+  background-color: #092D2B;
+  background-image:
+    radial-gradient(ellipse at 50% 0, rgba(213, 181, 109, 0.15), transparent 52%),
+    linear-gradient(180deg, #092D2B, #101A17);
 }
 
-[data-style="bold"] .case::before {
-  background: repeating-linear-gradient(90deg, var(--color-prussian-blue) 0 18px, #D5B56D 18px 36px, #672322 36px 42px, #B39F84 42px 54px);
+[data-style="bold"] #work .section__header {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid #B39F84;
+  text-align: center;
 }
 
-[data-style="bold"] .case__trigger {
-  background: radial-gradient(ellipse at 50% 0, rgba(44, 58, 45, 0.85), transparent 68%);
+[data-style="bold"] #work .section__header .eyebrow {
+  color: #D5B56D;
+}
+
+[data-style="bold"] #work .section__header h2 {
   color: #F7F4EE;
 }
 
-[data-style="bold"] .case__context {
+[data-style="bold"] .case {
+  border: 1px solid #B39F84;
+  background: #0C0C00;
+  box-shadow: inset 0 0 0 3px rgba(179, 159, 132, 0.12), 0 12px 30px rgba(12, 12, 0, 0.3);
+}
+
+[data-style="bold"] .case::before {
+  background: linear-gradient(90deg, #672322, #B39F84 35%, #D5B56D 50%, #B39F84 65%, #672322);
+}
+
+[data-style="bold"] .case__trigger {
+  background: radial-gradient(ellipse at 50% 0, rgba(70, 76, 57, 0.6), transparent 68%);
+  color: #F7F4EE;
+}
+
+[data-style="bold"] .case__context,
+[data-style="bold"] .case:nth-child(even) .case__context {
   width: 100%;
   padding: var(--space-2) 0 var(--space-3);
   border-bottom: 1px solid rgba(179, 159, 132, 0.65);
@@ -2607,6 +2632,7 @@ h3 {
 [data-style="bold"] .case__trigger h3 {
   width: 100%;
   color: #F7F4EE;
+  font-family: var(--font-serif);
   font-size: clamp(1.4rem, 2.4vw, 1.9rem);
   letter-spacing: 0.025em;
   text-align: center;
@@ -2634,7 +2660,7 @@ h3 {
 [data-style="bold"] .case:hover,
 [data-style="bold"] .case:focus-within {
   transform: translateY(-4px);
-  box-shadow: 8px 9px 0 #30261D, 0 0 0 3px rgba(213, 181, 109, 0.7);
+  box-shadow: inset 0 0 0 3px rgba(179, 159, 132, 0.2), 0 18px 36px rgba(12, 12, 0, 0.4), 0 0 0 1px #D5B56D;
 }
 
 [data-style="bold"] .case-dialog {
