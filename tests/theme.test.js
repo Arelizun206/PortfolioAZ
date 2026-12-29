@@ -573,10 +573,12 @@ test("Creative & warm highlights use expandable labeled folders", () => {
   assert.doesNotMatch(css, /\[data-style="creative"\] \.highlights\s*\{[^}]*radial-gradient/);
 });
 
-test("Creative & warm uses the burgundy and olive palette", () => {
+test("Creative & warm uses the rosy pink, forest green and deep red palette", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="creative"\]\s*\{[^}]*--color-prussian-blue:\s*#690B25;[^}]*--color-blue:\s*#454A2C/);
-  assert.match(css, /\[data-style="creative"\]:not\(\[data-theme="dark"\]\)\s*\{[^}]*--color-cream:\s*#F7F2ED/);
+  assert.match(css, /\[data-style="creative"\]\s*\{[^}]*--color-prussian-blue:\s*#572424;[^}]*--color-blue:\s*#464D3D;[^}]*--color-blush:\s*#C37D84/);
+  assert.match(css, /\[data-style="creative"\] \.highlights\s*\{[^}]*background:\s*#C37D84/);
+  assert.match(css, /\[data-style="creative"\] \.btn--primary,[^}]*background:\s*#C37D84/);
+  assert.match(css, /\[data-style="creative"\]:not\(\[data-theme="dark"\]\)\s*\{[^}]*--color-cream:\s*#FAF0F0/);
   assert.match(css, /\[data-theme="dark"\]\[data-style="creative"\]\s*\{[^}]*--color-blue:\s*#D8DFB4/);
 });
 
