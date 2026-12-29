@@ -133,6 +133,14 @@ test("creative project galleries use a menu layout in light and dark themes", ()
   assert.match(script, /dialogGallery\.replaceChildren\(galleryTemplate\.content\.cloneNode\(true\)\)/);
 });
 
+test("bold project galleries use a receipt layout in light and dark themes", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="bold"\] \.case-dialog\s*\{[^}]*font-family:\s*"Courier New"/);
+  assert.match(css, /\[data-style="bold"\] \.case-dialog__gallery\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /\[data-style="bold"\] \.case-dialog__gallery::after\s*\{[^}]*repeating-linear-gradient/);
+  assert.match(css, /\[data-theme="dark"\]\[data-style="bold"\] \.case-dialog\s*\{[^}]*--receipt-paper:/);
+});
+
 test("Bold & energetic uses an accessible scrollable photo collage only", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\] #photography \.photography-carousel__viewport\s*\{[^}]*overflow-y:\s*auto/);
