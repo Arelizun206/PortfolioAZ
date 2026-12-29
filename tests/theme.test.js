@@ -476,6 +476,7 @@ test("Creative & warm folders collapse to tabs and expand inline in other styles
   assert.ok(page.highlightFolders.every((folder) => folder.open));
   page.styleButtons[0].click();
   assert.ok(page.highlightFolders.every((folder) => !folder.open));
+  assert.ok(loadPage(null, false, "creative").highlightFolders.every((folder) => !folder.open));
   page.styleButtons[1].click();
   assert.ok(page.highlightFolders.every((folder) => folder.open));
   page.styleButtons[0].click();
