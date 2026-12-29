@@ -28,10 +28,11 @@ cropping or upscaling.
 Click or keyboard-activate a tile to see it centered at a larger size. Its logo
 mark points left. These changes are limited to Bold & energetic; visitors who
 prefer reduced motion see a static results layout.
-Project cards use a premiere-poster treatment, and galleries open in a
-receipt-inspired layout in both light and dark mode.
+Project cards use a champagne-trimmed premiere-poster treatment against a
+deep teal backdrop, and galleries open in a receipt-inspired layout in both
+light and dark mode.
 Short-form video appears in a cinema-inspired carousel with neighboring previews,
-a refined marquee heading, and theater-screen frame. Serif headings, softened
+a refined marquee heading, and a softly lit theater-screen frame. Serif headings, softened
 champagne details, and polished section finishes carry the same restrained
 luxury through the Bold page.
 Use the arrows on either side to switch videos; a counter shows the current position.

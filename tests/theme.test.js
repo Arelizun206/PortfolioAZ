@@ -246,6 +246,16 @@ test("Bold & energetic project cards use premiere-poster styling only", () => {
   assert.doesNotMatch(css, /\[data-style="creative"\] \.case__context::before/);
 });
 
+test("Bold video and work sections keep their wording and share a luxe cinema finish", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(html, /<p class="eyebrow">Video<\/p>\s*<h2 id="video-title">Short-form video<\/h2>/);
+  assert.match(html, /<p class="eyebrow">A few examples of my work<\/p>\s*<h2 id="work-title">Campaigns and content<\/h2>/);
+  assert.match(css, /\[data-style="bold"\] #work\s*\{[^}]*linear-gradient\(180deg, #092D2B, #101A17\)/);
+  assert.match(css, /\[data-style="bold"\] #work \.section__header h2\s*\{[^}]*color:\s*#F7F4EE/);
+  assert.match(css, /\[data-style="bold"\] \.case:nth-child\(even\) \.case__context\s*\{[^}]*background:\s*transparent/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready\s*\{[^}]*background-image:\s*radial-gradient/);
+});
+
 test("Bold & energetic uses an accessible scrollable photo collage only", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\] #photography \.photography-carousel__viewport\s*\{[^}]*overflow-y:\s*auto/);
