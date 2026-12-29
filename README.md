@@ -29,7 +29,8 @@ Click or keyboard-activate a tile to see it centered at a larger size. Its logo
 mark points left. These changes are limited to Bold & energetic; visitors who
 prefer reduced motion see a static results layout.
 Project galleries open in a receipt-inspired layout in both light and dark mode.
-Short-form video appears in a phone-framed carousel with neighboring previews.
+Short-form video appears in a cinema-inspired carousel with neighboring previews,
+a marquee heading, and theater-screen frame.
 Use the arrows on either side to switch videos; a counter shows the current position.
 Open the centered video on Instagram.
 The original video grid remains available in other palettes and without JavaScript.
