@@ -582,10 +582,11 @@ test("Creative & warm uses the rosy pink, forest green and deep red palette", ()
   assert.match(css, /\[data-theme="dark"\]\[data-style="creative"\]\s*\{[^}]*--color-blue:\s*#D8DFB4/);
 });
 
-test("Bold & energetic uses deep green with the reference accents", () => {
+test("Bold & energetic balances its original teal and gold with reference accents", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="bold"\]\s*\{[^}]*--color-prussian-blue:\s*#092D2B;[^}]*--color-warm-mocha:\s*#672322;[^}]*--color-blue:\s*#252C36/);
-  assert.match(css, /\.style-quiz__swatch--bold\s*\{[^}]*#092D2B[^}]*#B39F84/);
+  assert.match(css, /\[data-style="bold"\]\s*\{[^}]*--color-prussian-blue:\s*#092D2B;[^}]*--color-warm-mocha:\s*#85520D;[^}]*--color-blue:\s*#285F59;[^}]*--color-blush:\s*#D5B56D/);
+  assert.match(css, /\.style-quiz__swatch--bold\s*\{[^}]*#092D2B[^}]*#D5B56D/);
+  assert.match(css, /\[data-style="bold"\] \.case::before\s*\{[^}]*#672322[^}]*#B39F84/);
   assert.match(css, /\[data-theme="dark"\]\[data-style="bold"\]\s*\{[^}]*--color-cream:\s*#0C0C00/);
 });
 
