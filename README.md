@@ -41,6 +41,7 @@ a white line alternating between the left and right edge.
 Its project galleries open as menu-inspired pages, including in dark mode.
 The process steps resemble sticky notes and short-form videos appear as
 Polaroid-style cards in both light and dark mode.
+Key results appear as pinned notes on a cork board.
 
 ## Adding links
 
