@@ -293,12 +293,13 @@ test("only bold uses the slide 27 hero and scrolling results", () => {
   assert.match(css, /\.highlights__copy\s*\{\s*display:\s*none;/);
 });
 
-test("Bold & energetic results use a marquee display", () => {
+test("Bold & energetic results retain the ticker with a refined dark-and-gold style", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="bold"\] \.highlights\s*\{[^}]*border-block:\s*4px solid #B39F84;[^}]*radial-gradient/);
-  assert.match(css, /\[data-style="bold"\] \.highlights::before,[\s\S]*?\[data-style="bold"\] \.highlights::after\s*\{[^}]*radial-gradient/);
-  assert.match(css, /\[data-style="bold"\] \.highlight\s*\{[^}]*border:\s*2px solid #D5B56D/);
-  assert.match(css, /\[data-style="bold"\] \.highlight__tab\s*\{[^}]*display:\s*block/);
+  assert.match(css, /\[data-style="bold"\] \.highlights\s*\{[^}]*border-block:\s*1px solid #B39F84;[^}]*linear-gradient/);
+  assert.match(css, /\[data-style="bold"\] \.highlight\s*\{[^}]*border-inline-start:\s*1px solid/);
+  assert.match(css, /\[data-style="bold"\] \.highlight__value\s*\{[^}]*font-family:\s*Georgia, "Times New Roman", serif/);
+  assert.doesNotMatch(css, /\[data-style="bold"\] \.highlights::before/);
+  assert.match(css, /\[data-style="bold"\] \.highlights--animated \.highlights__track\s*\{[^}]*animation:\s*highlights-scroll/);
 });
 
 test("creative hero uses the photograph shown as slide 31", () => {
