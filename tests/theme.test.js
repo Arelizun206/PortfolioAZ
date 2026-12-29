@@ -548,6 +548,14 @@ test("calm palette logo points right", () => {
   assert.match(css, /\[data-style="minimal"\] \.brand\s*\{[^}]*clip-path:\s*polygon\(0 0, 100% 50%, 0 100%\)/);
 });
 
+test("Creative & warm highlights use labeled folders instead of a cork board", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="creative"\] \.highlight::before\s*\{[^}]*content:\s*"REACH"/);
+  assert.match(css, /\[data-style="creative"\] \.highlight:nth-child\(4\)::before\s*\{[^}]*content:\s*"PIPELINE"/);
+  assert.match(css, /\[data-style="creative"\] \.highlight\s*\{[^}]*border-radius:\s*0 10px 8px 8px/);
+  assert.doesNotMatch(css, /\[data-style="creative"\] \.highlights\s*\{[^}]*radial-gradient/);
+});
+
 test("Campus Dining gallery includes ReusePass and expressive styles exclude Minimal", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   const campusDining = html.match(/<h3>Campus dining accounts<\/h3>([\s\S]*?)<\/article>/);
