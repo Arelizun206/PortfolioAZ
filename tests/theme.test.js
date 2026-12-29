@@ -219,6 +219,18 @@ test("Creative & warm adds editorial details without changing section background
   assert.match(css, /\[data-style="creative"\] #work\s*\{[^}]*background-image:\s*url\("data:image\/svg\+xml/);
 });
 
+test("Creative and Bold keep their details without raised hover effects", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="creative"\] \.highlight:hover\s*\{[^}]*transform:\s*none/);
+  for (const style of ["creative", "bold"]) {
+    assert.match(css, new RegExp(`\\[data-style="${style}"\\] \\.case:hover,\\s*\\[data-style="${style}"\\] \\.case:focus-within\\s*\\{[^}]*transform:\\s*none`));
+    assert.match(css, new RegExp(`\\[data-style="${style}"\\] \\.hero h1:hover[\\s\\S]*?\\{[^}]*filter:\\s*none`));
+  }
+  assert.match(css, /\[data-style="bold"\] \.video-card:focus-visible img\s*\{[^}]*transform:\s*none;[^}]*box-shadow:\s*none/);
+  assert.match(css, /:focus-visible\s*\{[^}]*outline:\s*3px solid/);
+  assert.doesNotMatch(css, /\[data-style="creative"\] (?:\.process__step|#video \.video-grid li):nth-child\([^)]*\)[^{]*\{[^}]*transform:\s*rotate/);
+});
+
 test("creative project galleries use a menu layout in light and dark themes", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="creative"\] \.case-dialog\s*\{[^}]*border:\s*6px double var\(--menu-accent\)/);
