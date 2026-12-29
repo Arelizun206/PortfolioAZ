@@ -173,6 +173,13 @@ test("bold video carousel wraps, selects previews, and restores the grid for oth
   }
 });
 
+test("bold video carousel uses a taller phone and side navigation", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \.video-card img\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*2/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel__controls \[data-video-previous\]\s*\{[^}]*left:\s*0/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel__controls \[data-video-next\]\s*\{[^}]*right:\s*0/);
+});
+
 test("creative magazine has an image cover, photo spreads, full-page ending and triangle logo", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(script, /title\.textContent = "Photography"/);

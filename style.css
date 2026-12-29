@@ -2024,6 +2024,12 @@ h3 {
     url("PHOTOGRAPHY/WEB/Leaves.jpg");
 }
 
+[data-style="bold"] .video-carousel--ready {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
 [data-style="bold"] .video-carousel--ready .video-grid {
   display: grid;
   grid-template-columns: minmax(0, min(48vw, 250px));
@@ -2089,6 +2095,7 @@ h3 {
 }
 
 [data-style="bold"] .video-carousel--ready .video-card img {
+  aspect-ratio: 1 / 2;
   border-radius: 26px;
 }
 
@@ -2106,22 +2113,31 @@ h3 {
 }
 
 [data-style="bold"] .video-carousel__controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
+  text-align: center;
 }
 
 [data-style="bold"] .video-carousel__controls button {
+  position: absolute;
+  z-index: 2;
+  top: 40%;
   width: 44px;
   height: 44px;
   border: 1px solid currentColor;
   border-radius: 50%;
-  background: transparent;
+  background: #103D3A;
   color: var(--color-paper);
   font: inherit;
   font-size: 1.25rem;
   cursor: pointer;
+  transform: translateY(-50%);
+}
+
+[data-style="bold"] .video-carousel__controls [data-video-previous] {
+  left: 0;
+}
+
+[data-style="bold"] .video-carousel__controls [data-video-next] {
+  right: 0;
 }
 
 [data-style="bold"] .video-carousel__controls p {
