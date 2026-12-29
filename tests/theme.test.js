@@ -125,6 +125,14 @@ test("creative magazine has an image cover, photo spreads, full-page ending and 
   assert.match(css, /\[data-style="creative"\] \.magazine:not\(\[hidden\]\)\s*\{[^}]*width:\s*min\(100%, 900px, 115vh\)/);
 });
 
+test("creative project galleries use a menu layout in light and dark themes", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /\[data-style="creative"\] \.case-dialog\s*\{[^}]*border:\s*6px double var\(--menu-accent\)/);
+  assert.match(css, /\[data-style="creative"\] \.case-dialog__gallery::before\s*\{[^}]*content:\s*"A selection of work"/);
+  assert.match(css, /\[data-theme="dark"\]\[data-style="creative"\] \.case-dialog\s*\{[^}]*--menu-paper:/);
+  assert.match(script, /dialogGallery\.replaceChildren\(galleryTemplate\.content\.cloneNode\(true\)\)/);
+});
+
 test("Bold & energetic uses an accessible scrollable photo collage only", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\] #photography \.photography-carousel__viewport\s*\{[^}]*overflow-y:\s*auto/);

@@ -33,6 +33,7 @@ photos fit fully within their pages. Visitors can flip through and wrap back
 to the cover using the buttons, keyboard arrows, or swipe gestures;
 reduced-motion settings disable the page-turn animation. Each photograph has
 a white line alternating between the left and right edge.
+Its project galleries open as menu-inspired pages, including in dark mode.
 
 ## Adding links
 
