@@ -19,8 +19,8 @@ in its original design without JavaScript.
 
 Calm & minimal uses a right-pointing logo mark.
 
-Bold & energetic uses deep green with champagne, midnight blue, onyx, umber,
-and burgundy accents. The key results scroll from right to left and pause on
+Bold & energetic pairs its original deep teal and gold with champagne, moss,
+midnight blue, onyx, umber, and burgundy accents. The key results scroll from right to left and pause on
 hover. Photography appears in a vertically scrollable collage of square and
 rectangular image tiles, with each full photo centered and fitted without
 cropping or upscaling.
