@@ -47,7 +47,10 @@ photos fit fully within their pages. Visitors can flip through and wrap back
 to the cover using the buttons, keyboard arrows, or swipe gestures;
 reduced-motion settings disable the page-turn animation. Each photograph has
 a white line alternating between the left and right edge.
-Its project galleries open as menu-inspired pages, including in dark mode.
+Its hero has cover details and a portrait caption, projects read as editorial
+features, skills as a numbered contents page, and contact as a personal note.
+Existing section backgrounds remain in place. Project galleries open as
+menu-inspired pages, including in dark mode.
 The process steps resemble sticky notes and short-form videos appear as
 Polaroid-style cards in both light and dark mode.
 Key results appear as labeled file folders that lift on hover and expand inline

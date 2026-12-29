@@ -221,6 +221,18 @@ test("creative magazine has an image cover, photo spreads, full-page ending and 
   assert.match(css, /\[data-style="creative"\] \.magazine:not\(\[hidden\]\)\s*\{[^}]*width:\s*min\(100%, 900px, 115vh\)/);
 });
 
+test("Creative & warm adds editorial details without changing section backgrounds", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(html, /class="hero__edition">Portfolio issue · 2026/);
+  assert.match(html, /<figcaption class="hero__caption">Areli Zuniga \/ Creative portfolio<\/figcaption>/);
+  assert.match(html, /class="contact__letter-label">A note from Areli/);
+  assert.match(css, /\.hero__edition,\s*\.hero__caption,\s*\.contact__letter-label\s*\{\s*display:\s*none/);
+  assert.match(css, /\[data-style="creative"\] #work \.case__trigger::before\s*\{[^}]*counter\(editorial-feature, decimal-leading-zero\)/);
+  assert.match(css, /\[data-style="creative"\] #skills \.skill-category::before\s*\{[^}]*counter-increment:\s*skill-chapter/);
+  assert.match(css, /\[data-theme="dark"\]\[data-style="creative"\] #contact \.contact-form\s*\{[^}]*background:\s*#2A2F25/);
+  assert.match(css, /\[data-style="creative"\] #work\s*\{[^}]*background-image:\s*url\("data:image\/svg\+xml/);
+});
+
 test("creative project galleries use a menu layout in light and dark themes", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="creative"\] \.case-dialog\s*\{[^}]*border:\s*6px double var\(--menu-accent\)/);
@@ -263,7 +275,7 @@ test("skills prioritize social media across palettes with Bold-only cinema credi
   assert.match(skills, /Social media &amp; content[\s\S]*?Social media strategy[\s\S]*?Research, data &amp; digital tools[\s\S]*?Data management[\s\S]*?Languages[\s\S]*?Memberships &amp; interests/);
   assert.match(css, /\[data-style="bold"\] #skills\s*\{[^}]*background-image:[^}]*linear-gradient/);
   assert.match(css, /\[data-style="bold"\] #skills \.skill-category\s*\{[^}]*border-block:/);
-  assert.doesNotMatch(css, /\[data-style="(?:creative|minimal)"\] #skills \.skill-category/);
+  assert.doesNotMatch(css, /\[data-style="minimal"\] #skills \.skill-category/);
 });
 
 test("Bold & energetic uses an accessible scrollable photo collage only", () => {
