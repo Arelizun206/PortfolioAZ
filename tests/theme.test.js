@@ -185,9 +185,11 @@ test("bold video carousel uses a taller phone and side navigation", () => {
 
 test("Bold & energetic styles its process steps as film frames only", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="bold"\] \.process__step\s*\{[^}]*background:\s*linear-gradient\([\s\S]*?#B39F84[\s\S]*?#092D2B/);
-  assert.match(css, /\[data-style="bold"\] \.process__step::before,[\s\S]*?\[data-style="bold"\] \.process__step::after\s*\{[^}]*radial-gradient/);
+  assert.match(css, /\[data-style="bold"\] \.process\s*\{[^}]*background:\s*#30261D/);
+  assert.match(css, /\[data-style="bold"\] \.process::before,[\s\S]*?\[data-style="bold"\] \.process::after\s*\{[^}]*repeating-linear-gradient/);
+  assert.match(css, /\[data-style="bold"\] \.process__step\s*\{[^}]*background:\s*#F7F4EE/);
   assert.match(css, /\[data-style="bold"\] \.process__num\s*\{[^}]*background:\s*#D5B56D/);
+  assert.match(css, /@media \(max-width: 640px\)\s*\{[\s\S]*?\[data-style="bold"\] \.process\s*\{[^}]*background:\s*linear-gradient\(90deg/);
   assert.match(css, /\[data-style="creative"\] \.process__step::before\s*\{[^}]*width:\s*64px/);
 });
 
