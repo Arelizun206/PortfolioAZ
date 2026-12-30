@@ -13,7 +13,7 @@ the header or hero opens a palette chooser, including a surprise option.
 Visitors' selections are saved in browser storage when available and restored
 on later visits. Without JavaScript, the original design remains available.
 Each palette gives the portrait its own treatment: an editorial photo for
-Creative, a poster frame for Bold, and a quiet circle for Calm.
+Creative, a photo-booth print for Bold, and a quiet circle for Calm.
 
 Calm & minimal uses a right-pointing logo mark.
 
@@ -30,8 +30,9 @@ Project cards use a champagne-trimmed premiere-poster treatment against a
 deep teal backdrop, and galleries open in a receipt-inspired layout in both
 light and dark mode.
 Short-form video appears in a cinema-inspired carousel with neighboring previews,
-a refined marquee heading, and a softly lit theater-screen frame. Serif headings, softened
-champagne details, softer shadows, and restrained motion carry the same
+a refined marquee heading, and a softly lit theater-screen frame. Its dark teal
+edges and champagne accents coordinate with the photo-booth portrait. Serif
+headings, softened champagne details, softer shadows, and restrained motion carry the same
 understated luxury through the Bold page.
 Use the arrows on either side to switch videos; a counter shows the current position.
 Open the centered video on Instagram.
