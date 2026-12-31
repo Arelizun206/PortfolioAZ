@@ -153,6 +153,14 @@ test("minimal starts with process visuals unavailable", () => {
   assert.ok(page.processCards.every((card) => card.toggle.hidden));
 });
 
+test("original look uses editorial project details and softly tinted process cards", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  assert.match(css, /:root:not\(\[data-style\]\) \.case-dialog__content::before\s*\{[^}]*content:\s*"THE CREATIVE EDIT"/);
+  assert.match(css, /:root:not\(\[data-style\]\) \.process__step\s*\{[^}]*background:\s*var\(--process-paper\)/);
+  assert.match(css, /:root:not\(\[data-style\]\)\[data-theme="dark"\]\s*\{[^}]*--process-paper:/);
+  assert.match(css, /:root:not\(\[data-style\]\) \.case-dialog__gallery figure\s*\{[^}]*border-radius:\s*0/);
+});
+
 test("theme toggle switches between light and dark and saves the choice", () => {
   const page = loadPage(null);
   assert.equal(page.button.hidden, false);

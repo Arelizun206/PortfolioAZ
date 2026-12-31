@@ -1565,13 +1565,142 @@ h3 {
   content: "";
 }
 
+:root:not([data-style]) {
+  --editorial-paper: #FCFAF7;
+  --editorial-ink: #25232E;
+  --editorial-muted: #5F5A62;
+  --editorial-rule: #B5A69E;
+  --editorial-accent: #603A2A;
+  --process-paper: #FBF8F7;
+}
+
+:root:not([data-style])[data-theme="dark"] {
+  --editorial-paper: #282C38;
+  --editorial-ink: #F1EFF0;
+  --editorial-muted: #D8D2D1;
+  --editorial-rule: #A99A93;
+  --editorial-accent: #E5BEA7;
+  --process-paper: #302D38;
+}
+
+:root:not([data-style]) .process__step {
+  background: var(--process-paper);
+}
+
+:root:not([data-style]) .case-grid {
+  counter-reset: editorial-project;
+}
+
+:root:not([data-style]) .case {
+  counter-increment: editorial-project;
+  border: 1px solid var(--editorial-rule);
+  border-radius: 2px;
+  background: var(--editorial-paper);
+}
+
 :root:not([data-style]) .case__trigger {
-  border-top: 3px solid var(--color-blush);
+  border-top: 3px double var(--editorial-rule);
+}
+
+:root:not([data-style]) .case__trigger::before {
+  width: 100%;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--editorial-rule);
+  color: var(--editorial-muted);
+  content: "THE CREATIVE EDIT  /  PROJECT " counter(editorial-project, decimal-leading-zero);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+:root:not([data-style]) .case__context,
+:root:not([data-style]) .case:nth-child(even) .case__context {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--editorial-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 :root:not([data-style]) .case__trigger h3 {
+  color: var(--editorial-ink);
   font-family: var(--font-serif);
   font-size: var(--text-xl);
+}
+
+:root:not([data-style]) .case__trigger p:not(.case__context) {
+  color: var(--editorial-muted);
+}
+
+:root:not([data-style]) .case__action {
+  border-top: 1px solid var(--editorial-rule);
+  color: var(--editorial-accent);
+}
+
+:root:not([data-style]) .case-dialog {
+  border: 1px solid var(--editorial-rule);
+  border-radius: 2px;
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+}
+
+:root:not([data-style]) .case-dialog__content::before {
+  display: block;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 3px double var(--editorial-rule);
+  color: var(--editorial-ink);
+  content: "THE CREATIVE EDIT";
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+:root:not([data-style]) .case-dialog__close {
+  border-color: var(--editorial-rule);
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+}
+
+:root:not([data-style]) .case-dialog__context {
+  color: var(--editorial-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:root:not([data-style]) .case-dialog h3 {
+  color: var(--editorial-ink);
+}
+
+:root:not([data-style]) .case-dialog__description,
+:root:not([data-style]) .case-dialog__gallery figcaption {
+  color: var(--editorial-muted);
+}
+
+:root:not([data-style]) .case-dialog__gallery {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--editorial-rule);
+}
+
+:root:not([data-style]) .case-dialog__gallery::before {
+  grid-column: 1 / -1;
+  color: var(--editorial-accent);
+  content: "IN PICTURES";
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+:root:not([data-style]) .case-dialog__gallery figure {
+  border-color: var(--editorial-rule);
+  border-radius: 0;
+  background: transparent;
 }
 
 :root:not([data-style]) .process__step:hover,
