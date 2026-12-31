@@ -22,6 +22,30 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
     },
     click() { this.clickHandler(); }
   }));
+  const processCards = ["Plan", "Execute", "Revise", "Deliver"].map((title) => {
+    const makeFace = () => ({
+      attributes: {},
+      setAttribute(name, value) { this.attributes[name] = value; }
+    });
+    const front = makeFace();
+    front.querySelector = () => ({ textContent: title });
+    const back = makeFace();
+    const toggle = {
+      hidden: true, attributes: {}, textContent: "",
+      setAttribute(name, value) { this.attributes[name] = value; },
+      getAttribute(name) { return this.attributes[name]; },
+      addEventListener(name, callback) { if (name === "click") this.clickHandler = callback; },
+      click() { this.clickHandler(); }
+    };
+    const classes = new Set();
+    return {
+      front, back, toggle, classes,
+      classList: { toggle(name, active) { if (active) classes.add(name); else classes.delete(name); } },
+      querySelector(selector) {
+        return { "[data-process-front]": front, "[data-process-back]": back, "[data-process-toggle]": toggle }[selector];
+      }
+    };
+  });
   const highlightFolders = Array.from({ length: 4 }, () => ({ open: true }));
   const stylePicker = { hidden: true, scrollIntoView() {} };
   const openStyleButtons = [0, 1].map(() => ({
@@ -69,6 +93,7 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
       if (selector === "[data-style-open]") return openStyleButtons;
       if (selector === "[data-style-surprise]") return [surpriseButton];
       if (selector === ".highlights .highlight") return highlightFolders;
+      if (selector === "[data-process-card]") return processCards;
       return selector === "[data-portfolio-style]" ? styleButtons : [];
     },
   };
@@ -81,10 +106,38 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
   vm.runInContext(bootstrap, context);
   vm.runInContext(script, context);
   return {
-    document, button, attributes, warnings, styleButtons, highlightFolders, surpriseButton, stylePicker, openStyleButtons,
+    document, button, attributes, warnings, styleButtons, highlightFolders, processCards, surpriseButton, stylePicker, openStyleButtons,
     click: () => click(), saved: () => savedTheme, savedStyle: () => savedStyle
   };
 }
+
+test("process cards flip and reset when switching to minimal", () => {
+  const page = loadPage(null);
+  const card = page.processCards[0];
+  assert.equal(card.toggle.hidden, false);
+  card.toggle.click();
+  assert.equal(card.toggle.attributes["aria-pressed"], "true");
+  assert.equal(card.front.attributes["aria-hidden"], "true");
+  assert.equal(card.back.attributes["aria-hidden"], "false");
+  assert.equal(card.toggle.textContent, "See Plan details");
+  assert.equal(card.classes.has("process__step--flipped"), true);
+  page.styleButtons[2].click();
+  assert.equal(card.toggle.hidden, true);
+  assert.equal(card.toggle.attributes["aria-pressed"], "false");
+  assert.equal(card.front.attributes["aria-hidden"], "false");
+  assert.equal(card.back.attributes["aria-hidden"], "true");
+  assert.equal(card.classes.has("process__step--flipped"), false);
+  page.styleButtons[0].click();
+  assert.equal(card.toggle.hidden, false);
+  card.toggle.click();
+  card.toggle.click();
+  assert.equal(card.toggle.attributes["aria-pressed"], "false");
+});
+
+test("minimal starts with process visuals unavailable", () => {
+  const page = loadPage(null, false, "minimal");
+  assert.ok(page.processCards.every((card) => card.toggle.hidden));
+});
 
 test("theme toggle switches between light and dark and saves the choice", () => {
   const page = loadPage(null);
@@ -319,6 +372,7 @@ test("results ticker duplicates content accessibly without a pause button", () =
     }
   };
   const document = {
+    documentElement: { dataset: {} },
     querySelector(selector) { return selector === ".highlights" ? highlights : null; },
     querySelectorAll() { return []; }
   };

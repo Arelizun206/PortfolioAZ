@@ -15,6 +15,18 @@ on later visits. Without JavaScript, the original design remains available.
 Each palette gives the portrait its own treatment: an editorial photo for
 Creative, a photo-booth print for Bold, and a quiet circle for Calm.
 
+The original look combines editorial headings and understated card details with
+its existing colors and backgrounds. In the original, Creative, and Bold looks,
+the How I work cards can be flipped using their buttons to reveal simple
+illustrations. Calm & minimal keeps the text-only cards. The buttons work with
+keyboard and touch, and reduced-motion preferences remove the flip animation.
+The text remains available when JavaScript is disabled.
+
+To replace a process illustration with a photo or logo, upload an image to the
+repository and replace the corresponding `<svg>` inside `.process__back` in
+`index.html` with an `<img src="path/to/image.jpg" alt="Description">`.
+Keep the surrounding caption, card, and button in place.
+
 Calm & minimal uses a right-pointing logo mark.
 
 Bold & energetic pairs its original deep teal and gold with champagne, moss,

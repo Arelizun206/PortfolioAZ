@@ -687,6 +687,84 @@ h3 {
   color: var(--color-ink-soft);
 }
 
+.process__step {
+  display: flex;
+  flex-direction: column;
+  perspective: 1000px;
+}
+
+.process__flip {
+  display: grid;
+  flex: 1;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.process__step--flipped .process__flip {
+  transform: rotateY(180deg);
+}
+
+.process__face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.process__back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.process__back svg,
+.process__back img {
+  width: min(96px, 60%);
+  height: auto;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.process__toggle {
+  align-self: flex-start;
+  margin-top: var(--space-6);
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.process__toggle[hidden] {
+  display: none;
+}
+
+[data-style="creative"] .process__back,
+[data-style="creative"] .process__toggle {
+  color: #292921;
+}
+
+[data-theme="dark"][data-style="bold"] .process__step h3,
+[data-theme="dark"][data-style="bold"] .process__step p {
+  color: #F7F4EE;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process__flip {
+    transition: none;
+  }
+}
+
 /* Case study cards */
 .case-grid {
   display: grid;
@@ -1459,6 +1537,47 @@ h3 {
   grid-template-columns: 1.2fr 0.8fr;
   gap: var(--space-16);
   align-items: center;
+}
+
+:root:not([data-style]) .hero__edition {
+  display: block;
+  width: fit-content;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-blush);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+:root:not([data-style]) .highlight__value {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+:root:not([data-style]) .highlight__value::after {
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin-top: var(--space-3);
+  background: var(--color-blush);
+  content: "";
+}
+
+:root:not([data-style]) .case__trigger {
+  border-top: 3px solid var(--color-blush);
+}
+
+:root:not([data-style]) .case__trigger h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+}
+
+:root:not([data-style]) .process__step:hover,
+:root:not([data-style]) .case:hover,
+:root:not([data-style]) .case:focus-within {
+  box-shadow: var(--shadow-card);
 }
 
 .hero .lead {
