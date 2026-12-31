@@ -36,8 +36,8 @@
       console.warn("Could not load saved portfolio preferences.", error);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=video-carousel-stories-v2">
-  <script src="style.js?v=video-carousel-stories-v2" defer></script>
+  <link rel="stylesheet" href="style.css?v=photo-style-carousels-v1">
+  <script src="style.js?v=photo-style-carousels-v1" defer></script>
 </head>
 <body>
 
@@ -535,7 +535,8 @@
                 <span>Stories</span>
                 <span class="case-dialog__stories-action">View stories</span>
               </summary>
-              <div class="case-dialog__stories-grid">
+              <div class="case-dialog__stories-carousel" data-stories-carousel>
+              <div class="case-dialog__stories-grid" id="dining-stories-list">
                 <figure>
                   <img src="Stories/IMG_1110.PNG" alt="Campuswide orange ban campaign story" loading="lazy">
                   <figcaption>Campuswide orange ban</figcaption>
@@ -568,6 +569,12 @@
                   <img src="Stories/IMG_1117.PNG" alt="Campus Dining text feedback information table story" loading="lazy">
                   <figcaption>Text feedback info table</figcaption>
                 </figure>
+              </div>
+              <div class="case-dialog__stories-controls" data-stories-controls hidden>
+                <button type="button" data-stories-previous aria-controls="dining-stories-list" aria-label="Previous story">&larr;</button>
+                <p data-stories-status role="status" aria-live="polite"></p>
+                <button type="button" data-stories-next aria-controls="dining-stories-list" aria-label="Next story">&rarr;</button>
+              </div>
               </div>
             </details>
           </template>

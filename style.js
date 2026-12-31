@@ -3,6 +3,30 @@
 (function () {
   "use strict";
 
+  function enableCarouselNavigation(carousel, previous, next) {
+    var touchStart = null;
+    carousel.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        if (event.key === "ArrowLeft") previous();
+        else next();
+      }
+    });
+    carousel.addEventListener("touchstart", function (event) {
+      touchStart = { x: event.changedTouches[0].clientX, y: event.changedTouches[0].clientY };
+    }, { passive: true });
+    carousel.addEventListener("touchend", function (event) {
+      if (!touchStart) return;
+      var dx = event.changedTouches[0].clientX - touchStart.x;
+      var dy = event.changedTouches[0].clientY - touchStart.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx > 0) previous();
+        else next();
+      }
+      touchStart = null;
+    }, { passive: true });
+  }
+
   var themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
     function updateThemeToggle() {
@@ -158,14 +182,21 @@
         videoStatus.textContent = (videoIndex + 1) + " / " + videoSlides.length;
       }
 
-      videoPrevious.addEventListener("click", function () {
+      function previousVideo() {
+        var moveFocus = document.activeElement && videoSlides[videoIndex].contains(document.activeElement);
         videoIndex = (videoIndex + videoSlides.length - 1) % videoSlides.length;
         updateVideoCarousel();
-      });
-      videoNext.addEventListener("click", function () {
+        if (moveFocus) videoPrevious.focus();
+      }
+      function nextVideo() {
+        var moveFocus = document.activeElement && videoSlides[videoIndex].contains(document.activeElement);
         videoIndex = (videoIndex + 1) % videoSlides.length;
         updateVideoCarousel();
-      });
+        if (moveFocus) videoNext.focus();
+      }
+      videoPrevious.addEventListener("click", previousVideo);
+      videoNext.addEventListener("click", nextVideo);
+      enableCarouselNavigation(videoCarousel, previousVideo, nextVideo);
       videoSlides.forEach(function (slide, index) {
         slide.querySelector(".video-card").addEventListener("click", function (event) {
           if (document.documentElement.dataset.style === "bold" && index !== videoIndex) {
@@ -211,6 +242,37 @@
         dialogTitle.textContent = title.textContent;
         dialogDescription.textContent = description.textContent;
         dialogGallery.replaceChildren(galleryTemplate.content.cloneNode(true));
+        var stories = dialogGallery.querySelector("[data-stories-carousel]");
+        if (stories) {
+          var storySlides = Array.from(stories.querySelectorAll(".case-dialog__stories-grid > figure"));
+          var storyControls = stories.querySelector("[data-stories-controls]");
+          var storyStatus = stories.querySelector("[data-stories-status]");
+          var storyIndex = 0;
+
+          function showStory(index) {
+            storyIndex = (index + storySlides.length) % storySlides.length;
+            storySlides.forEach(function (slide, i) {
+              slide.dataset.storyPosition = i === storyIndex ? "current" :
+                i === (storyIndex + storySlides.length - 1) % storySlides.length ? "previous" :
+                i === (storyIndex + 1) % storySlides.length ? "next" : "hidden";
+              if (i === storyIndex) slide.removeAttribute("aria-hidden");
+              else slide.setAttribute("aria-hidden", "true");
+            });
+            storyStatus.textContent = (storyIndex + 1) + " / " + storySlides.length;
+          }
+
+          function previousStory() { showStory(storyIndex - 1); }
+          function nextStory() { showStory(storyIndex + 1); }
+          stories.querySelector("[data-stories-previous]").addEventListener("click", previousStory);
+          stories.querySelector("[data-stories-next]").addEventListener("click", nextStory);
+          enableCarouselNavigation(stories, previousStory, nextStory);
+          stories.setAttribute("role", "region");
+          stories.setAttribute("aria-roledescription", "carousel");
+          stories.setAttribute("aria-label", "Campus dining stories");
+          stories.classList.add("case-dialog__stories-carousel--ready");
+          storyControls.hidden = false;
+          showStory(0);
+        }
         caseDialog.showModal();
         caseDialog.querySelector(".case-dialog__close").focus();
       });
