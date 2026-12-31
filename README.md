@@ -46,7 +46,7 @@ Short-form video appears in a cinema-inspired carousel with neighboring previews
 Subtly textured matte teal backgrounds and restrained champagne trim bring the
 video, projects, and skills sections together with the photo-booth portrait.
 Use the arrows on either side to switch videos; a counter shows the current position.
-Open the centered video on Instagram.
+Open a linked centered video on Instagram.
 The original video grid remains available in other palettes and without JavaScript.
 Skills are grouped with social media and content first in every palette; Bold
 uses a cinema-credits-inspired treatment with champagne dividers.
@@ -88,7 +88,10 @@ address such as `mailto:name@example.com`, or a phone number such as
 `tel:+15551234567`. Use descriptive link text and keep the image's `alt`
 description meaningful.
 
-The video cards are already links; replace their placeholder `href="#"` with
-the video URL. Project cards are buttons that open their image galleries, so
+To link an unlinked video card, add `href="https://example.com/video"` to its
+`<a class="video-card">` tag, replacing the example URL with the official video
+URL. You can also link text directly to a video without uploading an image;
+some platforms provide embed code to display a video without a separate image.
+Project cards are buttons that open their image galleries, so
 don't wrap them in another link. To make a project card navigate somewhere,
 change its button to an anchor and give it the destination URL.
