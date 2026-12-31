@@ -193,6 +193,7 @@ test("video carousel wraps, selects bold previews, and remains usable across sty
     const link = element();
     const title = { textContent: `Video ${index + 1}` };
     slide.querySelector = (selector) => selector === ".video-card" ? link : title;
+    slide.contains = (node) => node === link;
     slide.link = link;
     return slide;
   });
@@ -212,6 +213,8 @@ test("video carousel wraps, selects bold previews, and remains usable across sty
     querySelector: (selector) => selector === "[data-video-carousel]" ? carousel : null,
     querySelectorAll: () => []
   };
+  let nextFocused = false;
+  next.focus = () => { nextFocused = true; };
   vm.runInNewContext(script, { document });
   assert.equal(controls.hidden, false);
   assert.equal(slides[0].dataset.videoPosition, "current");
@@ -225,6 +228,11 @@ test("video carousel wraps, selects bold previews, and remains usable across sty
   assert.equal(prevented, true);
   assert.equal(slides[1].dataset.videoPosition, "current");
   assert.equal(slides[1].attributes["aria-hidden"], undefined);
+  document.activeElement = slides[1].link;
+  carousel.handlers.keydown({ key: "ArrowRight", preventDefault() {} });
+  assert.equal(nextFocused, true);
+  assert.equal(status.textContent, "3 / 6");
+  document.activeElement = null;
   for (const style of ["minimal", "creative", undefined, "bold"]) {
     document.documentElement.dataset.style = style;
     next.click();
@@ -247,6 +255,65 @@ test("campus dining gallery includes all Stories images in an expandable section
   for (const image of images) {
     assert.ok(gallery.includes(`src="Stories/${image}"`), `${image} is missing from Stories`);
   }
+});
+
+test("Stories carousel wraps and exposes only the current story", () => {
+  function element() {
+    return {
+      dataset: {}, attributes: {}, handlers: {},
+      setAttribute(name, value) { this.attributes[name] = value; },
+      removeAttribute(name) { delete this.attributes[name]; },
+      addEventListener(name, callback) { this.handlers[name] = callback; },
+      click() { this.handlers.click(); },
+      focus() {}
+    };
+  }
+  const slides = Array.from({ length: 8 }, element);
+  const controls = element(), previous = element(), next = element(), status = element();
+  const stories = element();
+  stories.classList = { add() {} };
+  stories.querySelectorAll = () => slides;
+  stories.querySelector = (selector) => ({
+    "[data-stories-controls]": controls, "[data-stories-status]": status,
+    "[data-stories-previous]": previous, "[data-stories-next]": next
+  })[selector];
+  const gallery = { replaceChildren() {}, querySelector: () => stories };
+  const close = element();
+  const dialog = element();
+  dialog.showModal = () => {};
+  dialog.querySelector = (selector) => ({
+    ".case-dialog__context": {}, "#case-dialog-title": {}, ".case-dialog__description": {},
+    ".case-dialog__gallery": gallery, ".case-dialog__close": close
+  })[selector];
+  const trigger = element();
+  trigger.closest = () => ({ querySelector: () => ({ content: { cloneNode() {} } }) });
+  trigger.querySelector = () => ({ textContent: "Project" });
+  const document = {
+    documentElement: { dataset: {} },
+    querySelector: (selector) => selector === ".case-dialog" ? dialog : null,
+    querySelectorAll: (selector) => selector === ".case__trigger" ? [trigger] : []
+  };
+  vm.runInNewContext(script, { document });
+  trigger.click();
+  assert.equal(controls.hidden, false);
+  assert.equal(status.textContent, "1 / 8");
+  assert.equal(slides[7].dataset.storyPosition, "previous");
+  previous.click();
+  assert.equal(status.textContent, "8 / 8");
+  assert.equal(slides[7].attributes["aria-hidden"], undefined);
+  assert.equal(slides[0].attributes["aria-hidden"], "true");
+  next.click();
+  assert.equal(status.textContent, "1 / 8");
+  let prevented = false;
+  stories.handlers.keydown({ key: "ArrowRight", preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(status.textContent, "2 / 8");
+  stories.handlers.touchstart({ changedTouches: [{ clientX: 100, clientY: 10 }] });
+  stories.handlers.touchend({ changedTouches: [{ clientX: 20, clientY: 15 }] });
+  assert.equal(status.textContent, "3 / 8");
+  stories.handlers.touchstart({ changedTouches: [{ clientX: 100, clientY: 10 }] });
+  stories.handlers.touchend({ changedTouches: [{ clientX: 20, clientY: 110 }] });
+  assert.equal(status.textContent, "3 / 8");
 });
 
 test("bold video carousel uses a taller phone and side navigation", () => {

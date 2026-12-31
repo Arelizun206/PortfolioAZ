@@ -47,8 +47,10 @@ Subtly textured matte teal backgrounds and restrained champagne trim bring the
 video, projects, and skills sections together with the photo-booth portrait.
 Use the arrows on either side to switch videos; a counter shows the current position.
 Open a linked centered video on Instagram.
-Other palettes use a simple one-video carousel. Without JavaScript, the
-video grid remains available.
+Other palettes show the current video with neighboring previews and side
+arrows, like the original photography carousel. The video carousel also
+supports arrow keys and swiping. Without JavaScript, the video grid remains
+available.
 Skills are grouped with social media and content first in every palette; Bold
 uses a cinema-credits-inspired treatment with champagne dividers.
 
@@ -68,8 +70,9 @@ Key results appear as labeled file folders that expand inline when clicked.
 Softer shadows and flatter cards keep the editorial details harmonious. The
 stats stay collapsed to their tabs only in Creative & warm.
 
-The Campus dining accounts project includes a clickable Stories preview
-inside its gallery.
+The Campus dining accounts project includes a clickable Stories preview inside
+its gallery. Open it to browse the Stories carousel with its side arrows, arrow
+keys, or swipes.
 
 ## Adding links
 
