@@ -934,20 +934,44 @@ h3 {
 
 .case-dialog__stories {
   grid-column: 1 / -1;
-  border-block: 1px solid currentColor;
 }
 
 .case-dialog__stories summary {
-  padding: var(--space-4) 0;
+  display: block;
+  width: min(100%, 220px);
+  overflow: hidden;
+  border: 1px solid currentColor;
   font-weight: 700;
   cursor: pointer;
+}
+
+.case-dialog__stories summary::-webkit-details-marker {
+  display: none;
+}
+
+.case-dialog__gallery .case-dialog__stories-preview {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.case-dialog__stories summary span {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+}
+
+.case-dialog__stories summary .case-dialog__stories-action {
+  padding-top: 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
 }
 
 .case-dialog__stories-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: var(--space-4);
-  padding-bottom: var(--space-4);
+  padding-block: var(--space-4);
 }
 
 /* Video cards */

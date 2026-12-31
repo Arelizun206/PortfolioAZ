@@ -68,7 +68,7 @@ Key results appear as labeled file folders that expand inline when clicked.
 Softer shadows and flatter cards keep the editorial details harmonious. The
 stats stay collapsed to their tabs only in Creative & warm.
 
-The Campus dining accounts project includes an expandable Stories section
+The Campus dining accounts project includes a clickable Stories preview
 inside its gallery.
 
 ## Adding links
