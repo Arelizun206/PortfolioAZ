@@ -932,6 +932,24 @@ h3 {
   font-size: var(--text-sm);
 }
 
+.case-dialog__stories {
+  grid-column: 1 / -1;
+  border-block: 1px solid currentColor;
+}
+
+.case-dialog__stories summary {
+  padding: var(--space-4) 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.case-dialog__stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
 /* Video cards */
 .video-grid {
   display: grid;
@@ -951,6 +969,39 @@ h3 {
 
 .video-carousel__controls[hidden] {
   display: none;
+}
+
+.video-carousel--ready .video-grid {
+  grid-template-columns: minmax(0, 280px);
+  justify-content: center;
+}
+
+.video-carousel--ready .video-grid > li {
+  display: none;
+}
+
+.video-carousel--ready .video-grid > li[data-video-position="current"] {
+  display: block;
+}
+
+.video-carousel__controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.video-carousel__controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
 }
 
 .section--dark .video-card {
@@ -2841,6 +2892,7 @@ h3 {
 }
 
 [data-style="bold"] .video-carousel--ready .video-grid > li {
+  display: block;
   grid-area: 1 / 1;
   min-width: 0;
   visibility: hidden;

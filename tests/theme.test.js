@@ -178,7 +178,7 @@ test("theme toggle switches between light and dark and saves the choice", () => 
   assert.equal(page.saved(), "light");
 });
 
-test("bold video carousel wraps, selects previews, and restores the grid for other styles", () => {
+test("video carousel wraps, selects bold previews, and remains usable across styles", () => {
   function element() {
     return {
       dataset: {}, attributes: {}, handlers: {},
@@ -188,7 +188,7 @@ test("bold video carousel wraps, selects previews, and restores the grid for oth
       click(event = {}) { this.handlers.click(event); }
     };
   }
-  const slides = Array.from({ length: 4 }, (_, index) => {
+  const slides = Array.from({ length: 6 }, (_, index) => {
     const slide = element();
     const link = element();
     const title = { textContent: `Video ${index + 1}` };
@@ -200,7 +200,6 @@ test("bold video carousel wraps, selects previews, and restores the grid for oth
   const previous = element();
   const next = element();
   const status = element();
-  const picker = element();
   const carousel = element();
   carousel.classList = { add() {} };
   carousel.querySelectorAll = () => slides;
@@ -211,28 +210,41 @@ test("bold video carousel wraps, selects previews, and restores the grid for oth
   const document = {
     documentElement: { dataset: { style: "bold" } },
     querySelector: (selector) => selector === "[data-video-carousel]" ? carousel : null,
-    querySelectorAll: (selector) => selector === "[data-portfolio-style], [data-style-surprise]" ? [picker] : []
+    querySelectorAll: () => []
   };
   vm.runInNewContext(script, { document });
   assert.equal(controls.hidden, false);
   assert.equal(slides[0].dataset.videoPosition, "current");
-  assert.equal(slides[3].dataset.videoPosition, "previous");
+  assert.equal(slides[5].dataset.videoPosition, "previous");
   previous.click();
-  assert.equal(slides[3].dataset.videoPosition, "current");
+  assert.equal(slides[5].dataset.videoPosition, "current");
   next.click();
-  assert.equal(status.textContent, "1 / 4");
+  assert.equal(status.textContent, "1 / 6");
   let prevented = false;
   slides[1].link.click({ preventDefault() { prevented = true; } });
   assert.equal(prevented, true);
   assert.equal(slides[1].dataset.videoPosition, "current");
   assert.equal(slides[1].attributes["aria-hidden"], undefined);
-  document.documentElement.dataset.style = "minimal";
-  picker.click();
-  assert.equal(controls.hidden, true);
-  for (const slide of slides) {
-    assert.equal(slide.dataset.videoPosition, undefined);
-    assert.equal(slide.attributes["aria-hidden"], undefined);
-    assert.equal(slide.link.attributes.tabindex, undefined);
+  for (const style of ["minimal", "creative", undefined, "bold"]) {
+    document.documentElement.dataset.style = style;
+    next.click();
+    const current = slides.findIndex((slide) => slide.dataset.videoPosition === "current");
+    assert.equal(controls.hidden, false);
+    assert.equal(slides[current].attributes["aria-hidden"], undefined);
+    assert.equal(slides[current].link.attributes.tabindex, undefined);
+    for (const slide of slides.filter((_, index) => index !== current)) {
+      assert.equal(slide.attributes["aria-hidden"], "true");
+      assert.equal(slide.link.attributes.tabindex, "-1");
+    }
+  }
+});
+
+test("campus dining gallery includes all Stories images in an expandable section", () => {
+  const gallery = html.match(/<h3>Campus dining accounts<\/h3>[\s\S]*?<template class="case__gallery">([\s\S]*?)<\/template>/)[1];
+  assert.match(gallery, /<details class="case-dialog__stories">\s*<summary>Stories<\/summary>/);
+  const images = fs.readdirSync(path.join(root, "Stories")).filter((name) => /\.png$/i.test(name));
+  for (const image of images) {
+    assert.ok(gallery.includes(`src="Stories/${image}"`), `${image} is missing from Stories`);
   }
 });
 
