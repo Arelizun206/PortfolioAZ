@@ -13,9 +13,7 @@ the header or hero opens a palette chooser, including a surprise option.
 Visitors' selections are saved in browser storage when available and restored
 on later visits. Without JavaScript, the original design remains available.
 Each palette gives the portrait its own treatment: an editorial photo for
-Creative, a photo-booth-inspired frame and strip for Bold, and a quiet circle for Calm.
-The Bold strip repeats the existing portrait; its extra image elements can be
-replaced with different portraits later.
+Creative, a photo-booth print for Bold, and a quiet circle for Calm.
 
 The original look combines editorial headings and understated card details with
 its existing colors and backgrounds. In the original, Creative, and Bold looks,
@@ -44,8 +42,8 @@ Project cards use a champagne-trimmed premiere-poster treatment against a
 deep teal backdrop, and galleries open in a receipt-inspired layout in both
 light and dark mode.
 Short-form video appears in a cinema-inspired carousel with neighboring previews.
-Matte teal backgrounds and restrained champagne trim bring the video, projects,
-and skills sections together with the photo-booth portrait.
+Subtly textured matte teal backgrounds and restrained champagne trim bring the
+video, projects, and skills sections together with the photo-booth portrait.
 Use the arrows on either side to switch videos; a counter shows the current position.
 Open the centered video on Instagram.
 The original video grid remains available in other palettes and without JavaScript.
