@@ -70,9 +70,8 @@ Key results appear as labeled file folders that expand inline when clicked.
 Softer shadows and flatter cards keep the editorial details harmonious. The
 stats stay collapsed to their tabs only in Creative & warm.
 
-The Campus dining accounts project includes a clickable Stories preview inside
-its gallery. Open it to browse the Stories carousel with its side arrows, arrow
-keys, or swipes.
+The Campus dining accounts project shows a Stories carousel at the top of its
+gallery. Browse it with its side arrows, arrow keys, or swipes.
 
 ## Adding links
 

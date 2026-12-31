@@ -247,10 +247,9 @@ test("video carousel wraps, selects bold previews, and remains usable across sty
   }
 });
 
-test("campus dining gallery includes all Stories images in an expandable section", () => {
+test("campus dining gallery opens with a carousel of all Stories images", () => {
   const gallery = html.match(/<h3>Campus dining accounts<\/h3>[\s\S]*?<template class="case__gallery">([\s\S]*?)<\/template>/)[1];
-  assert.match(gallery, /<details class="case-dialog__stories">[\s\S]*?<summary>[\s\S]*?<img class="case-dialog__stories-preview"[^>]+alt=""/);
-  assert.match(gallery, /<span>Stories<\/span>/);
+  assert.match(gallery, /^\s*<section class="case-dialog__stories">\s*<h4>Stories<\/h4>\s*<div[^>]+data-stories-carousel>/);
   const images = fs.readdirSync(path.join(root, "Stories")).filter((name) => /\.png$/i.test(name));
   for (const image of images) {
     assert.ok(gallery.includes(`src="Stories/${image}"`), `${image} is missing from Stories`);
