@@ -222,11 +222,11 @@ test("bold video carousel uses a taller phone and side navigation", () => {
   assert.match(css, /\[data-style="bold"\] \.video-carousel__controls \[data-video-next\]\s*\{[^}]*right:\s*0/);
 });
 
-test("Bold & energetic video carousel keeps its cinema details with a refined finish", () => {
+test("Bold & energetic video carousel keeps its cinema details with a matte finish", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="bold"\] #video \.section__header\s*\{[^}]*border:\s*1px solid #B39F84/);
+  assert.match(css, /\[data-style="bold"\] #video \.section__header\s*\{[^}]*border-block:/);
   assert.match(css, /\[data-style="bold"\] \.video-carousel--ready\s*\{[^}]*background:\s*#0C0C00/);
-  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \[data-video-position="current"\] \.video-card__screen\s*\{[^}]*border:\s*6px solid #B39F84;[^}]*border-bottom-width:\s*12px/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \[data-video-position="current"\] \.video-card__screen\s*\{[^}]*border:\s*2px solid #867964/);
   assert.match(css, /\[data-style="bold"\] \.video-carousel--ready \[data-video-position="current"\] \.video-card__title\s*\{[^}]*display:\s*block/);
 });
 
@@ -242,9 +242,11 @@ test("Bold & energetic has restrained luxury details in both themes only", () =>
 
 test("Bold & energetic frames its portrait as a photo-booth print and keeps video accents teal", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="bold"\] \.hero__photo::before,[\s\S]*?\[data-style="bold"\] \.hero__photo::after\s*\{[^}]*repeating-linear-gradient/);
-  assert.match(css, /\[data-style="bold"\] \.hero__caption::before\s*\{[^}]*content:\s*"Photo booth · 01"/);
-  assert.match(css, /\[data-style="bold"\] #video\s*\{[^}]*#061F1D/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo::before\s*\{[^}]*content:\s*"PHOTO BOOTH"/);
+  assert.equal((html.match(/class="hero__strip-repeat"/g) || []).length, 2);
+  assert.match(css, /\.hero__photo \.hero__strip-repeat\s*\{[^}]*display:\s*none/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo img\s*\{[^}]*display:\s*block/);
+  assert.match(css, /\[data-style="bold"\] #video\s*\{[^}]*background-image:\s*none/);
   assert.match(css, /\[data-style="bold"\] \.video-carousel__controls button\s*\{[^}]*background:\s*#18352E/);
 });
 
@@ -321,10 +323,10 @@ test("Bold video and work sections keep their wording and share a luxe cinema fi
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(html, /<p class="eyebrow">Video<\/p>\s*<h2 id="video-title">Short-form video<\/h2>/);
   assert.match(html, /<p class="eyebrow">A few examples of my work<\/p>\s*<h2 id="work-title">Campaigns and content<\/h2>/);
-  assert.match(css, /\[data-style="bold"\] #work\s*\{[^}]*linear-gradient\(180deg, #092D2B, #101A17\)/);
+  assert.match(css, /\[data-style="bold"\] #work\s*\{[^}]*background-image:\s*none/);
   assert.match(css, /\[data-style="bold"\] #work \.section__header h2\s*\{[^}]*color:\s*#F7F4EE/);
   assert.match(css, /\[data-style="bold"\] \.case:nth-child\(even\) \.case__context\s*\{[^}]*background:\s*transparent/);
-  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready\s*\{[^}]*background-image:\s*radial-gradient/);
+  assert.match(css, /\[data-style="bold"\] \.video-carousel--ready\s*\{[^}]*box-shadow:\s*none/);
 });
 
 test("skills prioritize social media across palettes with Bold-only cinema credits", () => {
@@ -332,7 +334,7 @@ test("skills prioritize social media across palettes with Bold-only cinema credi
   const skills = html.match(/<section class="section" id="skills"[\s\S]*?<\/section>/)[0];
   assert.match(skills, /50\+ campus events, helping grow audience interaction by 246%/);
   assert.match(skills, /Social media &amp; content[\s\S]*?Social media strategy[\s\S]*?Research, data &amp; digital tools[\s\S]*?Data management[\s\S]*?Languages[\s\S]*?Memberships &amp; interests/);
-  assert.match(css, /\[data-style="bold"\] #skills\s*\{[^}]*background-image:[^}]*linear-gradient/);
+  assert.match(css, /\[data-style="bold"\] #skills\s*\{[^}]*background-image:\s*none/);
   assert.match(css, /\[data-style="bold"\] #skills \.skill-category\s*\{[^}]*border-block:/);
   assert.doesNotMatch(css, /\[data-style="minimal"\] #skills \.skill-category/);
 });
@@ -669,8 +671,8 @@ test("portrait styling is specific to each palette", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\.hero__photo\s*\{[^}]*border-radius:\s*50%/);
   assert.match(css, /\[data-style="creative"\] \.hero__caption\s*\{[^}]*font-family:[^}]*cursive/);
-  assert.match(css, /\[data-style="bold"\] \.hero__photo\s*\{[^}]*border:\s*1px solid #D8CEBD/);
-  assert.match(css, /\[data-style="bold"\] \.hero__photo a\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*5/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo\s*\{[^}]*border:\s*1px solid #867964/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo a\s*\{[^}]*display:\s*grid/);
   assert.match(css, /\[data-style="minimal"\] \.hero__photo\s*\{[^}]*box-shadow:\s*none/);
 });
 
@@ -721,7 +723,7 @@ test("Bold & energetic balances its original teal and gold with reference accent
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\]\s*\{[^}]*--color-prussian-blue:\s*#092D2B;[^}]*--color-warm-mocha:\s*#85520D;[^}]*--color-blue:\s*#285F59;[^}]*--color-blush:\s*#D5B56D/);
   assert.match(css, /\.style-quiz__swatch--bold\s*\{[^}]*#092D2B[^}]*#D5B56D/);
-  assert.match(css, /\[data-style="bold"\] \.case::before\s*\{[^}]*#672322[^}]*#B39F84/);
+  assert.match(css, /\[data-style="bold"\] \.case::before\s*\{[^}]*background:\s*#B39F84/);
   assert.match(css, /\[data-theme="dark"\]\[data-style="bold"\]\s*\{[^}]*--color-cream:\s*#0C0C00/);
 });
 
