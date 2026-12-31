@@ -111,27 +111,41 @@ function loadPage(savedTheme, storageBlocked = false, savedStyle = null, random 
   };
 }
 
-test("process cards flip and reset when switching to minimal", () => {
+test("process cards start with visuals and flip to details", () => {
+  const page = loadPage(null);
+  for (const [index, title] of ["Plan", "Execute", "Revise", "Deliver"].entries()) {
+    const card = page.processCards[index];
+    assert.equal(card.toggle.hidden, false);
+    assert.equal(card.toggle.attributes["aria-pressed"], "true");
+    assert.equal(card.front.attributes["aria-hidden"], "true");
+    assert.equal(card.back.attributes["aria-hidden"], "false");
+    assert.equal(card.toggle.textContent, `See ${title} details`);
+    card.toggle.click();
+    assert.equal(card.toggle.attributes["aria-pressed"], "false");
+    assert.equal(card.front.attributes["aria-hidden"], "false");
+    assert.equal(card.back.attributes["aria-hidden"], "true");
+    assert.equal(card.toggle.textContent, `See ${title} visual`);
+    card.toggle.click();
+    assert.equal(card.classes.has("process__step--flipped"), true);
+  }
+});
+
+test("process cards switch between visual-first looks and text-only minimal", () => {
   const page = loadPage(null);
   const card = page.processCards[0];
-  assert.equal(card.toggle.hidden, false);
-  card.toggle.click();
-  assert.equal(card.toggle.attributes["aria-pressed"], "true");
-  assert.equal(card.front.attributes["aria-hidden"], "true");
-  assert.equal(card.back.attributes["aria-hidden"], "false");
-  assert.equal(card.toggle.textContent, "See Plan details");
-  assert.equal(card.classes.has("process__step--flipped"), true);
   page.styleButtons[2].click();
   assert.equal(card.toggle.hidden, true);
   assert.equal(card.toggle.attributes["aria-pressed"], "false");
   assert.equal(card.front.attributes["aria-hidden"], "false");
   assert.equal(card.back.attributes["aria-hidden"], "true");
   assert.equal(card.classes.has("process__step--flipped"), false);
-  page.styleButtons[0].click();
-  assert.equal(card.toggle.hidden, false);
-  card.toggle.click();
-  card.toggle.click();
-  assert.equal(card.toggle.attributes["aria-pressed"], "false");
+  for (const index of [0, 1, 3]) {
+    page.styleButtons[index].click();
+    assert.equal(card.toggle.hidden, false);
+    assert.equal(card.toggle.attributes["aria-pressed"], "true");
+    assert.equal(card.front.attributes["aria-hidden"], "true");
+    assert.equal(card.back.attributes["aria-hidden"], "false");
+  }
 });
 
 test("minimal starts with process visuals unavailable", () => {

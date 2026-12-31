@@ -17,8 +17,8 @@ Creative, a photo-booth print for Bold, and a quiet circle for Calm.
 
 The original look combines editorial headings and understated card details with
 its existing colors and backgrounds. In the original, Creative, and Bold looks,
-the How I work cards can be flipped using their buttons to reveal simple
-illustrations. Calm & minimal keeps the text-only cards. The buttons work with
+the How I work cards show simple illustrations first and can be flipped using
+their buttons to reveal the descriptions. Calm & minimal keeps the text-only cards. The buttons work with
 keyboard and touch, and reduced-motion preferences remove the flip animation.
 The text remains available when JavaScript is disabled.
 

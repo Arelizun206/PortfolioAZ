@@ -42,7 +42,7 @@
   function updateProcessCards() {
     var isMinimal = document.documentElement.dataset.style === "minimal";
     processCards.forEach(function (card) {
-      if (isMinimal) setProcessCard(card, false);
+      setProcessCard(card, !isMinimal);
       card.querySelector("[data-process-toggle]").hidden = isMinimal;
     });
   }
