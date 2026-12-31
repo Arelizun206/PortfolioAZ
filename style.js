@@ -136,26 +136,13 @@
       var videoIndex = 0;
 
       function updateVideoCarousel() {
-        var isBold = document.documentElement.dataset.style === "bold";
-        videoControls.hidden = !isBold;
-        if (isBold) {
-          videoCarousel.setAttribute("role", "region");
-          videoCarousel.setAttribute("aria-roledescription", "carousel");
-          videoCarousel.setAttribute("aria-label", "Short-form videos");
-        } else {
-          videoCarousel.removeAttribute("role");
-          videoCarousel.removeAttribute("aria-roledescription");
-          videoCarousel.removeAttribute("aria-label");
-        }
+        videoControls.hidden = false;
+        videoCarousel.setAttribute("role", "region");
+        videoCarousel.setAttribute("aria-roledescription", "carousel");
+        videoCarousel.setAttribute("aria-label", "Short-form videos");
 
         videoSlides.forEach(function (slide, index) {
           var link = slide.querySelector(".video-card");
-          if (!isBold) {
-            delete slide.dataset.videoPosition;
-            slide.removeAttribute("aria-hidden");
-            link.removeAttribute("tabindex");
-            return;
-          }
           var position = index === videoIndex ? "current" :
             index === (videoIndex + videoSlides.length - 1) % videoSlides.length ? "previous" :
             index === (videoIndex + 1) % videoSlides.length ? "next" : "hidden";
@@ -187,9 +174,6 @@
             updateVideoCarousel();
           }
         });
-      });
-      document.querySelectorAll("[data-portfolio-style], [data-style-surprise]").forEach(function (button) {
-        button.addEventListener("click", updateVideoCarousel);
       });
       videoCarousel.classList.add("video-carousel--ready");
       updateVideoCarousel();
