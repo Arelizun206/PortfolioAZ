@@ -3043,7 +3043,7 @@ h3 {
 
 [data-style="bold"] .video-carousel--ready {
   position: relative;
-  max-width: 720px;
+  max-width: 800px;
   margin-inline: auto;
   padding: var(--space-4);
   border: 1px solid #B39F84;
@@ -3054,7 +3054,7 @@ h3 {
 
 [data-style="bold"] .video-carousel--ready .video-grid {
   display: grid;
-  grid-template-columns: minmax(0, min(48vw, 250px));
+  grid-template-columns: minmax(0, min(60vw, 320px, 100% - 64px));
   justify-content: center;
   gap: 0;
   overflow: hidden;
