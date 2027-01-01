@@ -14,6 +14,8 @@ Visitors' selections are saved in browser storage when available and restored
 on later visits. Without JavaScript, the original design remains available.
 Each palette gives the portrait its own treatment: an editorial photo for
 Creative, a photo-booth print for Bold, and a quiet circle for Calm.
+Project cards use previews from the work itself; select a card to open its
+full gallery.
 
 The original look uses newspaper-inspired project cards and galleries, with a
 soft tint on the process cards and its existing section backgrounds intact.

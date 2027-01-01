@@ -244,8 +244,8 @@ h3 {
   background-color: var(--color-cream);
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-light-brown) 0,
-    var(--color-light-brown) 40px,
+    color-mix(in srgb, var(--color-light-brown) 45%, var(--color-cream)) 0,
+    color-mix(in srgb, var(--color-light-brown) 45%, var(--color-cream)) 40px,
     var(--color-cream) 40px,
     var(--color-cream) 80px
   );
@@ -804,11 +804,31 @@ h3 {
   outline-offset: -5px;
 }
 
+.case__preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+  background: var(--color-line);
+}
+
+.case__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.case__preview--waterworks img {
+  object-position: center bottom;
+}
+
 .case__action {
   display: flex;
   width: 100%;
   justify-content: space-between;
-  margin-top: var(--space-6);
+  margin-top: auto;
   padding-top: var(--space-3);
   border-top: 1px solid var(--color-line);
   color: var(--color-prussian-blue);
@@ -834,6 +854,10 @@ h3 {
 
 .case p:not(.case__context) {
   color: var(--color-ink-soft);
+}
+
+.case__trigger > p:not(.case__context) {
+  margin-bottom: var(--space-6);
 }
 
 .case-dialog {
@@ -2687,7 +2711,7 @@ h3 {
 }
 
 [data-style="creative"] #work {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath fill='%23bc9293' d='M24 7l2.8 8.6h9l-7.3 5.3 2.8 8.6-7.3-5.3-7.3 5.3 2.8-8.6-7.3-5.3h9z'/%3E%3Cpath fill='%23a9ac8c' d='M71 52l2.1 6.5h6.8l-5.5 4 2.1 6.5-5.5-4-5.5 4 2.1-6.5-5.5-4h6.8z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill-opacity='.35'%3E%3Cpath fill='%23bc9293' d='M24 7l2.8 8.6h9l-7.3 5.3 2.8 8.6-7.3-5.3-7.3 5.3 2.8-8.6-7.3-5.3h9z'/%3E%3Cpath fill='%23a9ac8c' d='M71 52l2.1 6.5h6.8l-5.5 4 2.1 6.5-5.5-4-5.5 4 2.1-6.5-5.5-4h6.8z'/%3E%3C/svg%3E");
   background-size: 96px 96px;
 }
 

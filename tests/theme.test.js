@@ -247,6 +247,17 @@ test("video carousel wraps, selects bold previews, and remains usable across sty
   }
 });
 
+test("project cards preview images from their own galleries", () => {
+  const cards = [...html.matchAll(/<article class="case">([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 4);
+  for (const [, card] of cards) {
+    const preview = card.match(/<span class="case__preview(?: [^"]+)?"><img src="([^"]+)" alt=""[^>]*><\/span>/);
+    const gallery = card.match(/<template class="case__gallery">([\s\S]*?)<\/template>/);
+    assert.ok(preview && gallery);
+    assert.ok(decodeURIComponent(gallery[1]).includes(`src="${decodeURIComponent(preview[1])}"`));
+  }
+});
+
 test("campus dining gallery opens with a carousel of all Stories images", () => {
   const gallery = html.match(/<h3>Campus dining accounts<\/h3>[\s\S]*?<template class="case__gallery">([\s\S]*?)<\/template>/)[1];
   assert.match(gallery, /^\s*<section class="case-dialog__stories">\s*<h4>Stories<\/h4>\s*<div[^>]+data-stories-carousel>/);
@@ -378,7 +389,7 @@ test("creative magazine has an image cover, photo spreads, full-page ending and 
 
 test("Creative & warm adds editorial details without changing section backgrounds", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(html, /class="hero__edition">Portfolio issue · 2026/);
+  assert.match(html, /class="hero__edition">Selected work/);
   assert.match(html, /<figcaption class="hero__caption">Areli Zuniga \/ Creative portfolio<\/figcaption>/);
   assert.match(html, /class="contact__letter-label">A note from Areli/);
   assert.match(css, /\.hero__edition,\s*\.hero__caption,\s*\.contact__letter-label\s*\{\s*display:\s*none/);
