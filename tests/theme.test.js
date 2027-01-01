@@ -345,6 +345,10 @@ test("Bold & energetic frames its portrait between two black photo-booth squares
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\] \.hero__photo a::before,\s*\[data-style="bold"\] \.hero__photo a::after\s*\{[^}]*aspect-ratio:\s*1;[^}]*background:\s*#000/);
   assert.match(css, /\[data-style="bold"\] \.hero__photo img\s*\{[^}]*aspect-ratio:\s*1/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo\s*\{[^}]*transform:\s*rotate\(-4deg\)/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo-stack::before,\s*\[data-style="bold"\] \.hero__photo-stack::after\s*\{[^}]*pointer-events:\s*none/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo-stack::before\s*\{[^}]*z-index:\s*-2;[^}]*rotate\(-12deg\)/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo-stack::after\s*\{[^}]*z-index:\s*-1;[^}]*rotate\(6deg\)/);
   assert.doesNotMatch(css, /\[data-style="bold"\] \.hero__(?:grid|content|edition)\s*\{/);
   assert.match(css, /\[data-style="bold"\] \.hero__caption::before\s*\{[^}]*content:\s*"Photo booth · 01"/);
   assert.doesNotMatch(html, /class="hero__strip-repeat"/);
