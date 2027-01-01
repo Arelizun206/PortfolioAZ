@@ -345,7 +345,7 @@ test("Bold & energetic frames its portrait between two black photo-booth squares
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\[data-style="bold"\] \.hero__photo a::before,\s*\[data-style="bold"\] \.hero__photo a::after\s*\{[^}]*aspect-ratio:\s*1;[^}]*background:\s*#000/);
   assert.match(css, /\[data-style="bold"\] \.hero__photo img\s*\{[^}]*aspect-ratio:\s*1/);
-  assert.match(css, /\[data-style="bold"\] \.hero__grid\s*\{[^}]*border:[^}]*linear-gradient/);
+  assert.doesNotMatch(css, /\[data-style="bold"\] \.hero__(?:grid|content|edition)\s*\{/);
   assert.match(css, /\[data-style="bold"\] \.hero__caption::before\s*\{[^}]*content:\s*"Photo booth · 01"/);
   assert.doesNotMatch(html, /class="hero__strip-repeat"/);
   assert.match(css, /\[data-style="bold"\] #video\s*\{[^}]*background-image:\s*repeating-linear-gradient/);
