@@ -2831,30 +2831,6 @@ h3 {
     url("PHOTOGRAPHY/WEB/Leaves.jpg");
 }
 
-[data-style="bold"] .hero__grid {
-  gap: clamp(24px, 5vw, 72px);
-  padding: clamp(24px, 4vw, 56px);
-  border: 1px solid #B39F84;
-  background:
-    linear-gradient(90deg, transparent 49.5%, rgba(12, 12, 0, 0.26) 50%, transparent 50.5%),
-    rgba(9, 45, 43, 0.88);
-  box-shadow: 0 16px 36px rgba(12, 12, 0, 0.28);
-}
-
-[data-style="bold"] .hero__content {
-  padding-block: 20px;
-  border-block: 1px solid rgba(213, 181, 109, 0.55);
-}
-
-[data-style="bold"] .hero__edition {
-  display: block;
-  margin-bottom: var(--space-4);
-  color: #E8DDBF;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 [data-style="bold"] .hero__photo {
   aspect-ratio: auto;
   width: min(100%, 200px);
@@ -3642,10 +3618,6 @@ h3 {
   .hero__photo {
     order: -1;
     width: min(320px, 70%);
-  }
-
-  [data-style="bold"] .hero__grid {
-    background: rgba(9, 45, 43, 0.9);
   }
 
   .process,

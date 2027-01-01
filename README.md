@@ -31,9 +31,8 @@ Keep the surrounding caption, card, and button in place.
 Calm & minimal uses a right-pointing logo mark.
 
 Bold & energetic pairs its original deep teal and gold with champagne, moss,
-midnight blue, onyx, umber, and burgundy accents. Its opening section resembles a
-photobook spread with a three-frame photo-booth strip: the portrait is in the
-middle and the other frames are black. Its process steps connect
+midnight blue, onyx, umber, and burgundy accents. Its portrait appears in a
+three-frame photo-booth strip, with black frames above and below it. Its process steps connect
 inside a continuous film strip, while key results scroll in a refined dark-and-gold
 layout and pause on hover. Photography appears in a vertically scrollable collage of square and
 rectangular image tiles, with each full photo centered and fitted without
