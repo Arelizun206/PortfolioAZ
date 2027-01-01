@@ -341,9 +341,11 @@ test("Bold & energetic has restrained luxury details in both themes only", () =>
   assert.doesNotMatch(css, /\[data-style="minimal"\] \.site-header\s*\{[^}]*border-bottom-color:\s*#B39F84/);
 });
 
-test("Bold & energetic frames its portrait as a photo-booth print and keeps video accents teal", () => {
+test("Bold & energetic frames its portrait between two black photo-booth squares", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(css, /\[data-style="bold"\] \.hero__photo::before,[\s\S]*?\[data-style="bold"\] \.hero__photo::after\s*\{[^}]*repeating-linear-gradient/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo a::before,\s*\[data-style="bold"\] \.hero__photo a::after\s*\{[^}]*aspect-ratio:\s*1;[^}]*background:\s*#000/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo img\s*\{[^}]*aspect-ratio:\s*1/);
+  assert.match(css, /\[data-style="bold"\] \.hero__grid\s*\{[^}]*border:[^}]*linear-gradient/);
   assert.match(css, /\[data-style="bold"\] \.hero__caption::before\s*\{[^}]*content:\s*"Photo booth · 01"/);
   assert.doesNotMatch(html, /class="hero__strip-repeat"/);
   assert.match(css, /\[data-style="bold"\] #video\s*\{[^}]*background-image:\s*repeating-linear-gradient/);
@@ -772,7 +774,7 @@ test("portrait styling is specific to each palette", () => {
   assert.match(css, /\.hero__photo\s*\{[^}]*border-radius:\s*50%/);
   assert.match(css, /\[data-style="creative"\] \.hero__caption\s*\{[^}]*font-family:[^}]*cursive/);
   assert.match(css, /\[data-style="bold"\] \.hero__photo\s*\{[^}]*border:\s*1px solid #D8CEBD/);
-  assert.match(css, /\[data-style="bold"\] \.hero__photo a\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*5/);
+  assert.match(css, /\[data-style="bold"\] \.hero__photo a\s*\{[^}]*display:\s*grid/);
   assert.match(css, /\[data-style="minimal"\] \.hero__photo\s*\{[^}]*box-shadow:\s*none/);
 });
 
