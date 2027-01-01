@@ -787,10 +787,36 @@ test("returning visitors keep their selected palette with the chooser closed", (
 test("portrait styling is specific to each palette", () => {
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
   assert.match(css, /\.hero__photo\s*\{[^}]*border-radius:\s*50%/);
-  assert.match(css, /\[data-style="creative"\] \.hero__caption\s*\{[^}]*font-family:[^}]*cursive/);
+  assert.match(css, /\[data-style="creative"\] \.hero__caption\s*\{[^}]*font-family:\s*"Bradley Hand"/);
   assert.match(css, /\[data-style="bold"\] \.hero__photo\s*\{[^}]*border:\s*1px solid #D8CEBD/);
   assert.match(css, /\[data-style="bold"\] \.hero__photo a\s*\{[^}]*display:\s*grid/);
   assert.match(css, /\[data-style="minimal"\] \.hero__photo\s*\{[^}]*box-shadow:\s*none/);
+});
+
+test("portfolio typography uses only approved named fonts", () => {
+  const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+  const approved = new Set([
+    "SF Pro", "SF Pro Text", "SF Pro Display", "SF Pro Rounded", "SF Compact",
+    "New York", "SF Mono", "SF Arabic", "SF Armenian", "SF Georgian", "SF Hebrew",
+    "Arial", "Arial Black", "Arial Narrow", "Arial Rounded MT Bold", "Avenir",
+    "Avenir Next", "Avenir Next Condensed", "Futura", "Gill Sans", "Helvetica",
+    "Helvetica Neue", "Optima", "Trebuchet MS", "Verdana", "American Typewriter",
+    "Baskerville", "Bodoni 72", "Bodoni 72 Oldstyle", "Bodoni 72 Smallcaps",
+    "Cochin", "Didot", "Georgia", "Hoefler Text", "Palatino", "Times New Roman",
+    "Courier", "Courier New", "Menlo", "Academy Engraved LET", "Bradley Hand",
+    "Chalkboard SE", "Chalkduster", "Copperplate", "Marker Felt", "Noteworthy",
+    "Papyrus", "Party LET", "Savoye LET", "Snell Roundhand", "Zapfino",
+    "serif", "sans-serif", "monospace", "inherit"
+  ]);
+  for (const [, value] of css.matchAll(/(?:font-family|--font-(?:sans|serif)):\s*([^;]+);/g)) {
+    for (const family of value.split(",")) {
+      const name = family.trim().replace(/^["']|["']$/g, "");
+      assert.ok(approved.has(name) || /^var\(--font-(?:sans|serif)\)$/.test(name), `Unapproved font: ${name}`);
+    }
+  }
+  for (const [, value] of css.matchAll(/(?:^|[;{])\s*font:\s*([^;]+);/gm)) {
+    assert.equal(value.trim(), "inherit");
+  }
 });
 
 test("each palette defines coordinated dot and stripe colors", () => {

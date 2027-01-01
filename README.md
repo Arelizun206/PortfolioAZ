@@ -17,6 +17,10 @@ Creative, a photo-booth print for Bold, and a quiet circle for Calm.
 Project cards use previews from the work itself; select a card to open its
 full gallery.
 
+The site uses locally installed typefaces from the portfolio's approved font
+list, including SF Pro, New York, Times New Roman, and Georgia. Font availability
+varies by device; the browser uses its generic fallback if none are installed.
+
 The original look uses newspaper-inspired project cards and galleries, with a
 soft tint on the process cards and its existing section backgrounds intact.
 In the original, Creative, and Bold looks,
