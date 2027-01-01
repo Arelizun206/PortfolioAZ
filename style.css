@@ -2831,55 +2831,60 @@ h3 {
     url("PHOTOGRAPHY/WEB/Leaves.jpg");
 }
 
+[data-style="bold"] .hero__grid {
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(24px, 4vw, 56px);
+  border: 1px solid #B39F84;
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(12, 12, 0, 0.26) 50%, transparent 50.5%),
+    rgba(9, 45, 43, 0.88);
+  box-shadow: 0 16px 36px rgba(12, 12, 0, 0.28);
+}
+
+[data-style="bold"] .hero__content {
+  padding-block: 20px;
+  border-block: 1px solid rgba(213, 181, 109, 0.55);
+}
+
+[data-style="bold"] .hero__edition {
+  display: block;
+  margin-bottom: var(--space-4);
+  color: #E8DDBF;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 [data-style="bold"] .hero__photo {
-  position: relative;
   aspect-ratio: auto;
-  display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) 14px;
-  align-items: start;
-  gap: 10px;
-  padding: 14px 12px 0;
+  width: min(100%, 200px);
+  justify-self: center;
+  padding: 10px 10px 0;
   border: 1px solid #D8CEBD;
-  border-radius: 5px;
+  border-radius: 0;
   background: #F7F4EE;
   box-shadow: 0 12px 28px rgba(12, 12, 0, 0.24);
 }
 
-[data-style="bold"] .hero__photo::before,
-[data-style="bold"] .hero__photo::after {
-  position: absolute;
-  top: 14px;
-  bottom: 14px;
-  width: 14px;
-  border-radius: 2px;
-  background:
-    repeating-linear-gradient(to bottom, #D5B56D 0 7px, transparent 7px 21px),
-    #092D2B;
-  content: "";
-}
-
-[data-style="bold"] .hero__photo::before {
-  left: 12px;
-}
-
-[data-style="bold"] .hero__photo::after {
-  right: 12px;
-}
-
 [data-style="bold"] .hero__photo a {
-  display: block;
-  grid-column: 2;
-  aspect-ratio: 4 / 5;
+  display: grid;
+  gap: 5px;
+}
+
+[data-style="bold"] .hero__photo a::before,
+[data-style="bold"] .hero__photo a::after {
+  content: "";
+  aspect-ratio: 1;
+  background: #000;
 }
 
 [data-style="bold"] .hero__photo img {
-  border: 1px solid #D8CEBD;
+  aspect-ratio: 1;
   filter: grayscale(1) sepia(0.16) contrast(1.04);
 }
 
 [data-style="bold"] .hero__caption {
   display: block;
-  grid-column: 2;
   padding: 10px 0 12px;
   color: #30261D;
   font-family: Georgia, "Times New Roman", serif;
@@ -3637,6 +3642,10 @@ h3 {
   .hero__photo {
     order: -1;
     width: min(320px, 70%);
+  }
+
+  [data-style="bold"] .hero__grid {
+    background: rgba(9, 45, 43, 0.9);
   }
 
   .process,
