@@ -46,7 +46,8 @@ prefer reduced motion see a static results layout.
 Project cards use a champagne-trimmed premiere-poster treatment against a
 deep teal backdrop, and galleries open in a receipt-inspired layout in both
 light and dark mode.
-Short-form video appears in a cinema-inspired carousel with neighboring previews.
+Short-form video appears in a wide, cinema-inspired carousel with neighboring
+previews.
 Subtly textured matte teal backgrounds and restrained champagne trim bring the
 video, projects, and skills sections together with the photo-booth portrait.
 Use the arrows on either side to switch videos; a counter shows the current position.
