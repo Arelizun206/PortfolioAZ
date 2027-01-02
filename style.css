@@ -739,6 +739,21 @@ h3 {
   50% { transform: translateY(-3px); }
 }
 
+.process__share-reaction {
+  opacity: 0;
+  animation: share-reaction-float 4s ease-in-out infinite;
+}
+
+.process__share-reaction--play {
+  animation-delay: 2s;
+}
+
+@keyframes share-reaction-float {
+  0%, 100% { opacity: 0; transform: translateY(4px); }
+  20%, 55% { opacity: 1; }
+  80% { opacity: 0; transform: translateY(-8px); }
+}
+
 .process__toggle {
   align-self: flex-start;
   margin-top: var(--space-6);
@@ -773,7 +788,8 @@ h3 {
     transition: none;
   }
 
-  .process__share-post {
+  .process__share-post,
+  .process__share-reaction {
     animation: none;
   }
 }
