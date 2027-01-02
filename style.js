@@ -458,6 +458,17 @@
     centerPhotograph(photographySlides[0], true);
     showPhotograph(0);
 
+    var photographyDetails = photographyCarousel.closest("details");
+    if (photographyDetails) {
+      photographyDetails.addEventListener("toggle", function () {
+        if (photographyDetails.open) {
+          window.requestAnimationFrame(function () {
+            centerPhotograph(photographySlides[photographyIndex], true);
+          });
+        }
+      });
+    }
+
     var magazine = document.querySelector("[data-magazine]");
     if (magazine) {
       var magazineSpread = magazine.querySelector("[data-magazine-spread]");
