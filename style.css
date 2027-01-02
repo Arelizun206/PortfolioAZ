@@ -2340,13 +2340,13 @@ h3 {
 }
 
 [data-style="creative"] .highlights__folder {
-  --folder-color: #F3E4D6;
+  --folder-color: #F1DCDD;
   display: block;
   width: 100%;
 }
 
 [data-style="creative"] .highlights__folder[data-active="1"] {
-  --folder-color: #F1DCDD;
+  --folder-color: #F3E4D6;
 }
 
 [data-style="creative"] .highlights__folder[data-active="2"] {
@@ -2383,13 +2383,14 @@ h3 {
   z-index: -1;
   inset: 0 -3px 0 0;
   border-radius: 8px 8px 0 0;
-  background: #F3E4D6;
+  background: #F1DCDD;
   content: "";
   transform: skewX(14deg);
+  transition: box-shadow 0.2s ease;
 }
 
 [data-style="creative"] .highlights__folder-tab:nth-child(2)::before {
-  background: #F1DCDD;
+  background: #F3E4D6;
 }
 
 [data-style="creative"] .highlights__folder-tab:nth-child(3)::before {
@@ -2404,7 +2405,18 @@ h3 {
   z-index: 1;
 }
 
+@media (hover: hover) {
+  [data-style="creative"] .highlights__folder-tab:not([aria-selected="true"]):hover {
+    z-index: 3;
+  }
+
+  [data-style="creative"] .highlights__folder-tab:not([aria-selected="true"]):hover::before {
+    box-shadow: 0 4px 12px rgba(66, 43, 53, 0.3);
+  }
+}
+
 [data-style="creative"] .highlights__folder-tab:focus-visible {
+  z-index: 3;
   outline: 2px solid #572424;
   outline-offset: -5px;
 }
