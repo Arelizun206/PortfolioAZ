@@ -2337,6 +2337,7 @@ h3 {
 [data-style="creative"] .highlights__folder {
   --folder-color: #F3E4D6;
   display: block;
+  width: calc(100% - 32px);
 }
 
 [data-style="creative"] .highlights__folder[data-active="1"] {
@@ -2360,7 +2361,6 @@ h3 {
   position: relative;
   isolation: isolate;
   flex: 1 1 0;
-  max-width: 150px;
   min-width: 0;
   min-height: 44px;
   padding: 10px 12px;
