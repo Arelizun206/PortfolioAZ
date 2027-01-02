@@ -72,7 +72,7 @@
 
   /* Layout */
   --container-width: 1080px;
-  --header-height: 68px;
+  --header-height: 54px;
 }
 
 
@@ -378,13 +378,14 @@ h3 {
 .brand {
   display: grid;
   place-items: center;
-  flex: 0 0 48px;
-  width: 48px;
-  height: 50px;
-  margin-left: 20px;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 42px;
+  margin-left: 12px;
   padding-bottom: 7px;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  clip-path: path("M 4 0 H 44 Q 48 0 48 4 V 5 Q 48 6 47.5 7 L 25 47 Q 24 49 23 47 L 0.5 7 Q 0 6 0 5 V 4 Q 0 0 4 0 Z");
+  clip-path: path("M 4 0 H 36 Q 40 0 40 4 V 5 Q 40 6 39.5 7 L 21 39 Q 20 41 19 39 L 0.5 7 Q 0 6 0 5 V 4 Q 0 0 4 0 Z");
+  font-size: var(--text-sm);
   background: var(--color-prussian-blue);
   color: var(--color-paper);
   filter: drop-shadow(0 2px 2px rgba(17, 27, 47, 0.16));
@@ -401,12 +402,12 @@ h3 {
 .site-nav {
   display: flex;
   flex-wrap: nowrap;
-  gap: var(--space-8);
+  gap: var(--space-6);
   margin-left: auto;
 }
 
 .site-nav a {
-  padding-block: var(--space-2);
+  padding-block: var(--space-1);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-ink);
@@ -427,7 +428,7 @@ h3 {
 .theme-toggle,
 .style-open {
   flex: 0 0 auto;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-1) var(--space-3);
   border: 1px solid var(--color-ink);
   border-radius: var(--radius-pill);
   background: transparent;
@@ -2324,7 +2325,7 @@ h3 {
 }
 
 [data-style="creative"] .brand {
-  height: 50px;
+  height: 42px;
   padding: 10px 0 0;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   border-radius: 0;
@@ -3805,13 +3806,13 @@ h3 {
 
 @media (max-width: 720px) {
   :root {
-    --header-height: 104px;
+    --header-height: 88px;
   }
 
   .site-header__inner {
     display: grid;
     grid-template-columns: auto 1fr;
-    grid-template-rows: 60px 44px;
+    grid-template-rows: 50px 38px;
     gap: 0 var(--space-2);
     width: calc(100% - 32px);
   }
