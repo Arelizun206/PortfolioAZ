@@ -545,7 +545,7 @@
 
       function makePhotoPage(index) {
         var page = document.createElement("figure");
-        page.className = "magazine__page magazine__page--photo" + (index % 2 ? " magazine__page--line-right" : "");
+        page.className = "magazine__page magazine__page--photo magazine__page--layout-" + (index % 4);
         var sourceImage = photographySlides[index].querySelector("img");
         var image = sourceImage.cloneNode(true);
         image.alt = sourceImage.alt;
@@ -554,9 +554,22 @@
         }
         image.addEventListener("load", updateImageFit);
         if (image.complete) updateImageFit();
+        var header = document.createElement("div");
+        header.className = "magazine__page-header";
+        var label = document.createElement("span");
+        label.textContent = "Areli Zuniga / Photography";
+        var number = document.createElement("span");
+        number.textContent = String(index + 1).padStart(2, "0");
+        header.append(label, number);
+        var heading = document.createElement("p");
+        heading.className = "magazine__page-heading";
+        heading.textContent = ["Through the lens", "In the frame", "A closer look", "Visual notes"][index % 4];
+        var frame = document.createElement("div");
+        frame.className = "magazine__frame";
+        frame.append(image);
         var caption = document.createElement("figcaption");
-        caption.textContent = String(index + 1);
-        page.append(image, caption);
+        caption.textContent = "A visual journal  /  " + String(index + 1).padStart(2, "0");
+        page.append(header, heading, frame, caption);
         return page;
       }
 
@@ -566,7 +579,13 @@
         image.alt = "";
         var title = document.createElement("strong");
         title.textContent = "Photography";
-        page.append(image, title);
+        var byline = document.createElement("span");
+        byline.className = "magazine__cover-byline";
+        byline.textContent = "A visual journal by Areli Zuniga";
+        var issue = document.createElement("span");
+        issue.className = "magazine__cover-issue";
+        issue.textContent = "Selected photographs";
+        page.append(image, title, byline, issue);
         return page;
       }
 
@@ -587,6 +606,7 @@
           magazineBook.append(oldPage);
         }
         magazineIndex = index;
+        magazineBook.classList.toggle("magazine__book--single", index === 0 || index === magazineLast);
         if (index === 0) {
           magazineSpread.replaceChildren(showMagazineCover());
           magazineStatus.textContent = "Cover";
