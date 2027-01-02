@@ -736,22 +736,22 @@ h3 {
 
 @keyframes share-post-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+  50% { transform: translateY(-5px); }
 }
 
 .process__share-reaction {
   opacity: 0;
-  animation: share-reaction-float 4s ease-in-out infinite;
+  animation: share-reaction-float 3s ease-in-out infinite;
 }
 
 .process__share-reaction--play {
-  animation-delay: 2s;
+  animation-delay: -1.5s;
 }
 
 @keyframes share-reaction-float {
-  0%, 100% { opacity: 0; transform: translateY(4px); }
-  20%, 55% { opacity: 1; }
-  80% { opacity: 0; transform: translateY(-8px); }
+  0%, 100% { opacity: 0.45; transform: translateY(4px); }
+  35%, 65% { opacity: 1; }
+  75% { transform: translateY(-12px); }
 }
 
 .process__toggle {
