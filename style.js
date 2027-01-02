@@ -152,6 +152,63 @@
     var highlightsTrack = highlights.querySelector(".highlights__track");
     var highlightsGrid = highlights.querySelector(".highlights__grid");
     if (highlightsTrack && highlightsGrid) {
+      var highlightItems = Array.from(highlightsGrid.querySelectorAll(".highlight"));
+      var folder = document.createElement("div");
+      folder.className = "container highlights__folder";
+      var folderTabs = document.createElement("div");
+      folderTabs.className = "highlights__folder-tabs";
+      folderTabs.setAttribute("role", "tablist");
+      folderTabs.setAttribute("aria-label", "Key results");
+      var folderPanel = document.createElement("div");
+      folderPanel.className = "highlights__folder-panel";
+      folderPanel.id = "highlight-folder-panel";
+      folderPanel.setAttribute("role", "tabpanel");
+      folderPanel.tabIndex = 0;
+      var folderButtons = highlightItems.map(function (item, index) {
+        var tab = document.createElement("button");
+        tab.type = "button";
+        tab.id = "highlight-folder-tab-" + index;
+        tab.className = "highlights__folder-tab";
+        tab.textContent = item.querySelector(".highlight__tab").textContent;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", folderPanel.id);
+        tab.addEventListener("click", function () {
+          selectHighlight(index);
+        });
+        folderTabs.append(tab);
+        return tab;
+      });
+
+      function selectHighlight(index) {
+        folder.dataset.active = String(index);
+        folderButtons.forEach(function (tab, tabIndex) {
+          var selected = tabIndex === index;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        folderPanel.setAttribute("aria-labelledby", folderButtons[index].id);
+        folderPanel.replaceChildren(highlightItems[index].querySelector(".highlight__content").cloneNode(true));
+      }
+
+      folderTabs.addEventListener("keydown", function (event) {
+        var current = folderButtons.indexOf(document.activeElement);
+        if (current === -1) return;
+        var next = current;
+        if (event.key === "ArrowRight") next = (current + 1) % folderButtons.length;
+        else if (event.key === "ArrowLeft") next = (current - 1 + folderButtons.length) % folderButtons.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = folderButtons.length - 1;
+        else return;
+        event.preventDefault();
+        selectHighlight(next);
+        folderButtons[next].focus();
+      });
+      if (highlightItems.length) {
+        folder.append(folderTabs, folderPanel);
+        selectHighlight(0);
+        highlights.insertBefore(folder, highlights.firstChild);
+        highlights.classList.add("highlights--folder-tabs");
+      }
       var highlightsCopy = highlightsGrid.cloneNode(true);
       highlightsCopy.classList.add("highlights__copy");
       highlightsCopy.setAttribute("aria-hidden", "true");

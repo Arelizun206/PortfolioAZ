@@ -2326,6 +2326,102 @@ h3 {
   display: none;
 }
 
+.highlights__folder {
+  display: none;
+}
+
+[data-style="creative"] .highlights--folder-tabs .highlights__viewport {
+  display: none;
+}
+
+[data-style="creative"] .highlights__folder {
+  --folder-color: #F3E4D6;
+  display: block;
+}
+
+[data-style="creative"] .highlights__folder[data-active="1"] {
+  --folder-color: #F1DCDD;
+}
+
+[data-style="creative"] .highlights__folder[data-active="2"] {
+  --folder-color: #E2E4D5;
+}
+
+[data-style="creative"] .highlights__folder[data-active="3"] {
+  --folder-color: #E7E5E1;
+}
+
+[data-style="creative"] .highlights__folder-tabs {
+  display: flex;
+  padding-inline: 8px;
+}
+
+[data-style="creative"] .highlights__folder-tab {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  max-width: 150px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: #572424;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-style="creative"] .highlights__folder-tab::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -3px 0 0;
+  border-radius: 8px 8px 0 0;
+  background: #F3E4D6;
+  content: "";
+  transform: skewX(14deg);
+}
+
+[data-style="creative"] .highlights__folder-tab:nth-child(2)::before {
+  background: #F1DCDD;
+}
+
+[data-style="creative"] .highlights__folder-tab:nth-child(3)::before {
+  background: #E2E4D5;
+}
+
+[data-style="creative"] .highlights__folder-tab:nth-child(4)::before {
+  background: #E7E5E1;
+}
+
+[data-style="creative"] .highlights__folder-tab[aria-selected="true"] {
+  z-index: 1;
+}
+
+[data-style="creative"] .highlights__folder-tab:focus-visible {
+  outline: 2px solid #572424;
+  outline-offset: -5px;
+}
+
+[data-style="creative"] .highlights__folder-panel {
+  position: relative;
+  z-index: 2;
+  min-height: 176px;
+  padding: var(--space-8);
+  border-radius: 0 8px 8px 8px;
+  background: var(--folder-color);
+  color: #292921;
+}
+
+[data-style="creative"] .highlights__folder-panel .highlight__content {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 [data-style="creative"] .highlight {
   position: relative;
   min-width: 0;
