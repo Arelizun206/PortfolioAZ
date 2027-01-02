@@ -724,9 +724,9 @@ h3 {
 
 .process__back svg,
 .process__back img {
-  width: min(164px, 78%);
+  width: min(180px, 82%);
   height: auto;
-  max-height: 164px;
+  max-height: 180px;
   object-fit: contain;
 }
 
