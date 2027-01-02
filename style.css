@@ -722,12 +722,21 @@ h3 {
   transform: rotateY(180deg);
 }
 
-.process__back svg,
-.process__back img {
+.process__back > svg,
+.process__back > img {
   width: min(164px, 78%);
   height: auto;
   max-height: 164px;
   object-fit: contain;
+}
+
+.process__share-post {
+  animation: share-post-float 3s ease-in-out infinite;
+}
+
+@keyframes share-post-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
 }
 
 .process__toggle {
@@ -762,6 +771,10 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .process__flip {
     transition: none;
+  }
+
+  .process__share-post {
+    animation: none;
   }
 }
 
