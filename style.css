@@ -465,11 +465,6 @@ h3 {
   color: var(--color-paper);
 }
 
-.style-picker__intro {
-  margin-bottom: var(--space-6);
-  color: rgba(255, 255, 255, 0.76);
-}
-
 .style-quiz__choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
@@ -549,6 +544,47 @@ h3 {
 
 .style-quiz__swatch--original {
   background: linear-gradient(90deg, #111B2F 0 25%, #F7F7F5 25% 50%, #603A2A 50% 75%, #5F6F92 75%);
+}
+
+.process__feedback-people {
+  mix-blend-mode: multiply;
+  opacity: 0.84;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.style-switching *,
+  :root.style-switching *::before,
+  :root.style-switching *::after {
+    transition: color 0.45s ease, background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, fill 0.45s ease, stroke 0.45s ease !important;
+  }
+
+  @supports (view-transition-name: root) {
+    ::view-transition-old(root) {
+      animation: portfolio-style-out 0.3s ease-in both;
+    }
+
+    ::view-transition-new(root) {
+      animation: portfolio-style-in 0.48s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+    }
+  }
+}
+
+@keyframes portfolio-style-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes portfolio-style-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Buttons */

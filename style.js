@@ -121,8 +121,33 @@
       });
     }
 
-    function choosePortfolioStyle(style) {
+    var styleTransitionTimer;
+
+    function transitionPortfolioStyle(style) {
+      var root = document.documentElement;
+      var currentStyle = root.dataset.style || "original";
+      if (style === currentStyle || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        applyPortfolioStyle(style);
+        return;
+      }
+
+      if (typeof document.startViewTransition === "function") {
+        document.startViewTransition(function () {
+          applyPortfolioStyle(style);
+        });
+        return;
+      }
+
+      window.clearTimeout(styleTransitionTimer);
+      root.classList.add("style-switching");
       applyPortfolioStyle(style);
+      styleTransitionTimer = window.setTimeout(function () {
+        root.classList.remove("style-switching");
+      }, 500);
+    }
+
+    function choosePortfolioStyle(style) {
+      transitionPortfolioStyle(style);
       try {
         localStorage.setItem("portfolio-style", style === "original" ? "" : style);
       } catch (error) {
