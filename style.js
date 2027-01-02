@@ -66,36 +66,6 @@
     });
   }
 
-  var processCards = Array.from(document.querySelectorAll("[data-process-card]"));
-
-  function setProcessCard(card, flipped) {
-    var front = card.querySelector("[data-process-front]");
-    var back = card.querySelector("[data-process-back]");
-    var toggle = card.querySelector("[data-process-toggle]");
-    var title = front.querySelector("h3").textContent;
-    card.classList.toggle("process__step--flipped", flipped);
-    front.setAttribute("aria-hidden", String(flipped));
-    back.setAttribute("aria-hidden", String(!flipped));
-    toggle.setAttribute("aria-pressed", String(flipped));
-    toggle.textContent = flipped ? "See " + title + " details" : "See " + title + " visual";
-  }
-
-  function updateProcessCards() {
-    var isMinimal = document.documentElement.dataset.style === "minimal";
-    processCards.forEach(function (card) {
-      setProcessCard(card, !isMinimal);
-      card.querySelector("[data-process-toggle]").hidden = isMinimal;
-    });
-  }
-
-  processCards.forEach(function (card) {
-    var toggle = card.querySelector("[data-process-toggle]");
-    toggle.addEventListener("click", function () {
-      setProcessCard(card, toggle.getAttribute("aria-pressed") !== "true");
-    });
-  });
-  updateProcessCards();
-
   var styleChoices = Array.from(document.querySelectorAll("[data-portfolio-style]"));
   var surpriseButtons = document.querySelectorAll("[data-style-surprise]");
   var stylePicker = document.querySelector("#style-picker");
@@ -111,7 +81,6 @@
         document.documentElement.dataset.style = style;
       }
 
-      updateProcessCards();
       document.querySelectorAll(".highlights .highlight").forEach(function (folder) {
         folder.open = style !== "creative";
       });
