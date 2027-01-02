@@ -27,6 +27,23 @@
     }, { passive: true });
   }
 
+  var sectionsToReveal = Array.from(document.querySelectorAll("main > .section"));
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && sectionsToReveal.length) {
+    var sectionRevealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("section--revealed");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -8% 0px" });
+
+    document.documentElement.classList.add("section-reveal-ready");
+    sectionsToReveal.forEach(function (section) {
+      section.classList.add("section--reveal");
+      sectionRevealObserver.observe(section);
+    });
+  }
+
   var themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
     function updateThemeToggle() {

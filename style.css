@@ -186,6 +186,17 @@ h3 {
   padding-block: var(--space-24);
 }
 
+.section-reveal-ready .section--reveal > .container {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.section-reveal-ready .section--revealed > .container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .section--tinted {
   background: var(--color-blue-tint);
 }
@@ -3887,6 +3898,11 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .section-reveal-ready .section--reveal > .container {
+    opacity: 1;
+    transform: none;
   }
 
   *,
