@@ -2334,10 +2334,15 @@ h3 {
   display: none;
 }
 
+[data-style="creative"] .highlights--folder-tabs {
+  overflow: hidden;
+  padding-block: 0;
+}
+
 [data-style="creative"] .highlights__folder {
   --folder-color: #F3E4D6;
   display: block;
-  width: calc(100% - 32px);
+  width: 100%;
 }
 
 [data-style="creative"] .highlights__folder[data-active="1"] {
@@ -2409,7 +2414,7 @@ h3 {
   z-index: 2;
   min-height: 176px;
   padding: var(--space-8);
-  border-radius: 0 8px 8px 8px;
+  border-radius: 0;
   background: var(--folder-color);
   color: #292921;
 }
