@@ -2869,6 +2869,7 @@ h3 {
   font-family: var(--font-serif);
   font-size: clamp(1.1rem, 2.7vw, 2.5rem);
   line-height: 0.95;
+  overflow-wrap: anywhere;
 }
 
 .magazine__frame {
@@ -3031,13 +3032,155 @@ h3 {
   color: #572424;
 }
 
-[data-style="creative"] .magazine__page--layout-2 {
+[data-style="creative"] .magazine__page--palette-1 {
   background: #EBD8D8;
 }
 
-[data-style="creative"] .magazine__page--layout-3 {
-  background: #572424;
-  color: #F7F2ED;
+[data-style="creative"] .magazine__page--palette-2 {
+  background: #E2E4D5;
+  color: #293A30;
+}
+
+.magazine__page--layout-2 .magazine__page-heading {
+  text-align: right;
+  font-style: italic;
+}
+
+.magazine__page--layout-2 .magazine__frame {
+  margin-left: 14%;
+}
+
+.magazine__page--layout-3 .magazine__page-heading {
+  order: 2;
+  padding-bottom: 0;
+  font-size: clamp(1.3rem, 3.2vw, 3rem);
+}
+
+.magazine__page--layout-3 .magazine__frame {
+  order: 1;
+  margin-top: 1rem;
+}
+
+.magazine__page--layout-3 .magazine__story,
+.magazine__page--layout-3 figcaption {
+  order: 3;
+}
+
+.magazine__page--layout-4 .magazine__page-heading {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: clamp(0.9rem, 1.8vw, 1.7rem);
+}
+
+.magazine__page--layout-4 .magazine__frame {
+  margin: 0 8%;
+  border: clamp(3px, 0.5vw, 7px) solid currentColor;
+}
+
+.magazine__page--layout-5 .magazine__page-heading {
+  border-bottom: 1px solid currentColor;
+  font-style: italic;
+}
+
+.magazine__page--layout-5 .magazine__frame {
+  margin: 1rem 12% 0 0;
+}
+
+.magazine__page--layout-6 {
+  text-align: center;
+}
+
+.magazine__page--layout-6 .magazine__frame {
+  margin: 0 7%;
+  border-radius: 50% 50% 0 0;
+  overflow: hidden;
+}
+
+.magazine__page--layout-7 .magazine__page-heading {
+  order: 2;
+  text-align: right;
+  font-style: italic;
+}
+
+.magazine__page--layout-7 .magazine__frame {
+  order: 1;
+  margin: 1rem 0 0 10%;
+}
+
+.magazine__page--layout-7 .magazine__story,
+.magazine__page--layout-7 figcaption {
+  order: 3;
+}
+
+.magazine__page--layout-8 .magazine__page-heading {
+  padding-left: 0.5em;
+  border-left: 4px solid currentColor;
+}
+
+.magazine__page--layout-8 .magazine__frame {
+  margin-top: 0.75rem;
+}
+
+.magazine__page--layout-9 .magazine__page-heading {
+  text-align: center;
+  font-style: italic;
+  border-bottom: 1px solid currentColor;
+}
+
+.magazine__page--layout-9 .magazine__frame {
+  margin: 1rem 5% 0;
+}
+
+.magazine__page--layout-10 .magazine__page-heading {
+  order: 2;
+  font-size: clamp(1.3rem, 3.2vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+.magazine__page--layout-10 .magazine__frame {
+  order: 1;
+  margin-top: 1rem;
+}
+
+.magazine__page--layout-10 .magazine__story,
+.magazine__page--layout-10 figcaption {
+  order: 3;
+}
+
+.magazine__story {
+  flex: 0 0 auto;
+  max-height: 30%;
+  margin-top: 0.6rem;
+  overflow: auto;
+  font-size: clamp(0.75rem, 1vw, 0.95rem);
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.magazine__page--layout-0.magazine__page--has-story {
+  padding: clamp(8px, 1.5vw, 22px);
+}
+
+.magazine__page--layout-0.magazine__page--has-story::after {
+  display: none;
+}
+
+.magazine__page--layout-0.magazine__page--has-story .magazine__frame {
+  position: static;
+}
+
+.magazine__page--layout-0.magazine__page--has-story .magazine__page-header,
+.magazine__page--layout-0.magazine__page--has-story .magazine__page-heading,
+.magazine__page--layout-0.magazine__page--has-story figcaption {
+  padding: 0;
+  color: inherit;
+}
+
+.magazine__page--layout-0.magazine__page--has-story .magazine__page-heading {
+  margin: 0;
+  padding-block: 0.5rem;
 }
 
 [data-style="creative"] .magazine__page--blank {

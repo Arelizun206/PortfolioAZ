@@ -536,6 +536,8 @@
       var magazineIndex = 0;
       var magazineLast = Math.floor(photographySlides.length / 2) + 1;
       var magazineTouch = null;
+      // Add a title and story here using the photograph's src as the key.
+      var photoStories = {};
 
       function makeMagazinePage(kind) {
         var page = document.createElement("div");
@@ -545,8 +547,10 @@
 
       function makePhotoPage(index) {
         var page = document.createElement("figure");
-        page.className = "magazine__page magazine__page--photo magazine__page--layout-" + (index % 4);
+        page.className = "magazine__page magazine__page--photo magazine__page--layout-" + (index % 11) + " magazine__page--palette-" + (Math.floor(index / 11) % 3);
         var sourceImage = photographySlides[index].querySelector("img");
+        var story = photoStories[sourceImage.getAttribute("src")];
+        if (story && story.text) page.classList.add("magazine__page--has-story");
         var image = sourceImage.cloneNode(true);
         image.alt = sourceImage.alt;
         function updateImageFit() {
@@ -563,13 +567,21 @@
         header.append(label, number);
         var heading = document.createElement("p");
         heading.className = "magazine__page-heading";
-        heading.textContent = ["Through the lens", "In the frame", "A closer look", "Visual notes"][index % 4];
+        heading.textContent = story && story.title ? story.title : "Photograph " + String(index + 1).padStart(2, "0");
         var frame = document.createElement("div");
         frame.className = "magazine__frame";
         frame.append(image);
         var caption = document.createElement("figcaption");
         caption.textContent = "A visual journal  /  " + String(index + 1).padStart(2, "0");
-        page.append(header, heading, frame, caption);
+        page.append(header, heading, frame);
+        if (story && story.text) {
+          var storyText = document.createElement("p");
+          storyText.className = "magazine__story";
+          storyText.tabIndex = 0;
+          storyText.textContent = story.text;
+          page.append(storyText);
+        }
+        page.append(caption);
         return page;
       }
 
